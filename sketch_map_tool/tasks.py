@@ -142,7 +142,6 @@ def digitize_sketches(
     sketch_map_frame: NDArray,
     layer: str,
     bbox: Bbox,
-    expirimental: bool = False,
 ) -> FeatureCollection:
     if layer == "osm":
         yolo_obj = yolo_obj_osm
@@ -165,7 +164,6 @@ def digitize_sketches(
         m: FeatureCollection = polygonize(
             m,
             layer_name=file_name,
-            expirimental=expirimental,
         )
         m: FeatureCollection = post_process(m, file_name, bbox)
         l.append(m)
@@ -183,7 +181,6 @@ def upload_processing(
     map_image: NDArray,
     layer: str,
     bbox: Bbox,
-    expirimental: bool = False,
 ) -> (
     AsyncResult
     | tuple[
@@ -198,7 +195,7 @@ def upload_processing(
     sketch_map_frame = clip(to_array(sketch_map_uploaded), map_image)
     sketch_map_frame_georeferenced = georeference(sketch_map_frame, bbox)
     markings = digitize_sketches(
-        file_id, file_name, map_image, sketch_map_frame, layer, bbox, expirimental
+        file_id, file_name, map_image, sketch_map_frame, layer, bbox
     )
     attribution = get_attribution(layer)
     return (
