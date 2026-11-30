@@ -101,6 +101,9 @@ def test_digitize_results_post(mock_chord, sketch_map_marked, flask_client, lang
         assert get_consent_flag_from_db(unique_file_name) is True
 
 
+@pytest.skip(
+    reason="Session scoped fixture 'sketch_map_marked' `patches read_qr_code()`"
+)
 @vcr_app.use_cassette
 def test_digitize_results_post_multiple_uploads_based_on_different_sketch_maps(
     sketch_map_marked_osm,
