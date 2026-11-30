@@ -229,20 +229,7 @@ def draw_right_column(
     em = normal_style.fontSize  # ty: ignore[unresolved-attribute]
     max_width = width - margin
 
-    smt_logo = svg2rlg(PDF_RESOURCES_PATH / "SketchMap_Logo.svg")
-    smt_logo = resize_rlg_by_width(smt_logo, max_width)
-    logos = [smt_logo]
-
-    if logo is not None:
-        if isinstance(logo, str):
-            buffer = BytesIO(logo.encode())
-            buffer.seek(0)
-            logo_custom = svg2rlg(buffer)
-            logo_custom = resize_rlg_by_width(logo_custom, max_width)
-            if logo_custom.height > max_width / 2:
-                logo_custom = resize_rlg_by_height(logo_custom, max_width / 2)
-            space = flowables.Spacer(width, 2 * em)
-            logos.extend([space, logo_custom])
+    logos = create_logos(logo, max_width, width, em)
 
     compass_size = width * 0.20  # this is the current ratio of the right column width
     compass = get_compass(compass_size, portrait)
@@ -380,6 +367,30 @@ def create_legend_elements(
     )
     legend_elements.append(legend_table)
     return legend_elements
+
+
+def create_logos(
+    logo: str | bytes | None, max_width: float, width: float, em: float
+) -> list[Flowable]:
+    smt_logo = svg2rlg(PDF_RESOURCES_PATH / "SketchMap_Logo.svg")
+    assert smt_logo is not None
+    smt_logo = resize_rlg_by_width(smt_logo, max_width)
+    logos = [smt_logo]
+
+    if logo is not None:
+        if isinstance(logo, str):
+            buffer = BytesIO(logo.encode())
+            buffer.seek(0)
+            logo_custom = svg2rlg(buffer)
+            assert logo_custom is not None
+            logo_custom = resize_rlg_by_width(logo_custom, max_width)
+            if logo_custom.height > max_width / 2:
+                logo_custom = resize_rlg_by_height(logo_custom, max_width / 2)
+            space = flowables.Spacer(width, 2 * em)
+            logos.extend([space, logo_custom])
+        # else: # bytes
+        #     buffer = BytesIO(logo.encode())
+    return logos
 
 
 def create_map_frame(
