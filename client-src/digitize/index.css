@@ -17,12 +17,13 @@ form {
 }
 
 .filebokz label:hover {
-    background-color: var(--pico-color-grey-300, #ABABAB);
+    background-color: var(--pico-color-grey-300, #e6e6e6);
 }
 
 .filebokz.is-draggable label::after {
     background: none;
     border-style: dotted;
+    border-radius: 1rem;
 }
 
 .filebokz.is-draggable label:hover::after,
