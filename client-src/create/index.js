@@ -5,6 +5,7 @@ import "./geocoder.css";
 import "../shared/bottom-sheet.css";
 import "../shared/map-page-layout.css";
 import "./create.css";
+import "./filebokz.css";
 
 import {
     addGeocoderControl,
@@ -16,6 +17,7 @@ import { bindFormToLayerSwitcherControl, bindFormToPrintLayoutControl } from "./
 import { MessageController } from "./messageController";
 import { getSanitizedUrlSearchParams, initBottomSheets, setUrlSearchParams } from "../shared";
 import { addOAMLayer, addUserLayerControl, getOAMItemId, isOAMLayer } from "../shared/map/oamLayer";
+import filebokz from "filebokz";
 
 
 /**
@@ -31,6 +33,9 @@ const {
 setUrlSearchParams({
     center, zoom, layer, orientation, format,
 });
+
+// initialize the drag and drop enabled file-uploader
+filebokz();
 
 // page setup bottom sheet on mobile
 initBottomSheets();
