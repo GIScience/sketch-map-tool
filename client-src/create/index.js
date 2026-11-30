@@ -5,6 +5,8 @@ import "./geocoder.css";
 import "../shared/bottom-sheet.css";
 import "../shared/map-page-layout.css";
 import "./create.css";
+import "filebokz/dist/filebokz.css";
+import "filebokz/dist/filebokz-theme.css";
 import "./filebokz.css";
 
 import {
@@ -36,6 +38,10 @@ setUrlSearchParams({
 
 // initialize the drag and drop enabled file-uploader
 filebokz();
+// the remove button is gone after a file was removed -> return focus to the file input
+document.querySelector(".filebokz")?.addEventListener("file-removed", (e) => {
+    e.currentTarget.querySelector("input[type=file]")?.focus();
+});
 
 // page setup bottom sheet on mobile
 initBottomSheets();
