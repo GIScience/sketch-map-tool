@@ -3,6 +3,7 @@ from uuid import UUID
 
 import PIL.Image as Image
 from PIL.Image import MAX_IMAGE_PIXELS, DecompressionBombError
+from svglib.svglib import svg2rlg
 from werkzeug.datastructures import FileStorage
 
 from sketch_map_tool import CONFIG
@@ -116,10 +117,27 @@ def validate_logo(files: list[FileStorage]) -> str | bytes | None:
 
     file = files[0]
 
-    match file.content_type:
-        case "image/svg+xml":
-            return file.read().decode("utf-8")
-        case "image/png" | "image/jpeg":
-            return file.read()
-        case _:
-            raise ValueError("Unexpected input for logo.")
+    try:
+        match file.content_type:
+            case "image/svg+xml":
+                drawing = svg2rlg(file.stream)
+                if drawing is None:
+                    raise ValueError()
+                file.seek(0)
+                return file.read().decode("utf-8")
+            case "image/png" | "image/jpeg":
+                with Image.open(file.stream) as img:
+                    img.verify()
+                    if img.format not in ("PNG", "JPEG"):
+                        raise TypeError()
+                file.seek(0)
+                return file.read()
+            case _:
+                raise TypeError()
+    except Exception as error:
+        raise ValidationError(
+            N_(
+                "Logo must be a PNG, JPEG or SVG. "
+                "Content type must be image/png, image/jpeg or image/svg+xml"
+            )
+        ) from error

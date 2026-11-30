@@ -372,10 +372,10 @@ def create_legend_elements(
 def create_logos(
     logo: str | bytes | None, max_width: float, width: float, em: float
 ) -> list[Flowable]:
-    smt_logo = svg2rlg(PDF_RESOURCES_PATH / "SketchMap_Logo.svg")
-    assert smt_logo is not None
-    smt_logo = resize_rlg_by_width(smt_logo, max_width)
-    logos = [smt_logo]
+    logo_smt = svg2rlg(PDF_RESOURCES_PATH / "SketchMap_Logo.svg")
+    assert logo_smt is not None
+    logo_smt = resize_rlg_by_width(logo_smt, max_width)
+    logos = [logo_smt]
 
     if logo is not None:
         if isinstance(logo, str):
@@ -386,10 +386,15 @@ def create_logos(
             logo_custom = resize_rlg_by_width(logo_custom, max_width)
             if logo_custom.height > max_width / 2:
                 logo_custom = resize_rlg_by_height(logo_custom, max_width / 2)
-            space = flowables.Spacer(width, 2 * em)
-            logos.extend([space, logo_custom])
-        # else: # bytes
-        #     buffer = BytesIO(logo.encode())
+        else:  # bytes
+            img_w, img_h = ImageReader(BytesIO(logo)).getSize()
+            max_height = max_width / 2
+            scale = min(1, max_width / img_w, max_height / img_h)
+            logo_custom = RLImage(
+                BytesIO(logo), width=img_w * scale, height=img_h * scale, hAlign="LEFT"
+            )
+        space = flowables.Spacer(width, 2 * em)
+        logos.extend([space, logo_custom])
     return logos
 
 
