@@ -35,6 +35,7 @@ details summary:focus:not([role]) {
 .filebokz label {
     transition: background-color linear 0.3s;
     line-height: normal;
+    border-radius: 1rem;
 }
 
 .filebokz label:hover {
