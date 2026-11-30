@@ -182,11 +182,14 @@ def layer(request):
 @pytest.fixture(
     scope="session",
     params=(
+        None,
         Path(FIXTURE_DIR / "logo-heigit-compact.svg"),
         # Path(FIXTURE_DIR / "logo-heigit-long.png"),
     ),
 )
-def logo(request):
+def logo(request) -> None | bytes:
+    if request.param is None:
+        return None
     return request.param.read_bytes()
 
 
@@ -213,7 +216,7 @@ def bbox_wgs84(layer):
 # TODO: Fixture `sketch_map_marked` only works for landscape orientation.
 @pytest.fixture(scope="session")
 def params(layer, bbox, bbox_wgs84, size: Size, format_, orientation, logo):
-    return {
+    p = {
         "format": format_.title,
         "orientation": orientation,
         "bbox": json.dumps(astuple(bbox)),
@@ -221,8 +224,10 @@ def params(layer, bbox, bbox_wgs84, size: Size, format_, orientation, logo):
         "size": json.dumps(size.asdict()),
         "scale": "9051.161965312804",
         "layer": layer,
-        "logo": logo,
     }
+    if logo is not None:
+        p["logo"] = logo
+    return p
 
 
 @pytest.fixture(scope="session")

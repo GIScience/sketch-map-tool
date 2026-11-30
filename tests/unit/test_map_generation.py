@@ -106,7 +106,14 @@ def test_generate_pdf(
 @pytest.mark.parametrize("orientation", ["landscape"])
 @pytest.mark.parametrize("paper_format", [A4])
 @pytest.mark.parametrize(
-    "logo", [None, HEIGIT_LOGO_SVG_COMPACT, HEIGIT_LOGO_SVG_LONG, HEIGIT_LOGO_PNG]
+    "logo",
+    [
+        None,
+        HEIGIT_LOGO_SVG_COMPACT,
+        HEIGIT_LOGO_SVG_LONG,
+        HEIGIT_LOGO_PNG,
+        HEIGIT_LOGO_JEPG,
+    ],
 )
 @pytest.mark.skipif(os.getenv("CI") is not None, reason="Detected CI environment")
 def test_generate_pdf_sketch_map_approval(
