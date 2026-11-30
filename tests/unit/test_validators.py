@@ -1,14 +1,26 @@
+from io import BytesIO
+from pathlib import Path
+
 import PIL
 import pytest
+from werkzeug.datastructures import FileStorage
 
 from sketch_map_tool.exceptions import UploadLimitsExceededError, ValidationError
 from sketch_map_tool.validators import (
     validate_bbox,
     validate_layer,
+    validate_logo,
     validate_type,
     validate_uploaded_sketchmaps,
     validate_uuid,
 )
+from tests import FIXTURE_DIR
+
+HEIGIT_LOGO_SVG_COMPACT = Path(FIXTURE_DIR / "logo-heigit-compact.svg").read_bytes()
+HEIGIT_LOGO_SVG_LONG = Path(FIXTURE_DIR / "logo-heigit-long.svg").read_bytes()
+HEIGIT_LOGO_PNG = Path(FIXTURE_DIR / "logo-heigit-long.png").read_bytes()
+HEIGIT_LOGO_JPEG = Path(FIXTURE_DIR / "logo-heigit-compact.jpg").read_bytes()
+HEIGIT_LOGO_WEBP = Path(FIXTURE_DIR / "logo-heigit-long.webp").read_bytes()
 
 
 @pytest.mark.parametrize(
@@ -70,3 +82,56 @@ def test_layer_invalid_():
     # TODO: Validate does not catch non-existing OAM item IDs
     with pytest.raises(ValidationError):
         validate_layer("oam:foo")
+
+
+@pytest.mark.parametrize(
+    "logo",
+    [
+        FileStorage(
+            stream=BytesIO(HEIGIT_LOGO_PNG),
+            filename="logo",
+            content_type="image/png",
+        ),
+        FileStorage(
+            stream=BytesIO(HEIGIT_LOGO_JPEG),
+            filename="logo",
+            content_type="image/jpeg",
+        ),
+        FileStorage(
+            stream=BytesIO(HEIGIT_LOGO_SVG_COMPACT),
+            filename="logo",
+            content_type="image/svg+xml",
+        ),
+        FileStorage(
+            stream=BytesIO(HEIGIT_LOGO_SVG_LONG),
+            filename="logo",
+            content_type="image/svg+xml",
+        ),
+        None,
+    ],
+)
+def test_logo(logo):
+    validate_logo([])
+
+
+def test_logo_invalid():
+    with pytest.raises(ValidationError):
+        validate_logo(
+            [
+                FileStorage(
+                    stream=BytesIO(HEIGIT_LOGO_WEBP),
+                    filename="logo",
+                    content_type="image/webp",
+                )
+            ]
+        )
+    with pytest.raises(ValidationError):
+        validate_logo(
+            [
+                FileStorage(
+                    stream=BytesIO(HEIGIT_LOGO_WEBP),
+                    filename="logo",
+                    content_type="image/png",
+                )
+            ]
+        )
