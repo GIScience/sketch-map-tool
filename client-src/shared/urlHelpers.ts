@@ -140,6 +140,14 @@ function getSanitizedUrlSearchParams() {
     };
 }
 
+type FeatureFlag = "userlogo";
+
+function hasFeatureFlagParam(featureFlag: FeatureFlag): boolean{
+    const searchParams = new URLSearchParams(window.location.search);
+    const rawValues = searchParams.get("featureflag");
+    if (!rawValues) return false;
+    return rawValues.split(",").includes(featureFlag);
+}
 
 /**
  * Parses a bbox URL parameter of the form "minX,minY,maxX,maxY" in EPSG:3857.
@@ -170,6 +178,7 @@ export {
     getSanitizedLayerParam,
     getSanitizedBboxParam,
     getSanitizedUrlSearchParams,
+    hasFeatureFlagParam,
     getUUIDFromURL,
     getUUIDFromSearchParam,
     setUrlSearchParams,

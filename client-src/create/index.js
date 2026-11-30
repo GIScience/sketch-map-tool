@@ -17,7 +17,12 @@ import {
 } from "../shared/map/map.js";
 import { bindFormToLayerSwitcherControl, bindFormToPrintLayoutControl } from "./form";
 import { MessageController } from "./messageController";
-import { getSanitizedUrlSearchParams, initBottomSheets, setUrlSearchParams } from "../shared";
+import {
+    getSanitizedUrlSearchParams,
+    hasFeatureFlagParam,
+    initBottomSheets,
+    setUrlSearchParams
+} from "../shared";
 import { addOAMLayer, addUserLayerControl, getOAMItemId, isOAMLayer } from "../shared/map/oamLayer";
 import filebokz from "filebokz";
 
@@ -36,12 +41,16 @@ setUrlSearchParams({
     center, zoom, layer, orientation, format,
 });
 
-// initialize the drag and drop enabled file-uploader
-filebokz();
-// the remove button is gone after a file was removed -> return focus to the file input
-document.querySelector(".filebokz")?.addEventListener("file-removed", (e) => {
-    e.currentTarget.querySelector("input[type=file]")?.focus();
-});
+if (hasFeatureFlagParam("userlogo")) {
+    // initialize the drag and drop enabled file-uploader
+    filebokz();
+    // the remove button is gone after a file was removed -> return focus to the file input
+    document.querySelector(".filebokz")?.addEventListener("file-removed", (e) => {
+        e.currentTarget.querySelector("input[type=file]")?.focus();
+    });
+    // make the option visible
+    document.querySelector("details#userlogo").toggleAttribute("hidden");
+}
 
 // page setup bottom sheet on mobile
 initBottomSheets();
