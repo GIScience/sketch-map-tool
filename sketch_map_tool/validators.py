@@ -108,3 +108,18 @@ def validate_layer(layer: str) -> str:
         return lower_layer
     else:
         raise ValidationError(N_("Layer name should start with osm, esri or oam."))
+
+
+def validate_logo(files: list[FileStorage]) -> str | bytes | None:
+    if len(files) == 0:
+        return None
+
+    file = files[0]
+
+    match file.content_type:
+        case "image/svg+xml":
+            return file.read().decode("utf-8")
+        case "image/png" | "image/jpeg":
+            return file.read()
+        case _:
+            raise ValueError("Unexpected input for logo.")

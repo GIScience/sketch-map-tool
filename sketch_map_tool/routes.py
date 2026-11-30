@@ -2,7 +2,6 @@ import json
 import logging
 from io import BytesIO
 from typing import Sequence
-from pathlib import Path
 
 import geojson
 from celery import chord, group
@@ -54,6 +53,7 @@ from sketch_map_tool.tasks import (
 from sketch_map_tool.validators import (
     validate_bbox,
     validate_layer,
+    validate_logo,
     validate_type,
     validate_uploaded_sketchmaps,
     validate_uuid,
@@ -156,9 +156,7 @@ def create_results_post(lang="en") -> Response:
     scale = float(request.form["scale"])
     layer = validate_layer(request.form["layer"])
     file = request.files.getlist("logo")
-    print(file)
-    logo = file[0].read().decode("utf-8")
-    print(logo)
+    logo = validate_logo(file)
 
     # Tasks
     task_sketch_map = tasks.generate_sketch_map.apply_async(
