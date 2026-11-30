@@ -155,8 +155,8 @@ def create_results_post(lang="en") -> Response:
     size = Size(**(json.loads(request.form["size"])))
     scale = float(request.form["scale"])
     layer = validate_layer(request.form["layer"])
-    file = request.files.getlist("logo")
-    logo = validate_logo(file)
+    files = request.files.getlist("logo")
+    logo = validate_logo(files)
 
     # Tasks
     task_sketch_map = tasks.generate_sketch_map.apply_async(
