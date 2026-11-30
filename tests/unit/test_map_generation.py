@@ -25,6 +25,10 @@ from sketch_map_tool.models import Legend, LegendEntry, MapFrame, PaperFormat
 from tests import FIXTURE_DIR
 from tests import vcr_app as vcr
 
+HEIGIT_LOGO_SVG_COMPACT = Path(FIXTURE_DIR / "logo-heigit-compact.svg").read_text()
+HEIGIT_LOGO_SVG_LONG = Path(FIXTURE_DIR / "logo-heigit-long.svg").read_text()
+HEIGIT_LOGO_PNG = Path(FIXTURE_DIR / "logo-heigit-long.png").read_bytes()
+
 
 @pytest.fixture
 def pdf():
@@ -76,20 +80,13 @@ def legend_entries() -> list[LegendEntry]:
 
 @pytest.mark.parametrize("paper_format", [A0, A1, A2, A3, A4, LETTER, TABLOID])
 @pytest.mark.parametrize("orientation", ["landscape", "portrait"])
+@pytest.mark.parametrize("logo", [None, HEIGIT_LOGO_SVG_COMPACT, HEIGIT_LOGO_SVG_LONG])
 @vcr.use_cassette
 def test_generate_pdf(
-    map_image,
-    qr_code,
-    paper_format: PaperFormat,
-    orientation,
-    layer,
+    map_image, qr_code, paper_format: PaperFormat, orientation, layer, logo
 ) -> None:
     sketch_map, sketch_map_template = generate_pdf(
-        map_image,
-        qr_code,
-        paper_format,
-        1283.129,
-        layer,
+        map_image, qr_code, paper_format, 1283.129, layer, logo
     )
     assert isinstance(sketch_map, BytesIO)
     assert isinstance(sketch_map_template, BytesIO)
@@ -98,19 +95,17 @@ def test_generate_pdf(
 # NOTE: To reduce number of approvals, parameter numbers are kept low.
 @pytest.mark.parametrize("orientation", ["landscape"])
 @pytest.mark.parametrize("paper_format", [A4])
+@pytest.mark.parametrize("logo", [HEIGIT_LOGO_SVG_COMPACT, HEIGIT_LOGO_SVG_LONG])
 @pytest.mark.skipif(os.getenv("CI") is not None, reason="Detected CI environment")
 def test_generate_pdf_sketch_map_approval(
     map_image,
     qr_code_approval,
     paper_format,
     orientation,
+    logo,
 ) -> None:
     sketch_map, _ = generate_pdf(
-        map_image,
-        qr_code_approval,
-        paper_format,
-        1283.129,
-        "osm",
+        map_image, qr_code_approval, paper_format, 1283.129, "osm", logo
     )
     # NOTE: The resulting PDFs across multiple test runs have slight non-visual
     # differences leading to a failure when using `verify_binary` on the PDFs.

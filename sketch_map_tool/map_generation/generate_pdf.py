@@ -22,7 +22,7 @@ from svglib.svglib import svg2rlg
 
 from sketch_map_tool import definitions
 from sketch_map_tool.definitions import PDF_RESOURCES_PATH, get_attribution
-from sketch_map_tool.helpers import resize_rlg_by_width
+from sketch_map_tool.helpers import resize_rlg_by_height, resize_rlg_by_width
 from sketch_map_tool.models import Bbox, Legend, MapFrame, PaperFormat
 
 # PIL should be able to open high resolution PNGs of large Maps:
@@ -37,6 +37,7 @@ def generate_pdf(
     format_: PaperFormat,
     scale: float,
     layer: str,
+    logo: bytes | str | None = None,
 ) -> Tuple[BytesIO, BytesIO]:
     return _generate_pdf(
         map_image,
@@ -44,6 +45,7 @@ def generate_pdf(
         format_,
         scale,
         layer,
+        logo,
         None,
         None,
         None,
@@ -61,6 +63,7 @@ def generate_result_map_pdf(
         getattr(definitions, map_frame.format.upper()),
         0,  # TODO(hack): scale value is missing
         map_frame.layer,
+        None,
         map_frame.bbox_3857,
         markings,
         legend,
@@ -73,6 +76,7 @@ def _generate_pdf(
     format_: PaperFormat,
     scale: float,
     layer: str,
+    logo: bytes | str | None,
     bbox_3857: Bbox | None,
     markings: FeatureCollection | None,
     legend: Legend | None,
@@ -173,6 +177,7 @@ def _generate_pdf(
         format_,
         layer,
         portrait,
+        logo,
         legend,
     )
 
@@ -216,19 +221,28 @@ def draw_right_column(
     format_,
     layer: str,
     portrait=False,
+    logo: bytes | str | None = None,
     legend: Legend | None = None,
 ) -> None:
     normal_style = scale_style(format_, "Normal", 50)
     heading_style = scale_style(format_, "Heading1", 50)
     em = normal_style.fontSize  # ty: ignore[unresolved-attribute]
-
     max_width = width - margin
+
     smt_logo = svg2rlg(PDF_RESOURCES_PATH / "SketchMap_Logo.svg")
     smt_logo = resize_rlg_by_width(smt_logo, max_width)
+    logos = [smt_logo]
 
-    # logo_width = width - margin
-    # smt_logo2= svg2rlg(PDF_RESOURCES_PATH / "SketchMap_Logo.svg")
-    # smt_logo2 = resize_rlg_by_width(smt_logo, logo_width)
+    if logo is not None:
+        if isinstance(logo, str):
+            buffer = BytesIO(logo.encode())
+            buffer.seek(0)
+            logo_custom = svg2rlg(buffer)
+            logo_custom = resize_rlg_by_width(logo_custom, max_width)
+            if logo_custom.height > max_width / 2:
+                logo_custom = resize_rlg_by_height(logo_custom, max_width / 2)
+            space = flowables.Spacer(width, 2 * em)
+            logos.extend([space, logo_custom])
 
     compass_size = width * 0.20  # this is the current ratio of the right column width
     compass = get_compass(compass_size, portrait)
@@ -255,10 +269,8 @@ def draw_right_column(
     )  # height will be filled after list creation
     # order all elements in column
     flowables_ = [
-        smt_logo,
-        # smt_logo2,
+        *logos,
         flowables.Spacer(width, 2 * em),
-        # heigit_logo,
         *legend_elements,
         space_filler,
         compass,

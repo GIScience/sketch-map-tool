@@ -100,6 +100,7 @@ def generate_sketch_map(
     size: Size,
     scale: float,
     layer: str,
+    logo: bytes | None = None,
 ) -> BytesIO | AsyncResult:
     """Generate and returns a sketch map as PDF and stores the map frame in DB."""
     if layer.startswith("oam"):
@@ -118,6 +119,7 @@ def generate_sketch_map(
         format_,
         scale,
         layer,
+        logo,
     )
     db_client_celery.insert_map_frame(
         map_img,
