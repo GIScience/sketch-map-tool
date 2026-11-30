@@ -39,19 +39,33 @@
       </div>
       <form id="page-setup-form" action="/{{ lang }}/create/results" method="post" enctype=multipart/form-data>
 
-        <div class="filebokz" data-max-size="524288000" data-allowed-extensions="svg,jpeg,jpg,png">
-          <input type="file" id="file" name="logo" />
-          <label for="file">
-            <img id="cloud" class="no-files" src="{{ url_for("static", filename="assets/upload_cloud.svg" ) }}" alt="{{ _('red cloud icon') }}">
-            <strong class="no-files">{{ _('Choose file(s)') }}</strong>
-            <span class="no-files is-draggable">{{ _('or drag them here<br>(.png or .jpg)') }}</span>
-            <div class="files file-previews" data-content='<span>{name}</span> <span>({size})</span> <span class="fa fa-trash remove" aria-hidden="true">✗</span>' data-content-before='<i class="fa fa-file-o" aria-hidden="true"></i>' data-content-before-audio='<i class="fa fa-file-audio-o" aria-hidden="true"></i>' data-content-before-image='<img src="{url}">' data-content-before-text='<i class="fa fa-file-text-o" aria-hidden="true"></i>' data-content-before-video='<i class="fa fa-file-video-o" aria-hidden="true"></i>'>
+        <details>
+          <summary>{{ _('Print Your Logo on the SketchMap?') }}</summary>
+          <article>
+            <div class="filebokz" data-max-size="15728640" data-allowed-extensions="svg,jpeg,jpg,png">
+              <input type="file" id="file" name="logo" />
+              <label for="file">
+                <img id="cloud" class="no-files" src="{{ url_for("static", filename="assets/upload_cloud.svg" ) }}" alt="{{ _('red cloud icon') }}">
+                <strong class="no-files">{{ _('Optional: Choose your logo file') }}</strong>
+                <span
+                    class="no-files is-draggable">{{ _('or drag them here<br>(.svg, .png or .jpg)') }}</span>
+                <div
+                    class="files file-previews"
+                    data-content='<span>{name}</span> <button type="button" class="remove" aria-label="{{ _('Remove file') }} {name}">✗</button>'
+                    data-content-before='<i class="fa fa-file-o" aria-hidden="true"></i>'
+                    data-content-before-audio='<i class="fa fa-file-audio-o" aria-hidden="true"></i>'
+                    data-content-before-image='<img src="{url}">'
+                    data-content-before-text='<i class="fa fa-file-text-o" aria-hidden="true"></i>'
+                    data-content-before-video='<i class="fa fa-file-video-o" aria-hidden="true"></i>'>
 
+                </div>
+                <span class="error-msg"></span>
+              </label>
+              <span class="info">{{ _('Files:') }} <span class="file-count"></span> (<span
+                  class="size"></span>)&nbsp;&nbsp;&nbsp; {{ _('Max total size: 15 MB') }}</span>
             </div>
-            <span class="error-msg"></span>
-          </label>
-          <span class="info">{{ _('Files:') }} <span class="file-count"></span> (<span class="size"></span>)&nbsp;&nbsp;&nbsp; {{ _('Max total size: 500 MB') }}</span>
-        </div>
+          </article>
+        </details>
 
         <label for="format">{{ _('Paper Format') }}</label>
         <select id="format" name="format"></select>

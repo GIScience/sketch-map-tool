@@ -29,6 +29,8 @@ fileElement.addEventListener("file-removed", (e) => {
         setDisabled("agreeSubmitBtn", true);
         setDisabled("rejectSubmitBtn", true);
     }
+    // the remove button is gone after a file was removed -> return focus to the file input
+    e.currentTarget.querySelector("input[type=file]")?.focus();
 });
 
 document.forms.namedItem("upload").onsubmit = (event) => {

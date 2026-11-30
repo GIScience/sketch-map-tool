@@ -44,6 +44,26 @@ form {
     color: inherit;
 }
 
+/* visible focus ring for keyboard users (the file input itself is visually hidden) */
+.filebokz:has(input[type="file"]:focus-visible) label {
+    outline: var(--pico-outline-width, 2px) solid var(--pico-primary);
+    outline-offset: 2px;
+    background-color: var(--pico-primary-focus);
+}
+
+/* remove button: reset pico button styling, keep it keyboard focusable */
+.filebokz .files .file .remove {
+    all: unset;
+    cursor: pointer;
+    padding: 0 0.25rem;
+    border-radius: var(--pico-border-radius);
+}
+
+.filebokz .files .file .remove:focus-visible {
+    outline: var(--pico-outline-width, 2px) solid var(--pico-primary);
+    outline-offset: 2px;
+}
+
 #data-protection-section {
     display: flex;
     flex-direction: column;
