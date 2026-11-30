@@ -116,6 +116,10 @@ def validate_logo(files: list[FileStorage]) -> str | bytes | None:
         return None
 
     file = files[0]
+    data = file.read()
+    if not data:
+        return None
+    file.seek(0)
 
     try:
         match file.content_type:
