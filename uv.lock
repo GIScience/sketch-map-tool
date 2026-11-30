@@ -2630,7 +2630,7 @@ sdist = { url = "https://files.pythonhosted.org/packages/02/23/f6fa56f1b08dee2c3
 
 [[package]]
 name = "sketch-map-tool"
-version = "2026.11.16"
+version = "2026.11.30"
 source = { virtual = "." }
 default-groups = ["cpu", "dev", "gdal-3-13-3"]
 dependencies = [
