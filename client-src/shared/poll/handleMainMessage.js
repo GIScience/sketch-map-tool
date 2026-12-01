@@ -15,6 +15,7 @@ function handleMainMessage(results) {
     } else {
         element.querySelector(".error").classList.toggle("hidden");
     }
+    return results;
 }
 
 export {
