@@ -3,6 +3,7 @@
  *     either successful, partly successful or completely failed
  *     The function assumes a text container element with the id "main-message"
  * @param {Array<{response: Response, jsonBody: *}>} results
+ * @return {Array<{response: Response, jsonBody: *}>}
  */
 function handleMainMessage(results) {
     const responses = results.map(res => res.response);
