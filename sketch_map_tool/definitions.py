@@ -29,15 +29,15 @@ COLORS = {
     "7": "yellow",
 }
 
-# https://semantic-ui.com/usage/theming.html
+# https://observablehq.com/@d3/color-schemes (Categorical Set1)
 COLOR_HEX = {
+    "red": "#e41a1c",
+    "blue": "#377eb8",
+    "green": "#4daf4a",
+    "orange": "#ff7f00",
+    "yellow": "#ffff33",
+    "pink": "#f781bf",
     "black": "#000000",
-    "blue": "#0E6EB8",
-    "green": "#016936",
-    "orange": "#FE9A76",
-    "pink": "#FF1493",
-    "red": "#B03060",
-    "yellow": "#FFD700",
 }
 
 # Resources for PDF generation
