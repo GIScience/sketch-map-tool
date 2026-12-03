@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sketch-map-tool\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 14:34+0000\n"
-"PO-Revision-Date: 2026-11-30 14:34\n"
+"POT-Creation-Date: 2026-12-03 13:49+0000\n"
+"PO-Revision-Date: 2026-12-03 13:50\n"
 "Last-Translator: \n"
 "Language-Team: Spanish\n"
 "MIME-Version: 1.0\n"
@@ -103,7 +103,7 @@ msgstr "Los campos JSON de referencia literaria no deben contener cadenas de car
 msgid "Layer name should start with osm, esri or oam."
 msgstr ""
 
-#: sketch_map_tool/validators.py:140
+#: sketch_map_tool/validators.py:144
 msgid "Logo must be a PNG, JPEG or SVG. Content type must be image/png, image/jpeg or image/svg+xml"
 msgstr ""
 
@@ -160,7 +160,7 @@ msgid "The Sketch Map Tool is an easy-to-use tool for participatory mapping thro
 "            and analysis of local spatial knowledge and perceptions with pens and paper maps, the so-called Sketch Maps.\n"
 "            The Sketch Map Tool is an open-source web application. It facilitates the creation, usage and the\n"
 "            digitization of paper-based maps with OpenStreetMap and satellite data."
-msgstr ""
+msgstr "El Sketch Map Tool es una herramienta fácil de usar, desarrollada para el mapeo participativo a través de la colección  offline, digitalización y georeferenciación de datos locales. La solución de baja tecnología está diseñada para simplificar la colección y el análisis del conocimiento espacial local y las percepciones con lápices y mapas de papel, los llamados Sketch Maps. El Sketch Map Tool es una aplicación web de código abierto. Facilita la creación, el uso,  la digitalización y el análisis de mapas impresos con OpenStreetMap y datos satelitales."
 
 #: sketch_map_tool/templates/about.html:23
 msgid "Sketch Map Tool Mapping"
@@ -777,13 +777,22 @@ msgid " Prior to the mapping activities, the team organized community\n"
 "    community members who had been affected by recent floods. The selection\n"
 "    process had no age restrictions and emphasized maintaining an equal ratio of\n"
 "    men and women at the meetings. "
-msgstr ""
+msgstr " Antes de las actividades de mapeo, el equipo organizó reuniones comunitarias\n"
+"    para garantizar la participación de los habitantes a lo largo de todo el proceso. Se contactó con los habitantes\n"
+"    de las localidades propensas a inundaciones a través de la red de confianza de la\n"
+"    Cruz Roja de Timor-Leste y sus filiales locales. Se invitó a representantes comunitarios de\n"
+"    cada localidad a participar en estas reuniones y se les pidió que acudieran acompañados de\n"
+"    miembros de la comunidad que hubieran sido afectados por inundaciones recientes. El proceso de selección\n"
+"    no estableció restricciones de edad y puso especial énfasis en garantizar una participación equitativa de\n"
+"    hombres y mujeres en las reuniones. "
 
 #: sketch_map_tool/templates/case-study-timor-leste.html:82
 msgid " The participants mapped the extent and location of historic flood\n"
 "    events on one map, and on a second map, they identified capacities such as\n"
 "    evacuation sites and natural protection areas. "
-msgstr ""
+msgstr " Los participantes marcaron la extensión y la ubicación de las inundaciones ocurridas\n"
+"    en el pasado en un mapa, y en un segundo mapa identificaron capacidades locales, como\n"
+"    los lugares de evacuación y las zonas de protección natural. "
 
 #: sketch_map_tool/templates/case-study-timor-leste.html:90
 msgid "This Sketch Map shows the result of community mappers marking\n"
@@ -793,7 +802,7 @@ msgstr ""
 
 #: sketch_map_tool/templates/case-study-timor-leste.html:96
 msgid "How were the Sketch Maps analyzed?"
-msgstr ""
+msgstr "¿Cómo se analizaron los Sketch Maps?"
 
 #: sketch_map_tool/templates/case-study-timor-leste.html:98
 msgid " The mappings on the Sketch Maps were combined with other collected\n"
@@ -801,20 +810,29 @@ msgid " The mappings on the Sketch Maps were combined with other collected\n"
 "    (in this case, ArcPro was used). The community mapping results were also\n"
 "    used to improve OSM data by adding local names to rivers, villages, and\n"
 "    including nature conservation areas directly via the OSM editor. "
-msgstr ""
+msgstr "Las anotaciones de los Sketch Maps se combinaron con otros datos locales\n"
+"    recopilados y se visualizaron en un mapa comunitario mediante un software de información geográfica\n"
+"    (en este caso, ArcGIS Pro). Los resultados del mapeo comunitario también se\n"
+"    utilizaron para mejorar los datos de OSM, incorporando los nombres locales de ríos y localidades,\n"
+"    así como zonas de conservación de la naturaleza, directamente a través del editor de OSM."
 
 #: sketch_map_tool/templates/case-study-timor-leste.html:106
 msgid " The gathered information and created maps were used to support local\n"
 "    communities and decision- makers in making informed decisions and\n"
 "    facilitating anticipatory action planning. "
-msgstr ""
+msgstr "La información recopilada y los mapas elaborados se utilizaron para apoyar a las\n"
+"    comunidades locales y a los responsables de la toma de decisiones a la hora de tomar decisiones informadas\n"
+"    y facilitar la planificación de acciones anticipatorias."
 
 #: sketch_map_tool/templates/case-study-timor-leste.html:114
 msgid " This Community map shows the results of the different mapping\n"
 "      activities conducted in the area including the historical flood areas\n"
 "      mapped in the Sketch Map. © Red Cross Red Crescent Cli- mate Centre team\n"
 "      for Anticipatory Action."
-msgstr ""
+msgstr " Este mapa comunitario muestra los resultados de las distintas actividades de mapeo\n"
+"      realizadas en la zona, incluidas las áreas inundadas en el pasado\n"
+"      que se marcaron en el Sketch Map. © Equipo de Acción Anticipatoria\n"
+"      del Centro del Clima de la Cruz Roja y de la Media Luna Roja."
 
 #: sketch_map_tool/templates/case-study-timor-leste.html:121
 msgid "Lessons learnt"
@@ -956,7 +974,7 @@ msgstr "Configuración de la página"
 
 #: sketch_map_tool/templates/create.html:31
 #: sketch_map_tool/templates/digitize-preview.html:47
-#: sketch_map_tool/templates/digitize-preview.html:138
+#: sketch_map_tool/templates/digitize-preview.html:137
 msgid "Close"
 msgstr "Cerrar"
 
@@ -989,7 +1007,7 @@ msgstr ""
 #: sketch_map_tool/templates/create.html:51
 #: sketch_map_tool/templates/digitize.html:34
 msgid "Remove file"
-msgstr ""
+msgstr "Eliminar el archivo"
 
 #: sketch_map_tool/templates/create.html:56
 #: sketch_map_tool/templates/digitize.html:39
@@ -998,7 +1016,7 @@ msgstr "Archivos:"
 
 #: sketch_map_tool/templates/create.html:56
 msgid "Max total size: 15 MB"
-msgstr ""
+msgstr "Tamaño máximo total: 15 MB"
 
 #: sketch_map_tool/templates/create.html:61
 msgid "Paper Format"
@@ -1014,72 +1032,72 @@ msgid "NEXT"
 msgstr "SIGUIENTE"
 
 #: sketch_map_tool/templates/create.html:80
-#: sketch_map_tool/templates/digitize-preview.html:74
+#: sketch_map_tool/templates/digitize-preview.html:73
 msgid "Add OpenAerialMap Layer"
 msgstr ""
 
 #: sketch_map_tool/templates/create.html:82
-#: sketch_map_tool/templates/digitize-preview.html:76
+#: sketch_map_tool/templates/digitize-preview.html:75
 msgid "<a href=\"https://map.openaerialmap.org\" target=\"_blank\">Browse</a> the OpenAerialMap collection to find aerial images. Once you’ve selected an image, simply copy its ID and paste it here."
 msgstr ""
 
 #: sketch_map_tool/templates/create.html:85
-#: sketch_map_tool/templates/digitize-preview.html:79
+#: sketch_map_tool/templates/digitize-preview.html:78
 msgid "No image for given ID could be found on OpenAerialMap. Please check given ID and try again."
 msgstr ""
 
 #: sketch_map_tool/templates/create.html:88
-#: sketch_map_tool/templates/digitize-preview.html:82
+#: sketch_map_tool/templates/digitize-preview.html:81
 msgid "Cancel"
 msgstr "Anular"
 
 #: sketch_map_tool/templates/create.html:89
-#: sketch_map_tool/templates/digitize-preview.html:83
+#: sketch_map_tool/templates/digitize-preview.html:82
 msgid "Add to Map"
 msgstr ""
 
 #: sketch_map_tool/templates/create.html:100
-#: sketch_map_tool/templates/digitize-preview.html:94
+#: sketch_map_tool/templates/digitize-preview.html:93
 msgid "OpenAerialMap Metadata"
 msgstr ""
 
 #: sketch_map_tool/templates/create.html:108
-#: sketch_map_tool/templates/digitize-preview.html:102
+#: sketch_map_tool/templates/digitize-preview.html:101
 msgid "Title"
 msgstr ""
 
 #: sketch_map_tool/templates/create.html:112
-#: sketch_map_tool/templates/digitize-preview.html:106
+#: sketch_map_tool/templates/digitize-preview.html:105
 msgid "Date"
 msgstr ""
 
 #: sketch_map_tool/templates/create.html:116
-#: sketch_map_tool/templates/digitize-preview.html:110
+#: sketch_map_tool/templates/digitize-preview.html:109
 msgid "Resolution"
 msgstr ""
 
 #: sketch_map_tool/templates/create.html:120
-#: sketch_map_tool/templates/digitize-preview.html:114
+#: sketch_map_tool/templates/digitize-preview.html:113
 msgid "Provider"
 msgstr ""
 
 #: sketch_map_tool/templates/create.html:124
-#: sketch_map_tool/templates/digitize-preview.html:118
+#: sketch_map_tool/templates/digitize-preview.html:117
 msgid "Platform"
 msgstr ""
 
 #: sketch_map_tool/templates/create.html:128
-#: sketch_map_tool/templates/digitize-preview.html:122
+#: sketch_map_tool/templates/digitize-preview.html:121
 msgid "License"
 msgstr ""
 
 #: sketch_map_tool/templates/create.html:132
-#: sketch_map_tool/templates/digitize-preview.html:126
+#: sketch_map_tool/templates/digitize-preview.html:125
 msgid "Item Id"
 msgstr ""
 
 #: sketch_map_tool/templates/create.html:138
-#: sketch_map_tool/templates/digitize-preview.html:132
+#: sketch_map_tool/templates/digitize-preview.html:131
 msgid "OK"
 msgstr ""
 
@@ -1124,40 +1142,44 @@ msgid "Sketch Map Results"
 msgstr ""
 
 #: sketch_map_tool/templates/digitize-preview.html:46
-#: sketch_map_tool/templates/digitize-preview.html:165
+#: sketch_map_tool/templates/digitize-preview.html:163
 msgid "Legend"
 msgstr "Leyenda"
 
 #: sketch_map_tool/templates/digitize-preview.html:49
 msgid "Map Title and Legend"
-msgstr ""
+msgstr "Título del mapa y leyenda"
 
 #: sketch_map_tool/templates/digitize-preview.html:57
 msgid " &plus; Add a custom title (optional)"
-msgstr ""
+msgstr " &plus; Añadir un título personalizado (opcional)"
 
 #: sketch_map_tool/templates/digitize-preview.html:57
 msgid "Legend title"
 msgstr ""
 
-#: sketch_map_tool/templates/digitize-preview.html:67
+#: sketch_map_tool/templates/digitize-preview.html:61
+msgid "Legend entries, click to edit"
+msgstr ""
+
+#: sketch_map_tool/templates/digitize-preview.html:66
 msgid "Download Results"
 msgstr ""
 
-#: sketch_map_tool/templates/digitize-preview.html:137
-#: sketch_map_tool/templates/digitize-preview.html:159
+#: sketch_map_tool/templates/digitize-preview.html:136
+#: sketch_map_tool/templates/digitize-preview.html:157
 msgid "Errors"
 msgstr ""
 
-#: sketch_map_tool/templates/digitize-preview.html:144
+#: sketch_map_tool/templates/digitize-preview.html:143
 msgid "An unexpected error occurred on our server. Please contact the Sketch Map Tool support at"
 msgstr ""
 
-#: sketch_map_tool/templates/digitize-preview.html:146
+#: sketch_map_tool/templates/digitize-preview.html:145
 msgid "and include the following details:"
 msgstr ""
 
-#: sketch_map_tool/templates/digitize-preview.html:171
+#: sketch_map_tool/templates/digitize-preview.html:169
 msgid "Results"
 msgstr ""
 
@@ -1209,11 +1231,12 @@ msgstr ""
 #: sketch_map_tool/templates/digitize-results.html:71
 msgid "We are extracting and georeferencing the color markings of your Sketch Maps.<br>\n"
 "                        Please be patient this can take 2-10 minutes."
-msgstr ""
+msgstr "Estamos extrayendo y georreferenciando las marcas de colores de tus Sketch Maps.<br>\n"
+"                        Ten paciencia, este proceso puede tardar entre 2 y 10 minutos."
 
 #: sketch_map_tool/templates/digitize-results.html:77
 msgid "We have extracted and georeferenced the color markings of your Sketch Maps.<br>\n"
-"                        Opens in mapping software, e.g. QGIS, ArcGIS, uMap or geojson.io"
+"                        Opens in mapping software, e.g. QGIS, ArcGIS, <a id=\"umap-link\" href=\"#\" target=\"_blank\">uMap</a> or <a id=\"geojsonio-link\" href=\"#\" target=\"_blank\">geojson.io</a>"
 msgstr ""
 
 #: sketch_map_tool/templates/digitize-results.html:85
@@ -1674,30 +1697,34 @@ msgstr "FINALMENTE:"
 #: sketch_map_tool/templates/help.html:416
 msgid "\n"
 "        From Map to Action"
-msgstr ""
+msgstr "\n"
+"        Del mapa a la acción"
 
 #: sketch_map_tool/templates/help.html:421
 msgid "Showing all the markings from your Sketch Maps on one map helps you see patterns, discuss them with others, and turn local knowledge into concrete action."
-msgstr ""
+msgstr "Mostrar todas las marcas de tus Sketch Maps en un solo mapa te ayuda a ver los patrones, discutirlos con otros y convertir el conocimiento local en acciones concretas."
 
 #: sketch_map_tool/templates/help.html:426
 msgid "You need a Geographic Information System (GIS) to open your digitized markings. There are several open-source and free GIS tools:\n"
 "        "
-msgstr ""
+msgstr "Necesitas un Sistema de Información Geográfica (SGI) para abrir tus marcas digitalizadas. Hay varias herramientas SIG gratuitas y de código abierto:\n"
+"        "
 
 #: sketch_map_tool/templates/help.html:436
 msgid "For more tips on how to open and analyze your markings and how to create a result map, take a look at our\n"
 "                    <a href=\"https://giscience.github.io/gis-training-resource-center/en/Mobile_Data_collection/en_SMT_ex4_.html\"\n"
 "        target=\"_blank\">training lectures</a>:"
-msgstr ""
+msgstr "Para obtener más consejos sobre cómo abrir y analizar tus marcas y cómo crear un mapa de resultados, consulta nuestros\n"
+"                    <a href=\"https://giscience.github.io/gis-training-resource-center/en/Mobile_Data_collection/en_SMT_ex4_.html\"\n"
+"        target=\"_blank\">materiales de formación</a>:"
 
 #: sketch_map_tool/templates/help.html:442
 msgid "Learn how to create a basic visualization in QGIS and uMap"
-msgstr ""
+msgstr "Aprende cómo crear una visualización básica en QGIS y uMap"
 
 #: sketch_map_tool/templates/help.html:446
 msgid "Learn how to analyze your markings by creating a heatmap"
-msgstr ""
+msgstr "Aprende cómo analizar tus marcas creando un mapa de calor"
 
 #: sketch_map_tool/templates/help.html:453
 msgid "Data storage and security"
@@ -1761,7 +1788,9 @@ msgstr "Es posible mejorar aún más la precisión incorporando a los modelos ot
 msgid "For more detailed and technical information, take a look at our\n"
 "                                <a href=\"https://github.com/GIScience/sketch-map-tool/blob/main/docs/action-diagram.png\" target=\"_blank\">GitHub</a>\n"
 "                            and the following figure."
-msgstr ""
+msgstr "Para obtener información más detallada y técnica, consulta nuestro nuestra\n"
+"                                <a href=\"https://github.com/GIScience/sketch-map-tool/blob/main/docs/action-diagram.png\" target=\"_blank\">GitHub</a>\n"
+"                            y a la siguiente gráfica."
 
 #: sketch_map_tool/templates/help.html:508
 msgid "Data storage and security workflow."
@@ -1837,7 +1866,10 @@ msgid "The Sketch Map Tool has been primarily developed for research questions r
 "                Since then, it has been used world wide for a variety of topics like vulnerability and capacity mapping or risk\n"
 "                mapping in general, city planning, mapping of cultural sites and many more.\n"
 "                Check out our <b>Case Studies</b> to learn more."
-msgstr ""
+msgstr "El Sketch Map Tool se desarrolló inicialmente para abordar cuestiones de investigación relacionadas con las inundaciones y la reducción del riesgo de desastres.\n"
+"                Desde entonces, se ha utilizado en todo el mundo en diversos ámbitos, como el mapeo de vulnerabilidades y capacidades, el mapeo\n"
+"                de riesgos en general, la planificación urbana, el mapeo de sitios culturales y muchos otros.\n"
+"                Consulta nuestros <b>casos de estudio</b> para obtener más información."
 
 #: sketch_map_tool/templates/help.html:570
 msgid "How does mapping work with the Sketch Map Tool?"
@@ -1856,12 +1888,13 @@ msgstr "La población local puede, por ejemplo, dibujar zonas inundadas como cal
 
 #: sketch_map_tool/templates/help.html:580
 msgid "Is it possible to find a certain location by coordinates?"
-msgstr ""
+msgstr "¿Es posible encontrar una determinada ubicación por coordenadas?"
 
 #: sketch_map_tool/templates/help.html:582
 msgid "In the search field, instead of a place name, you can simply enter your LAT, LON coordinates including \n"
 "\t\t\tthe hemisphere information (e.g. 1.2921° S and 36.8219° E )."
-msgstr ""
+msgstr "En el campo de búsqueda, en lugar del nombre de un lugar, puedes introducir directamente las coordenadas de latitud y longitud (LAT, LON), incluyendo\n"
+"\t\t\tla información del hemisferio (p. ej., 1.2921° S y 36.8219° E)."
 
 #: sketch_map_tool/templates/help.html:587
 msgid "How large can my study area be?"
@@ -2063,7 +2096,7 @@ msgstr ""
 
 #: sketch_map_tool/templates/usage.html:31
 msgid "For how many countries have Sketch Maps been created?"
-msgstr ""
+msgstr "¿Para cuántos países se han creado Sketch Maps?"
 
 #: sketch_map_tool/upload_processing/qr_code_reader.py:38
 msgid "QR-Code could not be detected."
