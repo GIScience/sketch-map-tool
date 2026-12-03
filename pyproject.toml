@@ -1,6 +1,6 @@
 [project]
 name = "sketch_map_tool"
-version = "2026.11.30"
+version = "2026.12.3"
 description = ""
 readme = "README.md"
 requires-python = ">=3.14, <3.15"
