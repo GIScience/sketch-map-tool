@@ -196,11 +196,43 @@ export async function buildLegendEntries(groups: RawLegendEntry[], styleFunction
 /**
  * The legend of the preview: holds the entries (the single source of truth), renders them into
  * a list element and serializes them (`JSON.stringify(legend)`) for the backend.
+ *
+ * The labels are editable: a click on the list turns all labels into text inputs (edit mode),
+ * leaving the list (focus moves elsewhere) or Enter saves them, Escape discards the changes.
  */
 export class Legend {
     private legendEntries: LegendEntry[] = [];
+    /** the labels are shown as text inputs */
+    private editing = false;
+    /** the user has changed at least one label */
+    private edited = false;
 
-    constructor(private readonly list: HTMLUListElement) {}
+    constructor(private readonly list: HTMLUListElement) {
+        list.addEventListener("click", (event) => {
+            if (this.editing || this.legendEntries.length === 0) return;
+            const item = (event.target as Element).closest("li");
+            const index = item ? [...list.children].indexOf(item) : 0;
+            this.startEditing(Math.max(index, 0));
+        });
+        list.addEventListener("keydown", (event) => {
+            if (!this.editing) {
+                if (event.target === list && (event.key === "Enter" || event.key === " ")) {
+                    event.preventDefault(); // Space would scroll, Enter would submit the form
+                    this.startEditing(0);
+                }
+            } else if (event.key === "Enter") {
+                event.preventDefault(); // Enter in an input would submit the results form
+                this.stopEditing(true, true);
+            } else if (event.key === "Escape") {
+                event.preventDefault();
+                this.stopEditing(false, true);
+            }
+        });
+        list.addEventListener("focusout", (event) => {
+            const next = event.relatedTarget as Node | null;
+            if (this.editing && !(next && list.contains(next))) this.stopEditing(true, false);
+        });
+    }
 
     /** Copies of the entries: changing them does not change the legend (use the setters for that). */
     getLegendEntries(): LegendEntry[] {
@@ -209,6 +241,8 @@ export class Legend {
 
     setLegendEntries(entries: LegendEntry[]) {
         this.legendEntries = entries.map((entry) => ({ ...entry }));
+        this.editing = false;
+        this.edited = false;
         this.render();
     }
 
@@ -239,11 +273,51 @@ export class Legend {
 
     /** Fills the list with one item per entry: symbol image, label and count, e.g. "📍 blue (3)". */
     render() {
-        this.list.replaceChildren(...this.legendEntries.map(renderEntry));
+        this.list.replaceChildren(...this.legendEntries.map((entry) => renderEntry(entry, this.editing)));
+        this.list.classList.toggle("legend-list-editing", this.editing);
+        this.list.classList.toggle("legend-list-edited", this.edited);
+    }
+
+    /** Shows all labels as inputs and focuses the one of the entry at `index`. */
+    private startEditing(index: number) {
+        this.editing = true;
+        this.render();
+        const input = this.labelInputs()[index] ?? this.labelInputs()[0];
+        input?.focus();
+        input?.select();
+    }
+
+    /**
+     * Leaves edit mode. With `commit` the input values become the labels (an empty one falls
+     * back to the color name), otherwise they are discarded. With `refocus` the list keeps the
+     * focus (keyboard: Enter/Escape), not when the focus has already moved elsewhere.
+     */
+    private stopEditing(commit: boolean, refocus: boolean) {
+        if (commit) {
+            this.labelInputs().forEach((input, index) => {
+                const entry = this.legendEntries[index];
+                if (!entry) return;
+                const label = input.value.trim() || entry.color;
+                if (label !== entry.label) {
+                    entry.label = label;
+                    this.edited = true;
+                }
+            });
+        }
+        this.editing = false;
+        this.render();
+        // the selection of a removed input can remain in the list as a caret that cannot edit
+        const selection = window.getSelection();
+        if (selection?.anchorNode && this.list.contains(selection.anchorNode)) selection.removeAllRanges();
+        if (refocus) this.list.focus();
+    }
+
+    private labelInputs(): HTMLInputElement[] {
+        return [...this.list.querySelectorAll<HTMLInputElement>(".legend-label-input")];
     }
 }
 
-function renderEntry(entry: LegendEntry): HTMLLIElement {
+function renderEntry(entry: LegendEntry, editing: boolean): HTMLLIElement {
     const item = document.createElement("li");
     item.title = `${entry.color} ${entry.type === "point" ? "points" : "areas"}: ${entry.count}`;
 
@@ -262,7 +336,20 @@ function renderEntry(entry: LegendEntry): HTMLLIElement {
     count.className = "legend-count";
     count.textContent = `(${entry.count})`;
 
-    item.append(symbol, entry.label, " ", count);
+    let label: Node = document.createTextNode(entry.label);
+    if (editing) {
+        // no name: the labels are sent as part of "legend-entries", not as separate form fields
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "legend-label-input";
+        input.value = entry.label;
+        input.placeholder = entry.color;
+        input.autocomplete = "off";
+        input.setAttribute("aria-label", `Label for ${entry.color} ${entry.type === "point" ? "points" : "areas"}`);
+        label = input;
+    }
+
+    item.append(symbol, label, " ", count);
     return item;
 }
 

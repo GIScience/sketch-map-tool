@@ -56,6 +56,11 @@
     }
 }
 
+/* hover background of the editable title and legend entries */
+#legend {
+    --legend-hover-background: hsl(201deg 97% 95%);
+}
+
 .legend-title-wrapper {
     /* pen icon: tip at its bottom-left corner */
     --pen-height: 1rem;
@@ -109,6 +114,11 @@
     font-style: italic;
 }
 
+/* hover: tinted background (more specific than the rule above, so it also wins with text) */
+#legend-title:hover:not(:focus) {
+    --pico-background-color: var(--legend-hover-background);
+}
+
 /* "optional title, click to add" hint: empty and not being edited.
    Excluding :focus leaves focus to Pico's normal focus style. */
 #legend-title:placeholder-shown:not(:focus) {
@@ -130,18 +140,87 @@
 }
 
 
-.legend-list {
+.legend-list-wrapper {
+    /* same pen as the title */
+    --pen-height: 1rem;
+    --pen-width: calc(var(--pen-height) * 1780 / 2080);
+
+    position: relative;
     margin: var(--pico-spacing);
-    padding: 0 0 0 var(--pico-spacing);
+
+    /* nothing to edit before the results are loaded */
+    &:has(.legend-list:empty) {
+        display: none;
+    }
+}
+
+/* editable: dashed border like the empty title, gone once the labels have been edited */
+.legend-list {
+    margin: 0;
+    padding: 0.5rem calc(var(--pen-width) + 1rem) 0.5rem var(--pico-spacing);
+    border: 2px dashed var(--heigit-red);
+    border-radius: 1.5rem;
+    cursor: text;
+
+    /* no caret or selection in the plain labels: they are only editable in edit mode */
+    user-select: none;
+    transition: border-color var(--pico-transition);
+
+    &:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 var(--pico-outline-width) var(--pico-primary-focus);
+    }
+}
+
+.legend-list-editing {
+    border-style: solid;
+    border-color: var(--pico-primary-border);
+    cursor: auto;
+    user-select: auto;
+}
+
+.legend-list-edited:not(.legend-list-editing) {
+    border-color: transparent;
+}
+
+/* the pen sits in the first row, aligned with the title's pen */
+.legend-list-icon {
+    position: absolute;
+
+    /* border + list padding + item padding + centered in the 1.5rem row (.legend-symbol height) */
+    top: calc(2px + 0.5rem + 0.3rem + (1.5rem - var(--pen-height)) / 2);
+    right: 0.75rem; /* --pen-right of the title */
+    width: var(--pen-width);
+    height: var(--pen-height);
+    pointer-events: none; /* clicks reach the list */
+}
+
+/* compact inputs, so the rows keep their height in edit mode */
+.legend-list .legend-label-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: auto;
+    margin: 0;
+    padding: 0 0.5rem;
+    font: inherit;
 }
 
 .legend-list li {
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    margin: 0;
-    padding: 0.3rem 0;
+
+    /* room for the hover background, without moving the content */
+    margin: 0 0 0 -0.5rem;
+    padding: 0.3rem 0.5rem;
+    border-radius: 0.75rem;
     list-style: none;
+    transition: background-color var(--pico-transition);
+}
+
+/* hover: tinted background (not in edit mode, the inputs show their own state) */
+.legend-list:not(.legend-list-editing) li:hover {
+    background-color: var(--legend-hover-background);
 }
 
 /* same box for pins and squares, so the color names line up */

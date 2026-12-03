@@ -46,7 +46,7 @@ export function addGeoJSONPreviewLayer(map: Map, href: string) {
     const vectorLayer = new VectorLayer({
         source: vectorSource,
         style: createSimpleStyleFunction({
-            markerStyle: "pin",
+            markerStyle: "shape",
             defaults: { "marker-symbol": "circle" }
         }),
         zIndex: Infinity
