@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sketch-map-tool\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 14:34+0000\n"
-"PO-Revision-Date: 2026-11-30 14:34\n"
+"POT-Creation-Date: 2026-12-03 13:49+0000\n"
+"PO-Revision-Date: 2026-12-03 13:50\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
 "MIME-Version: 1.0\n"
@@ -103,7 +103,7 @@ msgstr "Les champs JSON \"literature reference\" ne doivent pas contenir de cha�
 msgid "Layer name should start with osm, esri or oam."
 msgstr ""
 
-#: sketch_map_tool/validators.py:140
+#: sketch_map_tool/validators.py:144
 msgid "Logo must be a PNG, JPEG or SVG. Content type must be image/png, image/jpeg or image/svg+xml"
 msgstr ""
 
@@ -959,7 +959,7 @@ msgstr "Configuration de la page"
 
 #: sketch_map_tool/templates/create.html:31
 #: sketch_map_tool/templates/digitize-preview.html:47
-#: sketch_map_tool/templates/digitize-preview.html:138
+#: sketch_map_tool/templates/digitize-preview.html:137
 msgid "Close"
 msgstr "Fermer"
 
@@ -993,7 +993,7 @@ msgstr ""
 #: sketch_map_tool/templates/create.html:51
 #: sketch_map_tool/templates/digitize.html:34
 msgid "Remove file"
-msgstr ""
+msgstr "Effacer le fichier"
 
 #: sketch_map_tool/templates/create.html:56
 #: sketch_map_tool/templates/digitize.html:39
@@ -1002,7 +1002,7 @@ msgstr "Fichiers :"
 
 #: sketch_map_tool/templates/create.html:56
 msgid "Max total size: 15 MB"
-msgstr ""
+msgstr "Taille totale maximale : 15 Mo"
 
 #: sketch_map_tool/templates/create.html:61
 msgid "Paper Format"
@@ -1018,72 +1018,72 @@ msgid "NEXT"
 msgstr "SUIVANT"
 
 #: sketch_map_tool/templates/create.html:80
-#: sketch_map_tool/templates/digitize-preview.html:74
+#: sketch_map_tool/templates/digitize-preview.html:73
 msgid "Add OpenAerialMap Layer"
 msgstr ""
 
 #: sketch_map_tool/templates/create.html:82
-#: sketch_map_tool/templates/digitize-preview.html:76
+#: sketch_map_tool/templates/digitize-preview.html:75
 msgid "<a href=\"https://map.openaerialmap.org\" target=\"_blank\">Browse</a> the OpenAerialMap collection to find aerial images. Once you’ve selected an image, simply copy its ID and paste it here."
 msgstr ""
 
 #: sketch_map_tool/templates/create.html:85
-#: sketch_map_tool/templates/digitize-preview.html:79
+#: sketch_map_tool/templates/digitize-preview.html:78
 msgid "No image for given ID could be found on OpenAerialMap. Please check given ID and try again."
 msgstr ""
 
 #: sketch_map_tool/templates/create.html:88
-#: sketch_map_tool/templates/digitize-preview.html:82
+#: sketch_map_tool/templates/digitize-preview.html:81
 msgid "Cancel"
 msgstr "Annuler"
 
 #: sketch_map_tool/templates/create.html:89
-#: sketch_map_tool/templates/digitize-preview.html:83
+#: sketch_map_tool/templates/digitize-preview.html:82
 msgid "Add to Map"
 msgstr ""
 
 #: sketch_map_tool/templates/create.html:100
-#: sketch_map_tool/templates/digitize-preview.html:94
+#: sketch_map_tool/templates/digitize-preview.html:93
 msgid "OpenAerialMap Metadata"
 msgstr ""
 
 #: sketch_map_tool/templates/create.html:108
-#: sketch_map_tool/templates/digitize-preview.html:102
+#: sketch_map_tool/templates/digitize-preview.html:101
 msgid "Title"
 msgstr ""
 
 #: sketch_map_tool/templates/create.html:112
-#: sketch_map_tool/templates/digitize-preview.html:106
+#: sketch_map_tool/templates/digitize-preview.html:105
 msgid "Date"
 msgstr ""
 
 #: sketch_map_tool/templates/create.html:116
-#: sketch_map_tool/templates/digitize-preview.html:110
+#: sketch_map_tool/templates/digitize-preview.html:109
 msgid "Resolution"
 msgstr ""
 
 #: sketch_map_tool/templates/create.html:120
-#: sketch_map_tool/templates/digitize-preview.html:114
+#: sketch_map_tool/templates/digitize-preview.html:113
 msgid "Provider"
 msgstr ""
 
 #: sketch_map_tool/templates/create.html:124
-#: sketch_map_tool/templates/digitize-preview.html:118
+#: sketch_map_tool/templates/digitize-preview.html:117
 msgid "Platform"
 msgstr ""
 
 #: sketch_map_tool/templates/create.html:128
-#: sketch_map_tool/templates/digitize-preview.html:122
+#: sketch_map_tool/templates/digitize-preview.html:121
 msgid "License"
 msgstr ""
 
 #: sketch_map_tool/templates/create.html:132
-#: sketch_map_tool/templates/digitize-preview.html:126
+#: sketch_map_tool/templates/digitize-preview.html:125
 msgid "Item Id"
 msgstr ""
 
 #: sketch_map_tool/templates/create.html:138
-#: sketch_map_tool/templates/digitize-preview.html:132
+#: sketch_map_tool/templates/digitize-preview.html:131
 msgid "OK"
 msgstr ""
 
@@ -1128,7 +1128,7 @@ msgid "Sketch Map Results"
 msgstr ""
 
 #: sketch_map_tool/templates/digitize-preview.html:46
-#: sketch_map_tool/templates/digitize-preview.html:165
+#: sketch_map_tool/templates/digitize-preview.html:163
 msgid "Legend"
 msgstr "Légende"
 
@@ -1144,24 +1144,28 @@ msgstr ""
 msgid "Legend title"
 msgstr ""
 
-#: sketch_map_tool/templates/digitize-preview.html:67
+#: sketch_map_tool/templates/digitize-preview.html:61
+msgid "Legend entries, click to edit"
+msgstr ""
+
+#: sketch_map_tool/templates/digitize-preview.html:66
 msgid "Download Results"
 msgstr ""
 
-#: sketch_map_tool/templates/digitize-preview.html:137
-#: sketch_map_tool/templates/digitize-preview.html:159
+#: sketch_map_tool/templates/digitize-preview.html:136
+#: sketch_map_tool/templates/digitize-preview.html:157
 msgid "Errors"
 msgstr ""
 
-#: sketch_map_tool/templates/digitize-preview.html:144
+#: sketch_map_tool/templates/digitize-preview.html:143
 msgid "An unexpected error occurred on our server. Please contact the Sketch Map Tool support at"
 msgstr ""
 
-#: sketch_map_tool/templates/digitize-preview.html:146
+#: sketch_map_tool/templates/digitize-preview.html:145
 msgid "and include the following details:"
 msgstr ""
 
-#: sketch_map_tool/templates/digitize-preview.html:171
+#: sketch_map_tool/templates/digitize-preview.html:169
 msgid "Results"
 msgstr ""
 
@@ -1217,7 +1221,7 @@ msgstr ""
 
 #: sketch_map_tool/templates/digitize-results.html:77
 msgid "We have extracted and georeferenced the color markings of your Sketch Maps.<br>\n"
-"                        Opens in mapping software, e.g. QGIS, ArcGIS, uMap or geojson.io"
+"                        Opens in mapping software, e.g. QGIS, ArcGIS, <a id=\"umap-link\" href=\"#\" target=\"_blank\">uMap</a> or <a id=\"geojsonio-link\" href=\"#\" target=\"_blank\">geojson.io</a>"
 msgstr ""
 
 #: sketch_map_tool/templates/digitize-results.html:85
