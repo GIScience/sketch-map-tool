@@ -32,6 +32,7 @@ const vectorResultsUrl = `/api/status/${getUUIDFromURL()}/vector-results`;
 initBottomSheets();
 initLegendInfo();
 initLegendTitle();
+// init legend entries
 const legend = new Legend(document.querySelector<HTMLUListElement>("#legend-list")!);
 legend.attachToForm(document.querySelector<HTMLFormElement>("#results-form")!, "legend-entries");
 
