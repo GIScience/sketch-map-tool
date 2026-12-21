@@ -2,7 +2,6 @@ from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-import cv2
 from numpy.typing import NDArray
 from osgeo import gdal, osr
 
@@ -65,27 +64,3 @@ def georeference(img: NDArray, bbox: Bbox, bgr: bool = True) -> BytesIO:
         dataset = None  # close dataset
         with open(outfile_name, "rb") as f:
             return BytesIO(f.read())
-
-
-def print_copyright_note(img: NDArray) -> NDArray:
-    """
-    Print an OSM copyright note on a given image
-
-    :param img: Image on which the OSM copyright note should be printed
-    :return: Imgage with the copyright note on it
-    """
-    font = cv2.FONT_HERSHEY_TRIPLEX
-    colour = (0, 0, 0)
-    scale = 1
-    line_thickness = 2
-    height, width, _ = img.shape
-    img = cv2.putText(
-        img,
-        "(C) OpenStreetMap contributors, see OSM.org",
-        (round(width * 0.53), height - 50),
-        font,
-        scale,
-        colour,
-        line_thickness,
-    )
-    return img
