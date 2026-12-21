@@ -1,6 +1,5 @@
 exclude: "eslint.config.mjs"
 repos:
-  # General
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
@@ -8,22 +7,21 @@ repos:
       - id: check-toml
       - id: check-added-large-files
         args: ["--maxkb=1024"]
-  # Python
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    # Ruff version.
     rev: v0.16.9
     hooks:
-      # Run the linter.
       - id: ruff
-      # Run the formatter.
       - id: ruff-format
         args: ["--check", "--diff"]
   - repo: https://github.com/astral-sh/uv-pre-commit
-    # uv version.
     rev: 0.12.20
     hooks:
       - id: uv-lock
-  # Javascript
+  - repo: https://github.com/renovatebot/pre-commit-hooks
+    rev: 45.45.0
+    hooks:
+      - id: renovate-config-validator
+        args: [--strict]
   - repo: https://github.com/pre-commit/mirrors-eslint
     rev: "v10.14.0"
     hooks:
