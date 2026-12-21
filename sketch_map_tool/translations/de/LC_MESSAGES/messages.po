@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: sketch-map-tool\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-12-03 13:49+0000\n"
-"PO-Revision-Date: 2026-12-03 13:50\n"
+"PO-Revision-Date: 2026-12-21 10:41\n"
 "Last-Translator: \n"
 "Language-Team: German\n"
 "MIME-Version: 1.0\n"
@@ -448,11 +448,11 @@ msgstr ""
 
 #: sketch_map_tool/templates/case-studies.html:21
 msgid "Sketch Map Tool Use-Case in EVCA Context"
-msgstr ""
+msgstr "Sketch Map Tool Verwendungszweck im Kontext von EVCA"
 
 #: sketch_map_tool/templates/case-studies.html:22
 msgid "The Colombian Red Cross's Disaster Risk Management (DRM) CRC has continued to implement the Sketch Map Tool in their workflows for conducting EVCAs within the framework of the ongoing project „Providing humanitarian assistance to vulnerable and affected populations in Colombia“."
-msgstr ""
+msgstr "Das Katastrophenrisikomanagement (DRM) des kolumbianischen Roten Kreuzes hat das Sketch Map Tool weiterhin in ihre Arbeitsabläufe zur Durchführung von EVCAs im Rahmen des laufenden Projekts „Bereitstellung humanitärer Hilfe für schutzbedürftige und betroffene Bevölkerungsgruppen in Kolumbien“ implementiert."
 
 #: sketch_map_tool/templates/case-studies.html:23
 #: sketch_map_tool/templates/case-studies.html:33
@@ -1018,7 +1018,7 @@ msgstr ""
 #: sketch_map_tool/templates/create.html:85
 #: sketch_map_tool/templates/digitize-preview.html:78
 msgid "No image for given ID could be found on OpenAerialMap. Please check given ID and try again."
-msgstr ""
+msgstr "Zur angegebenen ID wurde auf OpenAerialMap kein Bild gefunden. Bitte überprüfe die ID und versuche es erneut."
 
 #: sketch_map_tool/templates/create.html:88
 #: sketch_map_tool/templates/digitize-preview.html:81
@@ -1028,7 +1028,7 @@ msgstr "Abbrechen"
 #: sketch_map_tool/templates/create.html:89
 #: sketch_map_tool/templates/digitize-preview.html:82
 msgid "Add to Map"
-msgstr ""
+msgstr "Zur Karte hinzufügen"
 
 #: sketch_map_tool/templates/create.html:100
 #: sketch_map_tool/templates/digitize-preview.html:93
@@ -1624,7 +1624,8 @@ msgstr "<strong>Papier zu GIS: Automatische Digitalisierung der gesammelten Date
 #: sketch_map_tool/templates/help.html:365
 msgid "Photograph your marked\n"
 "                    Sketch Maps"
-msgstr ""
+msgstr "Scanne oder fotografiere die fertig markierten\n"
+"                    Sketch Maps"
 
 #: sketch_map_tool/templates/help.html:372
 msgid "How to take a photo of a Sketch Map."
@@ -2022,7 +2023,7 @@ msgstr ""
 
 #: sketch_map_tool/templates/usage.html:31
 msgid "For how many countries have Sketch Maps been created?"
-msgstr ""
+msgstr "Für wie viele Länder wurden Sketch Maps erstellt?"
 
 #: sketch_map_tool/upload_processing/qr_code_reader.py:38
 msgid "QR-Code could not be detected."
