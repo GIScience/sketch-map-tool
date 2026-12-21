@@ -1,0 +1,52 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "schedule": [
+    "* * * * 0,6"
+  ],
+  "extends": [
+    "config:recommended"
+  ],
+  "dependencyDashboard": {
+    "enabled": true
+  },
+  "commitMessagePrefix": "ci(renovate):",
+  "minimumReleaseAge": "7 days",
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": true
+  },
+  "pre-commit": {
+    "enabled": true,
+    "automerge": true
+  },
+  "dockerfile": {
+    "enabled": true
+  },
+  "packageRules": [
+    {
+      "groupName": "uv",
+      "matchDepNames": [
+        "uv_build",
+        "ghcr.io/astral-sh/uv"
+      ]
+    },
+    {
+      "groupName": "python",
+      "matchDepNames": [
+        "python"
+      ]
+    },
+    {
+      "groupName": "development dependencies",
+      "matchManagers": [
+        "pep621",
+        "pre-commit"
+      ],
+      "matchDepTypes": [
+        "dependency-groups",
+        "repository"
+      ],
+      "automerge": true
+    },
+  ]
+}
