@@ -12,7 +12,6 @@ For contributing to this project please also read the [Contribution Guideline](/
 - [uv](https://docs.astral.sh/uv/getting-started/installation/)
 - Node: `>=22`
 - NPM
-- [GDAL](https://gdal.org/en/stable/index.html)
 - freetype *(dependency of reportlab for creating PDFs)*
 - zbar *(dependency of pyzbar for reading QR-codes)*
 
@@ -21,19 +20,16 @@ For contributing to this project please also read the [Contribution Guideline](/
 
 # macOS:
 brew install \
-    gdal \
     freetype \
     zbar
 
 # Debian/Ubuntu
 sudo apt install \
-    libgdal-dev \
     libfreetype6-dev \
     libzbar0
 
 # Fedora
 sudo dnf install \
-    gdal-devel \
     freetype-devel \
     zbar-libs
 ```
@@ -46,8 +42,7 @@ sudo dnf install \
 git clone https://github.com/GIScience/sketch-map-tool.git
 cd sketch-map-tool
 
-uv sync --only-group gdal-build-dependencies  # Install GDAL build dependencies
-uv sync  # Install everything
+uv sync
 uv run prek install
 uv run pybabel compile -d sketch_map_tool/translations
 

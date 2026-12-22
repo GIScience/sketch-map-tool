@@ -9,14 +9,7 @@ resolution-markers = [
 conflicts = [[
     { package = "sketch-map-tool", group = "cpu" },
     { package = "sketch-map-tool", group = "cuda" },
-], [
-    { package = "sketch-map-tool", group = "gdal-3-12-2" },
-    { package = "sketch-map-tool", group = "gdal-3-13-3" },
 ]]
-
-[[manifest.dependency-metadata]]
-name = "gdal"
-requires-dist = ["setuptools", "wheel", "numpy"]
 
 [[package]]
 name = "affine"
@@ -485,7 +478,7 @@ resolution-markers = [
     "sys_platform != 'darwin' and sys_platform != 'win32'",
 ]
 dependencies = [
-    { name = "cuda-pathfinder", marker = "(sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
+    { name = "cuda-pathfinder", marker = "(sys_platform != 'win32' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda'" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/bc/a6/ccde55ab005c2e629b300bc3e0fc43aedbccf384951ee3dae4dba40c3be7/cuda_bindings-12.9.11-cp314-cp314-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:94ab46323a074eae38c1150d64875f59279a38b80f4406be89c55fe36e473b5e", size = 5460860, upload-time = "2026-11-20T16:52:38.087Z" },
@@ -504,7 +497,7 @@ resolution-markers = [
     "sys_platform != 'darwin' and sys_platform != 'win32'",
 ]
 dependencies = [
-    { name = "cuda-pathfinder", marker = "(sys_platform != 'darwin' and sys_platform != 'win32' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
+    { name = "cuda-pathfinder", marker = "(sys_platform != 'win32' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/ab/2c/d293e815d9203a1ac0429eaaac9bafc404abc54a0211992a6145fa2c4392/cuda_bindings-13.5.0-cp314-cp314-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:da7fafa0eb222b980dc931281d1b53f822c34efb33e72ae14b0e1ce216232afd", size = 7471124, upload-time = "2026-11-05T12:06:19.966Z" },
@@ -538,34 +531,34 @@ wheels = [
 
 [package.optional-dependencies]
 cublas = [
-    { name = "nvidia-cublas-cu12", marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
+    { name = "nvidia-cublas-cu12", marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda'" },
 ]
 cudart = [
-    { name = "nvidia-cuda-runtime-cu12", marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
+    { name = "nvidia-cuda-runtime-cu12", marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda'" },
 ]
 cufft = [
-    { name = "nvidia-cufft-cu12", marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
+    { name = "nvidia-cufft-cu12", marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda'" },
 ]
 cufile = [
-    { name = "nvidia-cufile-cu12", marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
+    { name = "nvidia-cufile-cu12", marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda'" },
 ]
 cupti = [
-    { name = "nvidia-cuda-cupti-cu12", marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
+    { name = "nvidia-cuda-cupti-cu12", marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda'" },
 ]
 curand = [
-    { name = "nvidia-curand-cu12", marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
+    { name = "nvidia-curand-cu12", marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda'" },
 ]
 cusolver = [
-    { name = "nvidia-cusolver-cu12", marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
+    { name = "nvidia-cusolver-cu12", marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda'" },
 ]
 cusparse = [
-    { name = "nvidia-cusparse-cu12", marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
+    { name = "nvidia-cusparse-cu12", marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda'" },
 ]
 nvrtc = [
-    { name = "nvidia-cuda-nvrtc-cu12", marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
+    { name = "nvidia-cuda-nvrtc-cu12", marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda'" },
 ]
 nvtx = [
-    { name = "nvidia-nvtx-cu12", marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
+    { name = "nvidia-nvtx-cu12", marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda'" },
 ]
 
 [[package]]
@@ -581,40 +574,40 @@ wheels = [
 
 [package.optional-dependencies]
 cublas = [
-    { name = "nvidia-cublas", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
-    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
+    { name = "nvidia-cublas", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda'" },
 ]
 cudart = [
-    { name = "nvidia-cuda-runtime", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
+    { name = "nvidia-cuda-runtime", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda'" },
 ]
 cufft = [
-    { name = "nvidia-cufft", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
+    { name = "nvidia-cufft", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda'" },
 ]
 cufile = [
-    { name = "nvidia-cufile", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
+    { name = "nvidia-cufile", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda'" },
 ]
 cupti = [
-    { name = "nvidia-cuda-cupti", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
+    { name = "nvidia-cuda-cupti", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda'" },
 ]
 cusolver = [
-    { name = "nvidia-cublas", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
-    { name = "nvidia-cusolver", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
-    { name = "nvidia-cusparse", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
+    { name = "nvidia-cublas", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "nvidia-cusolver", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "nvidia-cusparse", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda'" },
 ]
 cusparse = [
-    { name = "nvidia-cusparse", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
+    { name = "nvidia-cusparse", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda'" },
 ]
 nvjitlink = [
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda'" },
 ]
 nvrtc = [
-    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
+    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda'" },
 ]
 nvtx = [
-    { name = "nvidia-nvtx", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
+    { name = "nvidia-nvtx", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda'" },
 ]
 
 [[package]]
@@ -754,38 +747,6 @@ sdist = { url = "https://files.pythonhosted.org/packages/77/cd/9be253869fc42e764
 wheels = [
     { url = "https://files.pythonhosted.org/packages/6c/c0/a98505f18594f1bce828bb159cec0fcf9860562f1a2c85913409fc8f3d9e/fsspec-2026.9.0-py3-none-any.whl", hash = "sha256:8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f", size = 221738, upload-time = "2026-09-18T17:50:41.341Z" },
 ]
-
-[[package]]
-name = "gdal"
-version = "3.12.2"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "sys_platform == 'win32'",
-    "sys_platform != 'darwin' and sys_platform != 'win32'",
-    "sys_platform == 'darwin'",
-]
-dependencies = [
-    { name = "numpy" },
-    { name = "setuptools" },
-    { name = "wheel" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/b7/73/52753654d259cae674b7d4f2167d421382d9aa2ee510f047338381ae175b/gdal-3.12.2.tar.gz", hash = "sha256:a5afa8e55a19b296a004a15d38fe3ad60cc380f1f090e2aab5d35331008c970f", size = 899232, upload-time = "2026-02-09T17:53:29.78Z" }
-
-[[package]]
-name = "gdal"
-version = "3.13.3"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "sys_platform == 'win32'",
-    "sys_platform != 'darwin' and sys_platform != 'win32'",
-    "sys_platform == 'darwin'",
-]
-dependencies = [
-    { name = "numpy" },
-    { name = "setuptools" },
-    { name = "wheel" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/78/64/78639efe3f1df027f0028e1faf9719dae609b9fd02d4ffd6c2dd7a9a9757/gdal-3.13.3.tar.gz", hash = "sha256:af547af72d2a153d658c1deb2fe595eccb38c18f3d9d298882fbdeee9806a6d2", size = 940613, upload-time = "2026-08-18T09:32:21.609Z" }
 
 [[package]]
 name = "geojson"
@@ -1365,7 +1326,7 @@ name = "nvidia-cublas"
 version = "13.4.1.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cuda-nvrtc", marker = "(sys_platform != 'darwin' and sys_platform != 'win32' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
+    { name = "nvidia-cuda-nvrtc", marker = "(sys_platform != 'win32' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d0/a0/5cd9d4b08a8320f7ca150ee0d66c97e98092922e338336cb4b62da7500c3/nvidia_cublas-13.4.1.3-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:4eb1472bf92b741e7cf24da7978dde251b58ddec2092d9f6a04f3623eb4e9a15", size = 513048232, upload-time = "2026-07-16T09:45:07.751Z" },
@@ -1463,7 +1424,7 @@ name = "nvidia-cudnn-cu12"
 version = "9.10.2.21"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cublas-cu12", marker = "(sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
+    { name = "nvidia-cublas-cu12", marker = "(sys_platform != 'win32' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda'" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/fa/41/e79269ce215c857c935fd86bcfe91a451a584dfc27f1e068f568b9ad1ab7/nvidia_cudnn_cu12-9.10.2.21-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:c9132cc3f8958447b4910a1720036d9eff5928cc3179b0a51fb6d167c6cc87d8", size = 705026878, upload-time = "2025-06-06T21:52:51.348Z" },
@@ -1476,7 +1437,7 @@ name = "nvidia-cudnn-cu13"
 version = "9.26.0.51"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cublas", marker = "(sys_platform != 'darwin' and sys_platform != 'win32' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
+    { name = "nvidia-cublas", marker = "(sys_platform != 'win32' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c5/1c/01e1dd3dec6ffe0baaff7e722b8946d867353d05a01301f128f1730fde0b/nvidia_cudnn_cu13-9.26.0.51-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:8e5b4f5eccff721416f70ecf4353172fc4d5cdd8ca869fe6f983a4a5b0147b20", size = 595329497, upload-time = "2026-09-10T16:45:39.945Z" },
@@ -1489,7 +1450,7 @@ name = "nvidia-cufft"
 version = "12.2.0.57"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-nvjitlink", marker = "(sys_platform != 'darwin' and sys_platform != 'win32' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
+    { name = "nvidia-nvjitlink", marker = "(sys_platform != 'win32' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/07/8d/f650e6d527f9d22b5ded906c000eaebb037721c06d4ecd906df62f300979/nvidia_cufft-12.2.0.57-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:1ed438568ae1088ba2c25789d10205d4104b8b140b7bd942e39a787947a0fb74", size = 218244742, upload-time = "2026-07-16T09:47:08.76Z" },
@@ -1502,7 +1463,7 @@ name = "nvidia-cufft-cu12"
 version = "11.3.0.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-nvjitlink-cu12", marker = "(sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
+    { name = "nvidia-nvjitlink-cu12", marker = "(sys_platform != 'win32' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda'" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/1f/37/c50d2b2f2c07e146776389e3080f4faf70bcc4fa6e19d65bb54ca174ebc3/nvidia_cufft_cu12-11.3.0.4-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:d16079550df460376455cba121db6564089176d9bac9e4f360493ca4741b22a6", size = 200164144, upload-time = "2024-11-20T17:40:58.288Z" },
@@ -1547,9 +1508,9 @@ name = "nvidia-cusolver"
 version = "12.2.0.11"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cublas", marker = "(sys_platform != 'darwin' and sys_platform != 'win32' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "nvidia-cusparse", marker = "(sys_platform != 'darwin' and sys_platform != 'win32' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "nvidia-nvjitlink", marker = "(sys_platform != 'darwin' and sys_platform != 'win32' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
+    { name = "nvidia-cublas", marker = "(sys_platform != 'win32' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "nvidia-cusparse", marker = "(sys_platform != 'win32' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "nvidia-nvjitlink", marker = "(sys_platform != 'win32' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/60/df/9e6b603f1d64040ce3e076e9bce1b78e2d588d0aabc9783f351cecd861ab/nvidia_cusolver-12.2.0.11-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:8be097fca28de6be0990ab216ee9b804dd51077e1d1d83acf6c9850650bdc64d", size = 250383075, upload-time = "2026-07-16T09:50:16.355Z" },
@@ -1562,9 +1523,9 @@ name = "nvidia-cusolver-cu12"
 version = "11.7.1.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cublas-cu12", marker = "(sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "nvidia-cusparse-cu12", marker = "(sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "nvidia-nvjitlink-cu12", marker = "(sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
+    { name = "nvidia-cublas-cu12", marker = "(sys_platform != 'win32' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "nvidia-cusparse-cu12", marker = "(sys_platform != 'win32' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "nvidia-nvjitlink-cu12", marker = "(sys_platform != 'win32' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda'" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/93/17/dbe1aa865e4fdc7b6d4d0dd308fdd5aaab60f939abfc0ea1954eac4fb113/nvidia_cusolver_cu12-11.7.1.2-py3-none-manylinux2014_aarch64.whl", hash = "sha256:0ce237ef60acde1efc457335a2ddadfd7610b892d94efee7b776c64bb1cac9e0", size = 157833628, upload-time = "2024-10-01T17:05:05.591Z" },
@@ -1579,7 +1540,7 @@ name = "nvidia-cusparse"
 version = "12.7.10.12"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-nvjitlink", marker = "(sys_platform != 'darwin' and sys_platform != 'win32' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
+    { name = "nvidia-nvjitlink", marker = "(sys_platform != 'win32' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/60/35/abbd278fb6d039fcfb5175efa10a21007a11878bec59920d84854b47d766/nvidia_cusparse-12.7.10.12-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:597eff2cd83e3ab1d1e3a0dce9c9c879d77cf64ec2659bfdb5af6a5d02e7aaa9", size = 169043093, upload-time = "2026-07-16T09:51:37.058Z" },
@@ -1592,7 +1553,7 @@ name = "nvidia-cusparse-cu12"
 version = "12.5.4.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-nvjitlink-cu12", marker = "(sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
+    { name = "nvidia-nvjitlink-cu12", marker = "(sys_platform != 'win32' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda'" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/eb/eb/6681efd0aa7df96b4f8067b3ce7246833dd36830bb4cec8896182773db7d/nvidia_cusparse_cu12-12.5.4.2-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:d25b62fb18751758fe3c93a4a08eff08effedfe4edf1c6bb5afd0890fe88f887", size = 216451147, upload-time = "2024-11-20T17:44:18.055Z" },
@@ -1684,7 +1645,7 @@ name = "nvidia-nvshmem-cu13"
 version = "3.7.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cuda-cccl", marker = "(sys_platform != 'darwin' and sys_platform != 'win32' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
+    { name = "nvidia-cuda-cccl", marker = "(sys_platform != 'win32' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/81/11/1767ef120299972822a43aceffbc81ac813aad2089d817e36e4e12aa4c9c/nvidia_nvshmem_cu13-3.7.2-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:0e748308b9e0a8a8d81859353f3e6c98fbe85a85f652a915a2ba60149a0bd124", size = 135174619, upload-time = "2026-07-17T19:24:15.404Z" },
@@ -2525,14 +2486,14 @@ dependencies = [
     { name = "iopath" },
     { name = "numpy" },
     { name = "pillow" },
-    { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "extra == 'group-15-sketch-map-tool-cuda' or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torch", version = "2.15.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torchvision", version = "0.29.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "extra == 'group-15-sketch-map-tool-cuda' or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torchvision", version = "0.29.2", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torchvision", version = "0.29.2", source = { registry = "https://pypi.org/simple" }, marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torchvision", version = "0.29.2+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
+    { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "torch", version = "2.15.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "torchvision", version = "0.29.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "torchvision", version = "0.29.2", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "torchvision", version = "0.29.2", source = { registry = "https://pypi.org/simple" }, marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "torchvision", version = "0.29.2+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
     { name = "tqdm" },
 ]
 
@@ -2632,7 +2593,7 @@ sdist = { url = "https://files.pythonhosted.org/packages/02/23/f6fa56f1b08dee2c3
 name = "sketch-map-tool"
 version = "2026.12.3"
 source = { virtual = "." }
-default-groups = ["cpu", "dev", "gdal-3-13-3"]
+default-groups = ["cpu", "dev"]
 dependencies = [
     { name = "cairosvg" },
     { name = "celery", extra = ["redis", "sqlalchemy"] },
@@ -2664,14 +2625,14 @@ dependencies = [
     { name = "shapelysmooth" },
     { name = "svglib" },
     { name = "toml" },
-    { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "extra == 'group-15-sketch-map-tool-cuda' or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torch", version = "2.15.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torchvision", version = "0.29.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "extra == 'group-15-sketch-map-tool-cuda' or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torchvision", version = "0.29.2", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torchvision", version = "0.29.2", source = { registry = "https://pypi.org/simple" }, marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torchvision", version = "0.29.2+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
+    { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "torch", version = "2.15.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "torchvision", version = "0.29.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "torchvision", version = "0.29.2", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "torchvision", version = "0.29.2", source = { registry = "https://pypi.org/simple" }, marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "torchvision", version = "0.29.2+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
     { name = "ultralytics" },
     { name = "ultralytics-mb" },
     { name = "waitress" },
@@ -2679,10 +2640,10 @@ dependencies = [
 
 [package.dev-dependencies]
 cpu = [
-    { name = "torch", version = "2.15.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torchvision", version = "0.29.2", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torchvision", version = "0.29.2+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
+    { name = "torch", version = "2.15.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "torchvision", version = "0.29.2", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "torchvision", version = "0.29.2+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
 ]
 cuda = [
     { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" } },
@@ -2707,17 +2668,6 @@ dev = [
     { name = "types-redis" },
     { name = "types-toml" },
     { name = "vcrpy" },
-]
-gdal-3-12-2 = [
-    { name = "gdal", version = "3.12.2", source = { registry = "https://pypi.org/simple" } },
-]
-gdal-3-13-3 = [
-    { name = "gdal", version = "3.13.3", source = { registry = "https://pypi.org/simple" } },
-]
-gdal-build-dependencies = [
-    { name = "numpy" },
-    { name = "setuptools" },
-    { name = "wheel" },
 ]
 
 [package.metadata]
@@ -2787,13 +2737,6 @@ dev = [
     { name = "types-redis", specifier = ">=4.6.0.20241004" },
     { name = "types-toml", specifier = ">=0.10.8.20240310" },
     { name = "vcrpy", specifier = ">=8.3.0,<9.0.0" },
-]
-gdal-3-12-2 = [{ name = "gdal", specifier = "==3.12.2" }]
-gdal-3-13-3 = [{ name = "gdal", specifier = "==3.13.3" }]
-gdal-build-dependencies = [
-    { name = "numpy", specifier = ">=2.0.0,<3.0.0" },
-    { name = "setuptools", specifier = ">=80.9.0" },
-    { name = "wheel", specifier = ">=0.45.1" },
 ]
 
 [[package]]
@@ -2912,10 +2855,10 @@ name = "thop"
 version = "0.1.1.post2209072238"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "extra == 'group-15-sketch-map-tool-cuda' or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torch", version = "2.15.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
+    { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "torch", version = "2.15.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/bb/0f/72beeab4ff5221dc47127c80f8834b4bcd0cb36f6ba91c0b1d04a1233403/thop-0.1.1.post2209072238-py3-none-any.whl", hash = "sha256:01473c225231927d2ad718351f78ebf7cffe6af3bed464c4f1ba1ef0f7cdda27", size = 15443, upload-time = "2022-09-07T14:38:37.211Z" },
@@ -2964,21 +2907,21 @@ resolution-markers = [
     "sys_platform == 'darwin'",
 ]
 dependencies = [
-    { name = "cuda-bindings", version = "12.9.11", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
-    { name = "cuda-toolkit", version = "12.6.3", source = { registry = "https://pypi.org/simple" }, extra = ["cublas", "cudart", "cufft", "cufile", "cupti", "curand", "cusolver", "cusparse", "nvrtc", "nvtx"], marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
-    { name = "filelock", marker = "extra == 'group-15-sketch-map-tool-cuda' or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "fsspec", marker = "extra == 'group-15-sketch-map-tool-cuda' or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "jinja2", marker = "extra == 'group-15-sketch-map-tool-cuda' or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "networkx", marker = "extra == 'group-15-sketch-map-tool-cuda' or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "nvidia-cudnn-cu12", marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
-    { name = "nvidia-cusparselt-cu12", marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
-    { name = "nvidia-nccl-cu12", marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
-    { name = "nvidia-nvjitlink-cu12", marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
-    { name = "nvidia-nvshmem-cu12", marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
-    { name = "setuptools", marker = "extra == 'group-15-sketch-map-tool-cuda' or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "sympy", marker = "extra == 'group-15-sketch-map-tool-cuda' or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "triton", version = "3.8.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda' or extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3'" },
-    { name = "typing-extensions", marker = "extra == 'group-15-sketch-map-tool-cuda' or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
+    { name = "cuda-bindings", version = "12.9.11", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "cuda-toolkit", version = "12.6.3", source = { registry = "https://pypi.org/simple" }, extra = ["cublas", "cudart", "cufft", "cufile", "cupti", "curand", "cusolver", "cusparse", "nvrtc", "nvtx"], marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "filelock", marker = "extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "fsspec", marker = "extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "jinja2", marker = "extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "networkx", marker = "extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "nvidia-cudnn-cu12", marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "nvidia-cusparselt-cu12", marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "nvidia-nccl-cu12", marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "nvidia-nvjitlink-cu12", marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "nvidia-nvshmem-cu12", marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "setuptools", marker = "extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "sympy", marker = "extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "triton", version = "3.8.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'linux' or extra == 'group-15-sketch-map-tool-cpu') and extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "typing-extensions", marker = "extra == 'group-15-sketch-map-tool-cuda'" },
 ]
 wheels = [
     { url = "https://download-r2.pytorch.org/whl/cu126/torch-2.14.1%2Bcu126-cp314-cp314-manylinux_2_28_aarch64.whl", hash = "sha256:1bc30ebae5f3831cc23df11d8ad2e6b758d4cef5d6ba4309a75c33a1e14b5d8c", upload-time = "2026-09-30T20:03:41Z" },
@@ -2997,13 +2940,13 @@ resolution-markers = [
     "sys_platform == 'darwin'",
 ]
 dependencies = [
-    { name = "filelock", marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "fsspec", marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "jinja2", marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "networkx", marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "setuptools", marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "sympy", marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "typing-extensions", marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
+    { name = "filelock", marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "fsspec", marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "jinja2", marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "networkx", marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "setuptools", marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "sympy", marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "typing-extensions", marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
 ]
 wheels = [
     { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.15.0-cp314-cp314-macosx_14_0_arm64.whl", hash = "sha256:0d2b2d9674fa0b9b3f50e83231aa6545a0b19e437a52f0af939a224faaa45515", upload-time = "2026-10-28T13:17:13Z" },
@@ -3020,20 +2963,20 @@ resolution-markers = [
     "sys_platform == 'darwin'",
 ]
 dependencies = [
-    { name = "cuda-bindings", version = "13.5.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "cuda-toolkit", version = "13.2.2", source = { registry = "https://pypi.org/simple" }, extra = ["cublas", "cudart", "cufft", "cufile", "cupti", "cusolver", "cusparse", "nvjitlink", "nvrtc", "nvtx"], marker = "(sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "filelock", marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "fsspec", marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "jinja2", marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "networkx", marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "nvidia-cudnn-cu13", marker = "(sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "nvidia-cusparselt-cu13", marker = "(sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "nvidia-nccl-cu13", marker = "(sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "nvidia-nvshmem-cu13", marker = "(sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "setuptools", marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "sympy", marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "triton", version = "3.9.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "typing-extensions", marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
+    { name = "cuda-bindings", version = "13.5.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "cuda-toolkit", version = "13.2.2", source = { registry = "https://pypi.org/simple" }, extra = ["cublas", "cudart", "cufft", "cufile", "cupti", "cusolver", "cusparse", "nvjitlink", "nvrtc", "nvtx"], marker = "(sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "filelock", marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "fsspec", marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "jinja2", marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "networkx", marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "nvidia-cudnn-cu13", marker = "(sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "nvidia-cusparselt-cu13", marker = "(sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "nvidia-nccl-cu13", marker = "(sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "nvidia-nvshmem-cu13", marker = "(sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "setuptools", marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "sympy", marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "triton", version = "3.9.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'linux' and extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "typing-extensions", marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/8a/04/ff26bb464e61f83e0176deca01e72fffa779190bbb476011e89c45791589/torch-2.15.0-cp314-cp314-macosx_14_0_arm64.whl", hash = "sha256:0d2b2d9674fa0b9b3f50e83231aa6545a0b19e437a52f0af939a224faaa45515", size = 138575002, upload-time = "2026-10-28T15:17:58.526Z" },
@@ -3055,13 +2998,13 @@ resolution-markers = [
     "sys_platform != 'darwin' and sys_platform != 'win32'",
 ]
 dependencies = [
-    { name = "filelock", marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "fsspec", marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "jinja2", marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "networkx", marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "setuptools", marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "sympy", marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "typing-extensions", marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
+    { name = "filelock", marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "fsspec", marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "jinja2", marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "networkx", marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "setuptools", marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "sympy", marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "typing-extensions", marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
 ]
 wheels = [
     { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp314-cp314-linux_s390x.whl", hash = "sha256:ef810702df4dd70fe1b8ebee9e7394c6491f779841571a71433829e44927eaa5", upload-time = "2026-10-28T13:19:19Z" },
@@ -3084,9 +3027,9 @@ resolution-markers = [
     "sys_platform == 'darwin'",
 ]
 dependencies = [
-    { name = "numpy", marker = "extra == 'group-15-sketch-map-tool-cuda' or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "pillow", marker = "extra == 'group-15-sketch-map-tool-cuda' or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "extra == 'group-15-sketch-map-tool-cuda' or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
+    { name = "numpy", marker = "extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "pillow", marker = "extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "extra == 'group-15-sketch-map-tool-cuda'" },
 ]
 wheels = [
     { url = "https://download-r2.pytorch.org/whl/cu126/torchvision-0.29.1%2Bcu126-cp314-cp314-manylinux_2_28_aarch64.whl", hash = "sha256:9841983d0f4c8ec7227f64357cfd6549fee083656badfe3e85ecc8202927acf6", upload-time = "2026-09-30T15:46:22Z" },
@@ -3105,9 +3048,9 @@ resolution-markers = [
     "sys_platform == 'darwin'",
 ]
 dependencies = [
-    { name = "numpy", marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "pillow", marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torch", version = "2.15.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
+    { name = "numpy", marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "pillow", marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "torch", version = "2.15.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
 ]
 wheels = [
     { url = "https://download-r2.pytorch.org/whl/cpu/torchvision-0.29.2-py3-none-macosx_14_0_arm64.whl", hash = "sha256:d412494ff011f24c884a3cffd33eba1cb45a0299d4e26c1e175113f9d3b3ebc7", upload-time = "2026-10-28T14:18:50Z" },
@@ -3123,9 +3066,9 @@ resolution-markers = [
     "sys_platform == 'darwin'",
 ]
 dependencies = [
-    { name = "numpy", marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "pillow", marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
+    { name = "numpy", marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "pillow", marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/60/ec/ce97c46e5322b588b95be388f2c21878d014ca20838478e7aab59edd128a/torchvision-0.29.2-py3-none-macosx_14_0_arm64.whl", hash = "sha256:d412494ff011f24c884a3cffd33eba1cb45a0299d4e26c1e175113f9d3b3ebc7", size = 1823414, upload-time = "2026-10-28T15:21:31.892Z" },
@@ -3143,9 +3086,9 @@ resolution-markers = [
     "sys_platform != 'darwin' and sys_platform != 'win32'",
 ]
 dependencies = [
-    { name = "numpy", marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "pillow", marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
+    { name = "numpy", marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "pillow", marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
 ]
 wheels = [
     { url = "https://download-r2.pytorch.org/whl/cpu/torchvision-0.29.2%2Bcpu-py3-none-manylinux_2_28_aarch64.whl", hash = "sha256:0be2f85933012cb487f844c7483665191653ee8684da89d6d0e34fd63c3a0a88", upload-time = "2026-10-28T14:18:50Z" },
@@ -3340,14 +3283,14 @@ dependencies = [
     { name = "polars" },
     { name = "psutil" },
     { name = "requests" },
-    { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "extra == 'group-15-sketch-map-tool-cuda' or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torch", version = "2.15.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torchvision", version = "0.29.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "extra == 'group-15-sketch-map-tool-cuda' or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torchvision", version = "0.29.2", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torchvision", version = "0.29.2", source = { registry = "https://pypi.org/simple" }, marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torchvision", version = "0.29.2+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
+    { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "torch", version = "2.15.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "torchvision", version = "0.29.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "torchvision", version = "0.29.2", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "torchvision", version = "0.29.2", source = { registry = "https://pypi.org/simple" }, marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "torchvision", version = "0.29.2+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
     { name = "ultralytics-platform" },
     { name = "ultralytics-thop" },
 ]
@@ -3375,14 +3318,14 @@ dependencies = [
     { name = "seaborn" },
     { name = "thop" },
     { name = "tifffile" },
-    { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "extra == 'group-15-sketch-map-tool-cuda' or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torch", version = "2.15.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torchvision", version = "0.29.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "extra == 'group-15-sketch-map-tool-cuda' or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torchvision", version = "0.29.2", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torchvision", version = "0.29.2", source = { registry = "https://pypi.org/simple" }, marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torchvision", version = "0.29.2+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
+    { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "torch", version = "2.15.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "torchvision", version = "0.29.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "torchvision", version = "0.29.2", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "torchvision", version = "0.29.2", source = { registry = "https://pypi.org/simple" }, marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "torchvision", version = "0.29.2+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
     { name = "tqdm" },
 ]
 
@@ -3404,10 +3347,10 @@ version = "2.2.5"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
-    { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "extra == 'group-15-sketch-map-tool-cuda' or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torch", version = "2.15.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
-    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-gdal-3-12-2' and extra == 'group-15-sketch-map-tool-gdal-3-13-3')" },
+    { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "extra == 'group-15-sketch-map-tool-cuda'" },
+    { name = "torch", version = "2.15.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(extra != 'group-15-sketch-map-tool-cpu' and extra != 'group-15-sketch-map-tool-cuda') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
+    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'group-15-sketch-map-tool-cpu') or (extra == 'group-15-sketch-map-tool-cpu' and extra == 'group-15-sketch-map-tool-cuda')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/af/36/d7fdbcd8b19a78fc7f8d8c5398af9c7049d3faa1a0a7c08c377f5af2fdfa/ultralytics_thop-2.2.5.tar.gz", hash = "sha256:ad2ed5b829497b541cdf3b1aaa0dc82c468ad5eb77ba8a999f84e31da1b70984", size = 40247, upload-time = "2026-11-04T09:49:45.809Z" }
 wheels = [
@@ -3501,18 +3444,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/a4/34/4dd12fc8bb7d61c91467ec3efe415ffa7d5456f799954b40c5bbaeae470e/werkzeug-3.1.9.tar.gz", hash = "sha256:55ca7c70a75689be937aa27f8ff4b018f06ff4838fc73045560bf0f5a1291060", size = 940188, upload-time = "2026-09-27T18:33:41.637Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/a1/38/df03f564f43cec2684823f3cccae1a652ee7face1cbaa76fb223096e64d7/werkzeug-3.1.9-py3-none-any.whl", hash = "sha256:6392e50c78460ba618e5b21f08a71f59c99ce99cdc6cf6e3dd7e6ccca8754fab", size = 228700, upload-time = "2026-09-27T18:33:39.685Z" },
-]
-
-[[package]]
-name = "wheel"
-version = "0.48.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "packaging" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/d0/20/50ed6bdf27dec98b568a8ae25dc599f35baa3d9709f9e83fd1edb56b9a90/wheel-0.48.0.tar.gz", hash = "sha256:94800765601e9171bf5d58d066e640662842bcedcbab982b2c90787a2c987322", size = 66471, upload-time = "2026-08-11T22:02:27.327Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/2e/29/69cfbb602cd91690c55d38ba9fe53e6a7e76a6fa647bf38f19c138d25449/wheel-0.48.0-py3-none-any.whl", hash = "sha256:3217dcc807155e45db462d7ef2431f5ddda0d7273b700d05a67b271ceb1287ab", size = 33320, upload-time = "2026-08-11T22:02:26.1Z" },
 ]
 
 [[package]]

@@ -11,8 +11,6 @@ dependencies = [
   "flask>=3.1.0,<4.0.0",
   "flask-babel>=4.0.0,<5.0.0",
   "flower>=2.0.1,<3.0.0",
-  # Version of Ubuntu resolute (26.04LTS)
-  # https://packages.ubuntu.com/search?suite=all&section=all&arch=any&keywords=libgdal-dev&searchon=names
   "geojson>=3.2.0,<4.0.0",
   "kaleido==0.2.1",  # Not working with '^', see https://github.com/plotly/Kaleido/issues/125
   "matplotlib>=3.10.1,<4.0.4",
@@ -74,13 +72,6 @@ cuda = [
   "torch>=2.14.0",
   "torchvision>=0.29.0",
 ]
-gdal-build-dependencies = [
-  "numpy>=2.0.0,<3.0.0",
-  "setuptools>=80.9.0",
-  "wheel>=0.45.1",
-]
-gdal-3-12-2 = ["gdal==3.12.2"]
-gdal-3-13-3 = ["gdal==3.13.3"]
 
 [tool.pytest.ini_options]
 filterwarnings = ["ignore::DeprecationWarning"]
@@ -111,16 +102,11 @@ select = [
 # dependencies are installed in the project environment prior to installing the
 # package itself.
 add-bounds = "major"
-no-build-isolation-package = ["gdal"]
-default-groups = ["dev", "cpu", "gdal-3-13-3"]
+default-groups = ["dev", "cpu"]
 conflicts = [
   [{ group = "cpu" }, { group = "cuda" }],
-  [{ group = "gdal-3-13-3" }, { group = "gdal-3-12-2" }],
 ]
 
-[[tool.uv.dependency-metadata]]
-name = "gdal"
-requires-dist = ["setuptools", "wheel", "numpy"]
 
 [tool.uv.sources]
 ultralytics-mb = { git = "https://github.com/GIScience/ultralytics_siamese_smt.git", rev = "4cf4acc9c92df2b37937e52660675af9e75de8cb" }
