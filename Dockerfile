@@ -31,29 +31,19 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
         git \
         ca-certificates \
         libfreetype6-dev \
-        libgdal-dev \
         libpq-dev \
         libzbar0 \
         libgl1 \
         libglib2.0-dev
 
-RUN test "$(gdal-config --version)" = "3.12.2" || (echo "GDAL mismatch: $(gdal-config --version)"; exit 1)
-
 ENV UV_LINK_MODE=copy \
     UV_HTTP_TIMEOUT=300 \
     UV_PYTHON_DOWNLOADS=never
 
-# install only gdal build dependencies
 RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=bind,source=uv.lock,target=uv.lock \
     --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
-    uv sync --locked --no-install-project --no-editable --no-dev --only-group gdal-build-dependencies
-
-# install dependencies
-RUN --mount=type=cache,target=/root/.cache/uv \
-    --mount=type=bind,source=uv.lock,target=uv.lock \
-    --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
-    uv sync --locked --no-install-project --no-editable --no-default-groups --group gdal-3-12-2 --group cpu
+    uv sync --locked --no-install-project --no-editable --no-dev
 
 COPY sketch_map_tool sketch_map_tool
 COPY data data
@@ -62,7 +52,7 @@ COPY config config
 RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=bind,source=uv.lock,target=uv.lock \
     --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
-    uv sync --locked --no-editable --no-default-groups --group gdal-3-12-2 --group cpu && \
+    uv sync --locked --no-editable --no-default-groups --no-dev && \
     uv run --no-sync pybabel compile -d sketch_map_tool/translations
 
 
@@ -83,8 +73,8 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
         python3 \
         ca-certificates \
         libcairo2 \
-        libgdal38 \
         libzbar0 \
+        libpq5 \
         libgl1 \
         libglib2.0-0
 
