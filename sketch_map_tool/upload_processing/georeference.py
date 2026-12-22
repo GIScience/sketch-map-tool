@@ -1,9 +1,9 @@
 from io import BytesIO
-from pathlib import Path
-from tempfile import TemporaryDirectory
 
+import numpy as np
 from numpy.typing import NDArray
-from osgeo import gdal, osr
+from rasterio.io import MemoryFile
+from rasterio.transform import from_bounds
 
 from sketch_map_tool.models import Bbox
 
@@ -17,50 +17,28 @@ def georeference(img: NDArray, bbox: Bbox, bgr: bool = True) -> BytesIO:
 
     The Bounding Box is in WGS 84 / Pseudo-Mercator.
     """
-    gdal.UseExceptions()
-
-    width = img.shape[1]
-    height = img.shape[0]
-    pixel_width = abs(bbox.lon_max - bbox.lon_min) / width
-    pixel_height = abs(bbox.lat_max - bbox.lat_min) / height
-
-    with TemporaryDirectory() as tmpdirname:
-        outfile_name = Path(tmpdirname) / "out.geotiff"
-        # create dataset (destination raster)
-        dataset = gdal.GetDriverByName("GTiff").Create(
-            str(outfile_name),
-            width,
-            height,
-            3 if bgr else 1,
-            gdal.GDT_Byte,
-        )
-
-        if bgr:
-            # write numpy array to destination raster in RGB (Reverse GBR image)
-            dataset.GetRasterBand(1).WriteArray(img[:, :, 2])  # Red
-            dataset.GetRasterBand(2).WriteArray(img[:, :, 1])  # Green
-            dataset.GetRasterBand(3).WriteArray(img[:, :, 0])  # Blue
-        else:
-            dataset.GetRasterBand(1).WriteArray(img)  # color value
-
-        # set geo transform
-        # fmt: off
-        transform = [
-            bbox.lon_min,   # x-coordinate of upper-left corner of upper-left pixel
-            pixel_width,
-            0,              # row rotation (typically zero)
-            bbox.lat_max,   # y-coordinate of upper-left corner of upper-left pixel
-            0,              # column rotation (typically zero)
-            -pixel_height,  # negative value for a north-up image
-        ]
-        # fmt: on
-        dataset.SetGeoTransform(transform)
-
-        # set spatial reference system
-        spatial_reference_system = osr.SpatialReference()
-        spatial_reference_system.ImportFromEPSG(3857)  # WGS 84 / Pseudo-Mercator
-        dataset.SetProjection(spatial_reference_system.ExportToWkt())
-
-        dataset = None  # close dataset
-        with open(outfile_name, "rb") as f:
-            return BytesIO(f.read())
+    height, width = img.shape[:2]
+    if bgr:
+        data = img[:, :, ::-1].transpose(2, 0, 1)  # BGR to RGB, bands first
+    else:
+        data = img[np.newaxis, :, :]
+    transform = from_bounds(
+        bbox.lon_min,
+        bbox.lat_min,
+        bbox.lon_max,
+        bbox.lat_max,
+        width,
+        height,
+    )
+    with MemoryFile() as memfile:
+        with memfile.open(
+            driver="GTiff",
+            width=width,
+            height=height,
+            count=data.shape[0],
+            dtype="uint8",
+            crs="EPSG:3857",
+            transform=transform,
+        ) as dataset:
+            dataset.write(data)
+        return BytesIO(memfile.read())
