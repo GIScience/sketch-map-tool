@@ -161,6 +161,30 @@ def cleanup_blob(file_ids: list[int] | tuple[int]):
             logging.info("Table `blob` does not exist yet. Nothing todo.")
 
 
+def cleanup_old_blobs():
+    """Cleanup uploaded files (sketch maps) without consent.
+
+    Only set file and name to null. Keep metadata.
+    This function is called periodically via Celery beat.
+    """
+    query = """
+    UPDATE
+        blob
+    SET
+        file = NULL,
+        file_name = NULL
+    WHERE
+        file IS NOT NULL
+        AND consent = FALSE
+        AND ts < NOW() - INTERVAL '1 day';  -- matches result_expires setting
+    """
+    with db_conn.cursor() as curs:
+        try:
+            curs.execute(query)
+        except UndefinedTable:
+            logging.info("Table `blob` does not exist yet. Nothing todo.")
+
+
 def select_file(id_: int) -> bytes:
     """Get an uploaded file stored in the database by ID."""
     query = "SELECT file FROM blob WHERE id = %s"

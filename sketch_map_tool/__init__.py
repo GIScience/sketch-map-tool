@@ -47,8 +47,12 @@ CELERY_CONFIG = {
     "database_short_lived_sessions": True,
     # Cleanup map frames and uploaded files stored in the database
     "beat_schedule": {
-        "cleanup": {
+        "cleanup_map_frames": {
             "task": "sketch_map_tool.tasks.cleanup_map_frames",
+            "schedule": timedelta(hours=3),
+        },
+        "cleanup_old_blobs": {
+            "task": "sketch_map_tool.tasks.cleanup_old_blobs",
             "schedule": timedelta(hours=3),
         },
     },

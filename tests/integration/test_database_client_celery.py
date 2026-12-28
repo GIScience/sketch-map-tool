@@ -63,6 +63,28 @@ def sketch_map_without_consent(
             curs.execute(update_query, [sketch_map_marked, uuid_create])
 
 
+@pytest.fixture
+def sketch_map_old(
+    flask_app,
+    uuid_create,
+    uuid_digitize,  # pyright: ignore
+):
+    """Mock sketch map which is uploaded a month ago."""
+    with flask_app.app_context():
+        update_query = """
+            UPDATE blob SET ts = NOW() - INTERVAL '1 month' WHERE map_frame_uuid = %s;
+        """
+        with client_flask.open_connection().cursor() as curs:
+            curs.execute(update_query, [uuid_create])
+
+    yield
+
+    with flask_app.app_context():
+        update_query = "UPDATE blob SET ts = NOW() WHERE map_frame_uuid = %s;"
+        with client_flask.open_connection().cursor() as curs:
+            curs.execute(update_query, [uuid_create])
+
+
 def test_open_connection():
     client_celery.db_conn = None
     client_celery.open_connection()
@@ -220,6 +242,64 @@ def test_cleanup_blobs_without_consent(flask_app, uuid_create: str):
             file_ids = curs.fetchall()[0]
 
     client_celery.cleanup_blob(file_ids)
+
+    with flask_app.app_context():
+        with client_flask.open_connection().cursor() as curs:
+            curs.execute(
+                "SELECT file, file_name FROM blob WHERE map_frame_uuid = %s",
+                [uuid_create],
+            )
+            result = curs.fetchone()
+            assert result is not None
+            for r in result:
+                assert r is None
+
+
+@pytest.mark.usefixtures("sketch_map_old")
+def test_cleanup_old_blobs_with_consent(
+    flask_app,
+    uuid_create: str,
+    sketch_map_marked: bytes,
+):
+    """Old sketch map has been uploaded with consent. Nothing should happen."""
+    client_celery.cleanup_old_blobs()
+
+    with flask_app.app_context():
+        with client_flask.open_connection().cursor() as curs:
+            curs.execute(
+                "SELECT file FROM blob WHERE map_frame_uuid = %s", [uuid_create]
+            )
+            result = curs.fetchone()
+            assert result is not None
+            assert result[0] == sketch_map_marked
+
+
+@pytest.mark.usefixtures("sketch_map_without_consent")
+def test_cleanup_old_blobs_without_consent_new(
+    flask_app,
+    uuid_create: str,
+    sketch_map_marked: bytes,
+):
+    """Sketch map has been uploaded without consent but less than a day old."""
+    client_celery.cleanup_old_blobs()
+
+    with flask_app.app_context():
+        with client_flask.open_connection().cursor() as curs:
+            curs.execute(
+                "SELECT file FROM blob WHERE map_frame_uuid = %s", [uuid_create]
+            )
+            result = curs.fetchone()
+            assert result is not None
+            assert result[0] == sketch_map_marked
+
+
+@pytest.mark.usefixtures("sketch_map_old", "sketch_map_without_consent")
+def test_cleanup_old_blobs_without_consent_old(flask_app, uuid_create: str):
+    """Sketch map has been uploaded without consent and more than a day old.
+
+    Sketch map file and name should be set to null.
+    """
+    client_celery.cleanup_old_blobs()
 
     with flask_app.app_context():
         with client_flask.open_connection().cursor() as curs:

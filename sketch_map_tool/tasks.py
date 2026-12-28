@@ -228,3 +228,9 @@ def cleanup_map_frames():
 def cleanup_blobs(file_ids: list[int]):
     """Cleanup uploaded files stored in the database."""
     db_client_celery.cleanup_blob(file_ids)
+
+
+@celery.task(ignore_result=True)
+def cleanup_old_blobs():
+    """Cleanup old uploaded files without consent stored in the database."""
+    db_client_celery.cleanup_old_blobs()

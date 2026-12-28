@@ -254,12 +254,13 @@ def digitize_results_post(lang="en") -> Response:
                 )
             )
         )
+    cleanup = cleanup_blobs.signature(
+        kwargs={"file_ids": list(set(file_ids))},
+        immutable=True,
+    )
     chord_ = chord(
         group(tasks),
-        cleanup_blobs.signature(
-            kwargs={"file_ids": list(set(file_ids))},
-            immutable=True,
-        ),
+        cleanup.on_error(cleanup.clone()),
     ).apply_async()
     async_group_result = chord_.parent
 
