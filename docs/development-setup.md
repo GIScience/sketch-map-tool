@@ -182,6 +182,17 @@ To connect to the Postgres database when running it as Docker container with the
 If you run the database as Docker Compose service run:
 `psql -h localhost -d smt -U smt -p 5444 -W`.
 
+
+## Development Container with Claude Code
+
+Prerequisites:
+- [Development Contaier](https://containers.dev/)
+
+```sh
+npx devcontainer up
+npx devcontainer exec claude
+```
+
 ## Troubleshooting
 
 ### NotImplementedError: The operator 'aten::upsample_bicubic2d.out'
@@ -194,6 +205,7 @@ NotImplementedError: The operator 'aten::upsample_bicubic2d.out' is not currentl
 ```
 
 ### Libraries
+
 If you are using **macOS** and encounter an error like this: `ImportError: Unable to find zbar shared library`
 
 Make sure that your Python interpreter is able to find the dylib files, like `libzbar.dylib`.
