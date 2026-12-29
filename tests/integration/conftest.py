@@ -19,6 +19,7 @@ from testcontainers.redis import RedisContainer
 
 from sketch_map_tool import CELERY_CONFIG, get_locale
 from sketch_map_tool import celery_app as smt_celery_app
+from sketch_map_tool.celery_utils import get_async_result
 from sketch_map_tool.config import CONFIG
 from sketch_map_tool.database import client_flask as db_client_flask
 from sketch_map_tool.helpers import merge, to_array, zip_
@@ -357,16 +358,17 @@ def uuid_digitize(
     uuid = extract_uuid(response.request.path)
 
     # Wait for tasks to be finished and retrieve results (vector and raster)
-    result = celery_app.GroupResult.restore(uuid).get(timeout=180)
+    vector = get_async_result(uuid, "vector-results").get(timeout=180)
+    raster = get_async_result(uuid, "raster-results").get(timeout=180)
 
     # Write results to temporary test directory
     dir = tmp_path_factory.mktemp(uuid, numbered=False)
     path_raster = dir / "raster.zip"
     path_vector = dir / "vector.geojson"
     with open(path_vector, "w") as file:
-        file.write(json.dumps(merge(r[-1] for r in result)))
+        file.write(json.dumps(merge(vector)))
     with open(path_raster, "wb") as file:
-        r = zip_([r[:-1] for r in result])
+        r = zip_(raster)
         file.write(r.getbuffer())
     return uuid
 

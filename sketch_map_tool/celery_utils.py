@@ -13,6 +13,33 @@ from sketch_map_tool.exceptions import (
 from sketch_map_tool.helpers import N_
 
 
+def get_async_result(uuid: str, type_: REQUEST_TYPES) -> AsyncResult | GroupResult:
+    """Get Celery `AsyncResult` or restore `GroupResult` for given Celery UUID."""
+    match type_:
+        case "sketch-map" | "pdf-map-result":
+            async_result = celery_app.AsyncResult(uuid)
+        case "vector-results":
+            # Results of the last task (vector) of each chain
+            async_result = celery_app.GroupResult.restore(uuid)
+        case "raster-results":
+            async_result = celery_app.GroupResult.restore(uuid)
+            if async_result is not None:
+                # Results of the first task (raster) of each chain
+                async_result = celery_app.GroupResult(
+                    uuid, [r.parent for r in async_result.results]
+                )
+        case _:
+            raise TypeError()
+
+    if async_result is None:
+        raise UUIDNotFoundError(
+            N_("There are no tasks for UUID {UUID}"),
+            {"UUID": uuid},
+        )
+    else:
+        return async_result
+
+
 def extract_errors(
     async_result: AsyncResult | GroupResult,
     type_,
@@ -48,36 +75,13 @@ def extract_errors(
     return errors
 
 
-def get_async_result(uuid: str, type_: REQUEST_TYPES) -> AsyncResult | GroupResult:
-    """Get Celery `AsyncResult` or restore `GroupResult` for given Celery UUID."""
-    if type_ in ("sketch-map", "pdf-map-result"):
-        async_result = celery_app.AsyncResult(uuid)
-    elif type_ in ("vector-results", "raster-results"):
-        async_result = celery_app.GroupResult.restore(uuid)
-    else:
-        raise TypeError()
-
-    if async_result is None:
-        raise UUIDNotFoundError(
-            N_("There are no tasks for UUID {UUID}"),
-            {"UUID": uuid},
-        )
-    else:
-        return async_result
-
-
 def is_error(r: Any) -> bool:
     return isinstance(r, BaseException)
 
 
-def get_result(async_result: AsyncResult | GroupResult, type_: REQUEST_TYPES) -> Any:
+def get_result(async_result: AsyncResult | GroupResult) -> Any:
     if isinstance(async_result, AsyncResult):
         return async_result.get(propagate=True)
 
     results = async_result.get(propagate=False)
-
-    match type_:
-        case "raster-results":
-            return [r[:-1] for r in results if not is_error(r)]
-        case "vector-results":
-            return [r[-1] for r in results if not is_error(r)]
+    return [r for r in results if not is_error(r)]

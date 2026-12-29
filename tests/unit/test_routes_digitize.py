@@ -12,7 +12,7 @@ def client():
 def mock_tasks(uuid, monkeypatch):
     """Mock celery workflow of upload processing."""
     monkeypatch.setattr(
-        "sketch_map_tool.routes.tasks.upload_processing", lambda _: str(uuid())
+        "sketch_map_tool.routes.tasks.georeference_sketch_map", lambda _: str(uuid())
     )
 
 

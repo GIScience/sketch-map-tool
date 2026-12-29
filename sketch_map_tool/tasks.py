@@ -135,14 +135,36 @@ def generate_sketch_map(
 
 # 2. DIGITIZE RESULTS
 #
-def digitize_sketches(
+@celery.task
+def georeference_sketch_map(
     file_id: int,
     file_name: str,
     map_frame: NDArray,
-    sketch_map_frame: NDArray,
+    layer: str,
+    bbox: Bbox,
+) -> tuple[str, str, BytesIO]:
+    """Clip and georeference a given sketch map."""
+    sketch_map_uploaded = db_client_celery.select_file(file_id)
+    sketch_map_frame = clip(to_array(sketch_map_uploaded), map_frame)
+    return (
+        file_name,
+        get_attribution(layer),
+        georeference(sketch_map_frame, bbox),
+    )
+
+
+@celery.task
+def digitize_markings(
+    georeference_results: tuple[str, str, BytesIO],
+    file_id: int,
+    file_name: str,
+    map_frame: NDArray,
     layer: str,
     bbox: Bbox,
 ) -> FeatureCollection:
+    """Detect and vectorize markings on given georeferenced sketch map."""
+    sketch_map_frame = to_array(georeference_results[-1].getvalue())
+
     if layer == "osm":
         yolo_obj = yolo_obj_osm
     elif layer.startswith(("esri-world-imagery", "oam")):
@@ -172,38 +194,6 @@ def digitize_sketches(
             N_(f"For '{file_name}' (ID: {file_id}) no markings have been detected.")
         )
     return merge(l)
-
-
-@celery.task
-def upload_processing(
-    file_id: int,
-    file_name: str,
-    map_image: NDArray,
-    layer: str,
-    bbox: Bbox,
-) -> (
-    AsyncResult
-    | tuple[
-        str,
-        str,
-        BytesIO,
-        FeatureCollection,
-    ]
-):
-    """Georeference and digitize given sketch map."""
-    sketch_map_uploaded = db_client_celery.select_file(file_id)
-    sketch_map_frame = clip(to_array(sketch_map_uploaded), map_image)
-    sketch_map_frame_georeferenced = georeference(sketch_map_frame, bbox)
-    markings = digitize_sketches(
-        file_id, file_name, map_image, sketch_map_frame, layer, bbox
-    )
-    attribution = get_attribution(layer)
-    return (
-        file_name,
-        attribution,
-        sketch_map_frame_georeferenced,
-        markings,
-    )
 
 
 # 3. RESULT MAP (PDF)

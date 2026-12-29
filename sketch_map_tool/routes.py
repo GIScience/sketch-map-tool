@@ -4,7 +4,7 @@ from io import BytesIO
 from typing import Sequence
 
 import geojson
-from celery import chord, group
+from celery import chain, chord, group
 from celery.result import AsyncResult, GroupResult
 from flask import (
     abort,
@@ -47,8 +47,9 @@ from sketch_map_tool.models import Bbox, Legend, PaperFormat, Size
 from sketch_map_tool.style_geojson import style
 from sketch_map_tool.tasks import (
     cleanup_blobs,
+    digitize_markings,
     generate_result_map,
-    upload_processing,
+    georeference_sketch_map,
 )
 from sketch_map_tool.validators import (
     validate_bbox,
@@ -243,15 +244,17 @@ def digitize_results_post(lang="en") -> Response:
 
     tasks = []
     for file_id, file_name in zip(file_ids, file_names):
+        args = (
+            file_id,
+            file_name,
+            map_frame.map_image_as_array(),
+            map_frame.layer,
+            bbox,
+        )
         tasks.append(
-            upload_processing.signature(
-                (
-                    file_id,
-                    file_name,
-                    map_frame.map_image_as_array(),
-                    map_frame.layer,
-                    bbox,
-                )
+            chain(
+                georeference_sketch_map.signature(args),
+                digitize_markings.signature(args),
             )
         )
     cleanup = cleanup_blobs.signature(
@@ -311,7 +314,7 @@ def digitize_pdf_map_post(lang="en", uuid: str | None = None) -> Response:
     async_result = get_async_result(uuid, "vector-results")
     if not async_result.ready():
         raise NotYetReadyError(N_("Result is not yet ready. Please try again later."))
-    vector_results = get_result(async_result, "vector-results")
+    vector_results = get_result(async_result)
     num_of_uploads = len(vector_results)
     markings = style(merge(vector_results), num_of_uploads)
 
@@ -427,18 +430,18 @@ def download(uuid: str, type_: REQUEST_TYPES, lang="en") -> Response:
             db_client_flask.update_map_frame_downloaded(uuid_)
             mimetype = "application/pdf"
             download_name = type_ + ".pdf"
-            file: BytesIO = get_result(async_result, type_)
+            file: BytesIO = get_result(async_result)
         case "raster-results":
             db_client_flask.update_files_download_raster(uuid_)
             mimetype = "application/zip"
             download_name = type_ + ".zip"
-            raster_results = get_result(async_result, type_)
+            raster_results = get_result(async_result)
             file: BytesIO = zip_(raster_results)
         case "vector-results":
             db_client_flask.update_files_download_vector(uuid_)
             mimetype = "application/geo+json"
             download_name = type_ + ".geojson"
-            vector_results = get_result(async_result, type_)
+            vector_results = get_result(async_result)
             num_of_uploads = len(vector_results)
             feature_collection = style(merge(vector_results), num_of_uploads)
             raw = geojson.dumps(feature_collection)
@@ -446,7 +449,7 @@ def download(uuid: str, type_: REQUEST_TYPES, lang="en") -> Response:
         case "pdf-map-result":
             mimetype = "application/pdf"
             download_name = type_ + ".pdf"
-            file: BytesIO = get_result(async_result, type_)
+            file: BytesIO = get_result(async_result)
     return send_file(file, mimetype, download_name=download_name)
 
 

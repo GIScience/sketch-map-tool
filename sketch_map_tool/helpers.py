@@ -51,7 +51,7 @@ def merge(fcs: list[FeatureCollection]) -> FeatureCollection:
 
 
 def zip_(results: list[tuple[str, str, BytesIO]]) -> BytesIO:
-    """ZIP the raster results of the Celery group of `upload_processing` tasks."""
+    """ZIP the raster results of the Celery group of `georeference_sketch_map` tasks."""
     buffer = BytesIO()
     attributions = []
     with ZipFile(buffer, "a") as zip_file:
