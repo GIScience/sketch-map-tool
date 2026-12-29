@@ -60,6 +60,7 @@ dev = [
   "pytest-env>=1.2.0",
   "pytest-memray>=1.7.0",
   "pytest-rerunfailures>=15.0",
+  "pytest-xdist>=3.9.0,<4.0.0",
   "ruff==0.16.9",  # fix version because of pre-commit config
   "testcontainers[postgres,redis]>=4.9.2,<5.0.0",
   "types-redis>=4.6.0.20241004",
@@ -77,6 +78,7 @@ cuda = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "--dist loadgroup"
 
 [tool.pytest-approval]
 "approvals-dir" = "tests/approvals"
