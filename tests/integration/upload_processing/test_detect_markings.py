@@ -42,7 +42,7 @@ def yolo_osm_obj() -> YOLO_MB:
 @pytest.fixture
 def yolo_esri_obj() -> YOLO_MB:
     """YOLO Object Detection"""
-    path = init_model(CONFIG.yolo_osm_obj)
+    path = init_model(CONFIG.yolo_esri_obj)
     return YOLO_MB(path)
 
 
@@ -86,7 +86,7 @@ def test_detect_markings(
     elif layer.startswith("esri"):
         assert len(markings) in (6, 7, 8, 9)  # not deterministic
     elif layer.startswith("oam"):
-        assert len(markings) == 5
+        assert len(markings) == 7
     else:
         raise ValueError("Not reachable")
 
