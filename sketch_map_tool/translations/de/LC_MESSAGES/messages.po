@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sketch-map-tool\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-03 13:49+0000\n"
-"PO-Revision-Date: 2026-12-21 10:41\n"
+"POT-Creation-Date: 2026-12-29 08:06+0000\n"
+"PO-Revision-Date: 2026-12-29 08:06\n"
 "Last-Translator: \n"
 "Language-Team: German\n"
 "MIME-Version: 1.0\n"
@@ -18,32 +18,32 @@ msgstr ""
 "X-Crowdin-File-ID: 12\n"
 "Language: de_DE\n"
 
-#: sketch_map_tool/celery_utils.py:41
-msgid "We couldn’t process your submission because it took too long. Please try again later. If the problem persists, reach out to us: sketch-map-tool@heigit.org"
-msgstr ""
-
-#: sketch_map_tool/celery_utils.py:62
+#: sketch_map_tool/celery_utils.py:36
 #, python-brace-format
 msgid "There are no tasks for UUID {UUID}"
 msgstr "Es gibt keine Aufgaben für UUID {UUID}"
 
-#: sketch_map_tool/routes.py:312
+#: sketch_map_tool/celery_utils.py:68
+msgid "We couldn’t process your submission because it took too long. Please try again later. If the problem persists, reach out to us: sketch-map-tool@heigit.org"
+msgstr ""
+
+#: sketch_map_tool/routes.py:316
 msgid "Result is not yet ready. Please try again later."
 msgstr ""
 
-#: sketch_map_tool/routes.py:364
+#: sketch_map_tool/routes.py:368
 msgid "None of your uploaded sketch maps could be processed. Please check the quality of your uploaded sketch maps (e.g. sharpness, lighting, completely visible map frame) and try again."
 msgstr ""
 
-#: sketch_map_tool/routes.py:375
+#: sketch_map_tool/routes.py:379
 msgid "Some of your uploaded sketch maps could not be processed."
 msgstr ""
 
-#: sketch_map_tool/routes.py:484
+#: sketch_map_tool/routes.py:488
 msgid "Internal Server Error"
 msgstr ""
 
-#: sketch_map_tool/routes.py:485
+#: sketch_map_tool/routes.py:489
 msgid "Oops... we seem to have made a mistake, sorry!"
 msgstr ""
 
@@ -107,12 +107,12 @@ msgstr ""
 msgid "Logo must be a PNG, JPEG or SVG. Content type must be image/png, image/jpeg or image/svg+xml"
 msgstr ""
 
-#: sketch_map_tool/database/client_celery.py:173
+#: sketch_map_tool/database/client_celery.py:197
 #, python-brace-format
 msgid "The file with the id: {ID} does not exist anymore"
 msgstr "Die Datei mit der id: {ID} existiert nicht mehr"
 
-#: sketch_map_tool/database/client_celery.py:178
+#: sketch_map_tool/database/client_celery.py:202
 #: sketch_map_tool/database/client_flask.py:134
 #: sketch_map_tool/database/client_flask.py:149
 #, python-brace-format
