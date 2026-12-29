@@ -75,7 +75,7 @@ pipeline {
             steps {
                 script {
                     // run pytest
-                    sh 'VCR_RECORD_MODE=none pytest -n auto --maxfail=1 --cov=sketch_map_tool --cov-report=xml tests'
+                    sh 'VCR_RECORD_MODE=none pytest -n 4 --maxfail=1 --cov=sketch_map_tool --cov-report=xml tests'
                     // run static analysis with sonar-scanner
                     def scannerHome = tool 'SonarScanner 4'
                     withSonarQubeEnv('sonarcloud GIScience/ohsome') {
