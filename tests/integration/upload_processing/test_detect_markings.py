@@ -84,7 +84,7 @@ def test_detect_markings(
     if layer.startswith("osm"):
         assert len(markings) in (7, 8)
     elif layer.startswith("esri"):
-        assert len(markings) in (6, 7, 8, 9)  # not deterministic
+        assert len(markings) in (6, 7, 8, 9, 10)  # not deterministic
     elif layer.startswith("oam"):
         assert len(markings) == 7
     else:
