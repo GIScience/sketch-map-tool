@@ -139,9 +139,6 @@ the approved version. In that case, the difference of the received and the
 approved output is reported to the tester. The representation of the report can
 take any form: A diff-tool comparing received and approved text or images side-by-side.
 
-In the case of the Sketch Map Tool the report takes the form of two images
-side-by-side, the uploaded sketch map with markings (input) and the resulting
-GeoJSON with the detected markings.
 
 ### Stress Tests
 
