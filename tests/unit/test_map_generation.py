@@ -27,8 +27,8 @@ from tests import vcr_app as vcr
 
 HEIGIT_LOGO_SVG_COMPACT = Path(FIXTURE_DIR / "logo-heigit-compact.svg").read_text()
 HEIGIT_LOGO_SVG_LONG = Path(FIXTURE_DIR / "logo-heigit-long.svg").read_text()
-HEIGIT_LOGO_PNG = Path(FIXTURE_DIR / "logo-heigit-long.png").read_bytes()
-HEIGIT_LOGO_JEPG = Path(FIXTURE_DIR / "logo-heigit-compact.jpg").read_bytes()
+HEIGIT_LOGO_PNG_LONG = Path(FIXTURE_DIR / "logo-heigit-long.png").read_bytes()
+HEIGIT_LOGO_JEPG_COMPACT = Path(FIXTURE_DIR / "logo-heigit-compact.jpg").read_bytes()
 
 
 @pytest.fixture
@@ -79,24 +79,48 @@ def legend_entries() -> list[LegendEntry]:
     return [LegendEntry(**entry) for entry in entries]
 
 
-@pytest.mark.parametrize("paper_format", [A0, A1, A2, A3, A4, LETTER, TABLOID])
-@pytest.mark.parametrize("orientation", ["landscape", "portrait"])
+# NOTE: Parametrized tests are split over multiple tests to keep numbers down
+@pytest.mark.parametrize("orientation", ["portrait"])
 @pytest.mark.parametrize(
     "logo",
     [
         None,
-        HEIGIT_LOGO_SVG_COMPACT,
         HEIGIT_LOGO_SVG_LONG,
-        HEIGIT_LOGO_PNG,
-        HEIGIT_LOGO_JEPG,
+        HEIGIT_LOGO_JEPG_COMPACT,
     ],
 )
 @vcr.use_cassette
-def test_generate_pdf(
-    map_image, qr_code, paper_format: PaperFormat, orientation, layer, logo
-) -> None:
+def test_generate_pdf_logo(uuid, bbox, map_image, orientation, logo) -> None:
+    layer = "osm"
+    format_ = A4
+    qr_code = generate_qr_code(uuid, bbox, layer, format_)
     sketch_map, sketch_map_template = generate_pdf(
-        map_image, qr_code, paper_format, 1283.129, layer, logo
+        map_image, qr_code, format_, 1283.129, layer, logo
+    )
+    assert isinstance(sketch_map, BytesIO)
+    assert isinstance(sketch_map_template, BytesIO)
+
+
+# NOTE: Parametrized tests are split over multiple tests to keep numbers down
+@pytest.mark.parametrize("paper_format", [A0, A1, A2, A3, A4, LETTER, TABLOID])
+@pytest.mark.parametrize("orientation", ["landscape", "portrait"])
+@vcr.use_cassette
+def test_generate_pdf_paper_format_orientation(
+    uuid,
+    bbox,
+    map_image,
+    paper_format: PaperFormat,
+    orientation: str,
+) -> None:
+    layer = "osm"
+    qr_code = generate_qr_code(uuid, bbox, layer, paper_format)
+    sketch_map, sketch_map_template = generate_pdf(
+        map_image,
+        qr_code,
+        paper_format,
+        1283.129,
+        layer,
+        HEIGIT_LOGO_SVG_COMPACT,
     )
     assert isinstance(sketch_map, BytesIO)
     assert isinstance(sketch_map_template, BytesIO)
@@ -108,11 +132,8 @@ def test_generate_pdf(
 @pytest.mark.parametrize(
     "logo",
     [
-        None,
         HEIGIT_LOGO_SVG_COMPACT,
-        HEIGIT_LOGO_SVG_LONG,
-        HEIGIT_LOGO_PNG,
-        HEIGIT_LOGO_JEPG,
+        HEIGIT_LOGO_PNG_LONG,
     ],
 )
 @pytest.mark.skipif(os.getenv("CI") is not None, reason="Detected CI environment")
@@ -123,7 +144,7 @@ def test_generate_pdf_sketch_map_approval(
     orientation,
     logo,
 ) -> None:
-    sketch_map, _ = generate_pdf(
+    sketch_map, sketch_map_template = generate_pdf(
         map_image, qr_code_approval, paper_format, 1283.129, "osm", logo
     )
     # NOTE: The resulting PDFs across multiple test runs have slight non-visual
@@ -135,25 +156,6 @@ def test_generate_pdf_sketch_map_approval(
         # This would result in larger file sizes.
         image = doc.load_page(0).get_pixmap().tobytes(output="png")
     assert verify_image(image, extension=".png")
-
-
-# NOTE: To reduce number of approvals, parameter numbers are kept low.
-@pytest.mark.parametrize("paper_format", [A4])
-@pytest.mark.parametrize("orientation", ["landscape"])
-@pytest.mark.skipif(os.getenv("CI") == "true", reason="detected CI environment")
-def test_generate_pdf_sketch_map_template_approval(
-    map_image,
-    qr_code_approval,
-    paper_format: PaperFormat,
-    orientation,
-) -> None:
-    _, sketch_map_template = generate_pdf(
-        map_image,
-        qr_code_approval,
-        paper_format,
-        1283.129,
-        "osm",
-    )
     assert verify_image(
         sketch_map_template.read(),
         extension=".png",
