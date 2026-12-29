@@ -92,6 +92,7 @@ uv run celery --app sketch_map_tool.tasks worker --beat --pool solo --loglevel=I
 uv run flask --app sketch_map_tool/routes.py --debug run
 ```
 
+
 ## Back-End
 
 ### Linter and Formatter
@@ -107,8 +108,10 @@ uv run ruff check --fix
 
 To execute all tests run:
 ```bash
-uv run pytest
+uv run pytest -n auto
 ```
+
+A single test runs faster without `-n auto`.
 
 To get live logs, INFO log level and ignore verbose logging messages of VCR run:
 ```bash
@@ -153,6 +156,7 @@ To translate error messages all custom exceptions should inherit from the `Trans
 A `TranslatableError` should have as first argument a message wrapped in a `N_()` function (see `helper.py`), to mark it for translation, and optionally a dictionary with values for interpolation.
 
 > Note: For more information on translation please see [/docs/translation.md]
+
 
 ## Front-End (HTML, CSS and JS)
 

@@ -34,6 +34,14 @@ from tests import FIXTURE_DIR
 from tests import vcr_app as vcr
 from tests.integration.utils import extract_uuid
 
+INTEGRATION_DIR = Path(__file__).parent
+
+
+def pytest_collection_modifyitems(items):
+    for item in items:
+        if INTEGRATION_DIR in item.path.parents:
+            item.add_marker(pytest.mark.xdist_group("integration"))
+
 
 #
 # Session wide test setup of DB (redis and postgres) and workers (flask and celery)
