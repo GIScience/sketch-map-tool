@@ -2,6 +2,7 @@ from io import BytesIO
 from pathlib import Path
 from zipfile import ZipFile
 
+import pymupdf
 from geojson import FeatureCollection
 
 from sketch_map_tool import helpers
@@ -23,6 +24,20 @@ def test_merge_empyt_fc():
     fc = helpers.merge([FeatureCollection(features=[])])
     assert isinstance(fc, FeatureCollection)
     assert len(fc.features) == 0
+
+
+def test_merge_pdf():
+    files = []
+    for text in ("a", "b", "c"):
+        with pymupdf.open() as doc:
+            doc.new_page().insert_text((72, 72), text)
+            files.append(BytesIO(doc.tobytes()))
+
+    result = helpers.merge_pdf(files)
+
+    assert isinstance(result, BytesIO)
+    with pymupdf.open(stream=result, filetype="pdf") as doc:
+        assert [page.get_text().strip() for page in doc] == ["a", "b", "c"]
 
 
 def test_zip_(sketch_map_frame_markings_detected):

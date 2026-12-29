@@ -4,6 +4,7 @@ from zipfile import ZipFile
 
 import cv2
 import numpy as np
+import pymupdf
 from geojson import Feature, FeatureCollection
 from numpy.typing import NDArray
 from reportlab.graphics.shapes import Drawing
@@ -51,6 +52,19 @@ def merge(fcs: list[FeatureCollection]) -> FeatureCollection:
             features.append(Feature(geometry=f.geometry, properties=f.properties))
     feature_collection = FeatureCollection(features=features)
     return feature_collection
+
+
+def merge_pdf(files: list[BytesIO]) -> BytesIO:
+    """Merge multiple PDF files into one, keeping the order of the given files."""
+    buffer = BytesIO()
+    with pymupdf.open() as merged:
+        for file in files:
+            with pymupdf.open(stream=file.getvalue(), filetype="pdf") as doc:
+                merged.insert_pdf(doc)
+        # deduplicate resources shared between files (e.g. fonts and logos)
+        merged.save(buffer, garbage=4, deflate=True)
+    buffer.seek(0)
+    return buffer
 
 
 def zip_(results: list[tuple[str, str, BytesIO]]) -> BytesIO:
