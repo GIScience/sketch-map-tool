@@ -40,6 +40,7 @@ from sketch_map_tool.exceptions import (
 from sketch_map_tool.helpers import (
     N_,
     merge,
+    merge_pdf,
     transform_layer_name,
     zip_,
 )
@@ -431,6 +432,13 @@ def download(uuid: str, type_: REQUEST_TYPES, lang="en") -> Response:
             mimetype = "application/pdf"
             download_name = type_ + ".pdf"
             file: BytesIO = get_result(async_result)
+        case "sketch-map-atlas":
+            # TODO: for each task uuid in group run:
+            # db_client_flask.update_map_frame_downloaded(uuid_)
+            mimetype = "application/pdf"
+            download_name = type_ + ".pdf"
+            files: list[BytesIO] = get_result(async_result)
+            file: BytesIO = merge_pdf(files)
         case "raster-results":
             db_client_flask.update_files_download_raster(uuid_)
             mimetype = "application/zip"
