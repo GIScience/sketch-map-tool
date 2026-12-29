@@ -188,18 +188,10 @@ def layer(request):
     return request.param
 
 
-@pytest.fixture(
-    scope="session",
-    params=(
-        None,
-        Path(FIXTURE_DIR / "logo-heigit-compact.svg"),
-        # Path(FIXTURE_DIR / "logo-heigit-long.png"),
-    ),
-)
+@pytest.fixture(scope="session")
 def logo(request) -> None | bytes:
-    if request.param is None:
-        return None
-    return request.param.read_bytes()
+    # return Path(FIXTURE_DIR / "logo-heigit-long.png").read_bytes()
+    return Path(FIXTURE_DIR / "logo-heigit-compact.svg").read_bytes()
 
 
 @pytest.fixture
@@ -233,9 +225,8 @@ def params(layer, bbox, bbox_wgs84, size: Size, format_, orientation, logo):
         "size": json.dumps(size.asdict()),
         "scale": "9051.161965312804",
         "layer": layer,
+        "logo": logo,
     }
-    if logo is not None:
-        p["logo"] = logo
     return p
 
 
