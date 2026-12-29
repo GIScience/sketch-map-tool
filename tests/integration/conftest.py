@@ -189,7 +189,7 @@ def layer(request):
 
 
 @pytest.fixture(scope="session")
-def logo(request) -> None | bytes:
+def logo() -> None | bytes:
     # return Path(FIXTURE_DIR / "logo-heigit-long.png").read_bytes()
     return Path(FIXTURE_DIR / "logo-heigit-compact.svg").read_bytes()
 
