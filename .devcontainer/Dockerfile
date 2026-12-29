@@ -15,4 +15,6 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
         libpq-dev \
         libzbar0 \
         libgl1 \
-        libglib2.0-dev
+        libglib2.0-dev \
+        libcairo2
+
