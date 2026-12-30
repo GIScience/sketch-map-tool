@@ -2,10 +2,11 @@ from dataclasses import astuple
 
 import geojson
 import pyproj
+import shapely
 import shapely.geometry
 from geojson import FeatureCollection
 from shapely import MultiPolygon, Polygon
-from shapely.ops import transform, unary_union
+from shapely.ops import unary_union
 from shapelysmooth import chaikin_smooth
 
 from sketch_map_tool.config import CONFIG
@@ -185,4 +186,4 @@ def transform_3857_to_4326(geom: Polygon) -> Polygon:
     wgs84 = pyproj.CRS("EPSG:4326")
     pseudo = pyproj.CRS("EPSG:3857")
     project = pyproj.Transformer.from_crs(pseudo, wgs84).transform
-    return transform(project, geom)
+    return shapely.transform(geom, project, interleaved=False)

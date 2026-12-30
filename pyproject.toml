@@ -79,6 +79,10 @@ cuda = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--dist loadgroup"
+filterwarnings = [
+  # Raised by testcontainers itself on import. Not caused by our usage.
+  "ignore:The @wait_container_is_ready decorator is deprecated:DeprecationWarning:testcontainers",
+]
 
 [tool.pytest-approval]
 "approvals-dir" = "tests/approvals"
