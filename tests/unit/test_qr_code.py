@@ -22,7 +22,7 @@ def test_encode_data(bbox, layer, uuid):
 
 
 def test_make_qr_code():
-    result = _make_qr_code(["foo", "bar"])
+    result = _make_qr_code("foo,bar")
     assert isinstance(result, BytesIO)
 
 

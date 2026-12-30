@@ -7,6 +7,7 @@ import cv2
 import pymupdf
 from geojson import FeatureCollection
 from geojson.utils import coords, map_tuples
+from numpy.typing import NDArray
 from PIL import Image
 from pyproj import Transformer
 from reportlab.graphics.shapes import Drawing
@@ -26,7 +27,7 @@ from sketch_map_tool.helpers import resize_rlg_by_height, resize_rlg_by_width
 from sketch_map_tool.models import Bbox, Legend, MapFrame, PaperFormat
 
 # PIL should be able to open high resolution PNGs of large Maps:
-flowables.Image.MAX_IMAGE_PIXELS = None  # ty: ignore[unresolved-attribute]
+flowables.Image.MAX_IMAGE_PIXELS = None  # ty: ignore[missing-attribute]
 
 WGS84_TO_WEB_MERCATOR = Transformer.from_crs("EPSG:4326", "EPSG:3857", always_xy=True)
 
@@ -218,15 +219,15 @@ def draw_right_column(
     y: float,
     margin: float,
     qr_code: Drawing | None,
-    format_,
+    format_: PaperFormat,
     layer: str,
-    portrait=False,
+    portrait: bool = False,
     logo: bytes | str | None = None,
     legend: Legend | None = None,
 ) -> None:
     normal_style = scale_style(format_, "Normal", 50)
     heading_style = scale_style(format_, "Heading1", 50)
-    em = normal_style.fontSize  # ty: ignore[unresolved-attribute]
+    em: float = normal_style.fontSize  # ty: ignore[missing-attribute]
     max_width = width - margin
 
     logos = create_logos(logo, max_width, width, em)
@@ -286,7 +287,13 @@ def draw_right_column(
     frame.addFromList(flowables_, canvas)
 
 
-def calculate_space_filler_height(canvas, flowables_, width, height, margin):
+def calculate_space_filler_height(
+    canvas: Canvas,
+    flowables_: list[Flowable],
+    width: float,
+    height: float,
+    margin: float,
+) -> float:
     flowables_height = 0
     for f in flowables_:
         _, h = f.wrapOn(canvas, width - margin, height)
@@ -303,7 +310,10 @@ def scale_style(format_: PaperFormat, style_name: str, factor: float) -> Paragra
     return normal_style
 
 
-def pil_image_to_image_reader(map_image_input, img_format):
+def pil_image_to_image_reader(
+    map_image_input: Image.Image,
+    img_format: str,
+) -> ImageReader:
     map_image_raw = io.BytesIO()
     if map_image_input.mode != "RGB" and img_format == "jpeg":
         map_image_input = map_image_input.convert("RGB")
@@ -315,14 +325,14 @@ def pil_image_to_image_reader(map_image_input, img_format):
 def create_legend_elements(
     legend: Legend | None,
     max_width: float,
-    em,
-    heading_style,
-    normal_style,
-) -> list[Flowable] | list:
+    em: float,
+    heading_style: ParagraphStyle,
+    normal_style: ParagraphStyle,
+) -> list[Flowable]:
     if legend is None:
         return []
 
-    legend_elements = []
+    legend_elements: list[Flowable] = []
     legend_elements.append(Paragraph(escape(legend.title), heading_style))
 
     if len(legend.entries) == 0:
@@ -377,7 +387,7 @@ def create_logos(
     logo_smt = svg2rlg(PDF_RESOURCES_PATH / "SketchMap_Logo.svg")
     assert logo_smt is not None
     logo_smt = resize_rlg_by_width(logo_smt, max_width)
-    logos = [logo_smt]
+    logos: list[Flowable] = [logo_smt]
 
     if logo is not None:
         if isinstance(logo, str):
@@ -460,7 +470,12 @@ def create_map_frame(
     return pdf_page_to_img(map_frame, img_format=img_format)
 
 
-def draw_aruco_markers(canvas: Canvas, size: float, height: float, width: float):
+def draw_aruco_markers(
+    canvas: Canvas,
+    size: float,
+    height: float,
+    width: float,
+) -> None:
     markers = get_aruco_markers(int(size))
 
     # 5 is to account for map frame border
@@ -484,11 +499,12 @@ def draw_aruco_markers(canvas: Canvas, size: float, height: float, width: float)
         canvas.drawImage(ImageReader(Image.fromarray(m)), x, y)
 
 
-def get_compass(size: float, portrait=False) -> Drawing:
+def get_compass(size: float, portrait: bool = False) -> Drawing:
     file_name = "north.svg"
     if portrait:
         file_name = "north_rotated.svg"
     compass = svg2rlg(PDF_RESOURCES_PATH / file_name)
+    assert compass is not None
     compass = resize_rlg_by_width(compass, size)
     return compass
 
@@ -500,7 +516,7 @@ def add_scalebar(
     m_per_px: float,
     paper_format: PaperFormat,
     marker_size: float,
-):
+) -> None:
     scale_bar_length = round(width * 0.075)
     corresponding_meters = round(m_per_px * scale_bar_length)
     if corresponding_meters >= 1000:
@@ -552,7 +568,7 @@ def add_scalebar(
     )
 
 
-def pdf_page_to_img(pdf: BytesIO, img_format, page_id=0) -> BytesIO:
+def pdf_page_to_img(pdf: BytesIO, img_format: str, page_id: int = 0) -> BytesIO:
     """Extract page from PDF, convert it to PNG and write it as Pillow Image."""
     img = BytesIO()
     with pymupdf.Document(stream=pdf, filetype="pdf") as doc:
@@ -565,7 +581,7 @@ def pdf_page_to_img(pdf: BytesIO, img_format, page_id=0) -> BytesIO:
     return img
 
 
-def get_aruco_markers(size: int) -> list:
+def get_aruco_markers(size: int) -> list[NDArray]:
     dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_4X4_50)
     # TODO: change markers in x direction depending or landscape or
     # portrait

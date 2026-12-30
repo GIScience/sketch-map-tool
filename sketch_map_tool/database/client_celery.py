@@ -18,23 +18,30 @@ from sketch_map_tool.models import Bbox, PaperFormat
 db_conn: Connection | None = None
 
 
-def open_connection():
+def open_connection() -> None:
     global db_conn
     db_conn = psycopg.connect(CONFIG.postgres_url, autocommit=True)
 
 
-def close_connection():
+def close_connection() -> None:
     global db_conn
     if isinstance(db_conn, Connection) and not db_conn.closed:
         db_conn.close()
 
 
-def migrate_schema():
+def get_connection() -> Connection:
+    """Return the connection opened during initialization of the Celery worker."""
+    if db_conn is None:
+        raise RuntimeError("Database connection has not been opened.")
+    return db_conn
+
+
+def migrate_schema() -> None:
     query = """
         ALTER TABLE map_frame ADD COLUMN IF NOT EXISTS scale FLOAT;
         ALTER TABLE map_frame ADD COLUMN IF NOT EXISTS file_without_markers BYTEA;
     """
-    with db_conn.cursor() as curs:
+    with get_connection().cursor() as curs:
         curs.execute(query)
 
 
@@ -48,7 +55,7 @@ def insert_map_frame(
     orientation: str,
     layer: str,
     scale: float,
-):
+) -> None:
     """Insert map frame alongside map generation parameters into the database.
 
     The UUID is the primary key.
@@ -102,7 +109,7 @@ def insert_map_frame(
             %s,
             %s)
     """
-    with db_conn.cursor() as curs:
+    with get_connection().cursor() as curs:
         curs.execute(create_query)
         curs.execute(
             insert_query,
@@ -123,7 +130,7 @@ def insert_map_frame(
         )
 
 
-def cleanup_map_frames():
+def cleanup_map_frames() -> None:
     """Cleanup map frames which are old and without consent.
 
     Only set file and bbox to null. Keep metadata.
@@ -148,14 +155,14 @@ def cleanup_map_frames():
                 map_frame.uuid = blob.map_frame_uuid
                 AND consent = TRUE);
     """
-    with db_conn.cursor() as curs:
+    with get_connection().cursor() as curs:
         try:
             curs.execute(query, [CONFIG.cleanup_map_frames_interval])
         except UndefinedTable:
             logging.info("Table `map_frame` does not exist yet. Nothing todo.")
 
 
-def cleanup_blob(file_ids: list[int] | tuple[int]):
+def cleanup_blob(file_ids: list[int] | tuple[int, ...]) -> None:
     """Cleanup uploaded files (sketch maps) without consent.
 
     Only set file and name to null. Keep metadata.
@@ -171,14 +178,14 @@ def cleanup_blob(file_ids: list[int] | tuple[int]):
         id = %s
         AND consent = FALSE;
     """
-    with db_conn.cursor() as curs:
+    with get_connection().cursor() as curs:
         try:
             curs.executemany(query, [[i] for i in file_ids])
         except UndefinedTable:
             logging.info("Table `blob` does not exist yet. Nothing todo.")
 
 
-def cleanup_old_blobs():
+def cleanup_old_blobs() -> None:
     """Cleanup uploaded files (sketch maps) without consent.
 
     Only set file and name to null. Keep metadata.
@@ -195,7 +202,7 @@ def cleanup_old_blobs():
         AND consent = FALSE
         AND ts < NOW() - INTERVAL '1 day';  -- matches result_expires setting
     """
-    with db_conn.cursor() as curs:
+    with get_connection().cursor() as curs:
         try:
             curs.execute(query)
         except UndefinedTable:
@@ -205,7 +212,7 @@ def cleanup_old_blobs():
 def select_file(id_: int) -> bytes:
     """Get an uploaded file stored in the database by ID."""
     query = "SELECT file FROM blob WHERE id = %s"
-    with db_conn.cursor() as curs:
+    with get_connection().cursor() as curs:
         curs.execute(query, [id_])
         raw = curs.fetchone()
         if raw:
@@ -220,7 +227,7 @@ def select_file(id_: int) -> bytes:
             )
 
 
-def delete_file(id_: int):
+def delete_file(id_: int) -> None:
     query = "DELETE FROM blob WHERE id = %s"
-    with db_conn.cursor() as curs:
+    with get_connection().cursor() as curs:
         curs.execute(query, [id_])

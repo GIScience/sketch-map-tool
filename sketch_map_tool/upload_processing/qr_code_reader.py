@@ -4,6 +4,7 @@ Read QR codes from photos / scans
 
 import json
 from types import MappingProxyType
+from typing import Any
 
 import cv2
 from numpy.typing import NDArray
@@ -15,7 +16,7 @@ from sketch_map_tool.models import Bbox
 from sketch_map_tool.validators import validate_uuid
 
 
-def read_qr_code(img: NDArray, depth=0) -> MappingProxyType:
+def read_qr_code(img: NDArray, depth: int = 0) -> MappingProxyType[str, Any]:
     """Detect and decode QR-Code.
 
     If QR-Code is falsely detected but no data exists recursively down scale QR-Code
@@ -50,7 +51,7 @@ def read_qr_code(img: NDArray, depth=0) -> MappingProxyType:
             raise QRCodeError(N_("Multiple QR-Codes detected."))
 
 
-def _decode_data(data) -> MappingProxyType:
+def _decode_data(data: str) -> MappingProxyType[str, Any]:
     try:
         contents = data.split(",")
         if len(contents) == 6:
@@ -80,7 +81,7 @@ def _decode_data(data) -> MappingProxyType:
     )
 
 
-def _decode_data_legacy(data) -> MappingProxyType:
+def _decode_data_legacy(data: str) -> MappingProxyType[str, Any]:
     try:
         contents = json.loads(data)
         uuid = contents["id"]
@@ -101,7 +102,7 @@ def _decode_data_legacy(data) -> MappingProxyType:
     )
 
 
-def _resize(img, scale: float = 0.75):
+def _resize(img: NDArray, scale: float = 0.75) -> NDArray:
     width = int(img.shape[1] * scale)
     height = int(img.shape[0] * scale)
     # resize image

@@ -33,7 +33,9 @@ def get_consent_flag_from_db(file_name: str) -> bool:
     db_conn = client_flask.open_connection()
     with db_conn.cursor() as curs:
         curs.execute(query, [file_name])
-        return curs.fetchone()[0]
+        raw = curs.fetchone()
+    assert raw is not None
+    return raw[0]
 
 
 @pytest.mark.parametrize(

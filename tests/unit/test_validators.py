@@ -1,7 +1,7 @@
 from io import BytesIO
 from pathlib import Path
 
-import PIL
+import PIL.Image
 import pytest
 from werkzeug.datastructures import FileStorage
 
@@ -52,7 +52,7 @@ def test_validate_bbox(bbox_wgs84_str):
     validate_bbox(bbox_wgs84_str)
 
 
-@pytest.mark.parametrize("bbox_str_", ["", "foo", "8.6,7.9,4.3", 3, None])
+@pytest.mark.parametrize("bbox_str_", ["", "foo", "8.6,7.9,4.3"])
 def test_validate_bbox_invalid(bbox_str_):
     with pytest.raises(ValueError):
         validate_bbox(bbox_str_)

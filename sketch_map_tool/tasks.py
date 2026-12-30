@@ -1,7 +1,8 @@
 import logging
 from io import BytesIO
+from typing import TYPE_CHECKING
 
-from celery.result import AsyncResult
+from celery import Task
 from celery.signals import setup_logging, worker_process_init, worker_process_shutdown
 from geojson import FeatureCollection
 from numpy.typing import NDArray
@@ -27,9 +28,20 @@ from sketch_map_tool.upload_processing.ml_models import (
 )
 from sketch_map_tool.wms import client as wms_client
 
+if TYPE_CHECKING:
+    from sam2.sam2_image_predictor import SAM2ImagePredictor
+    from ultralytics import YOLO
+    from ultralytics_MB import YOLO as YOLO_MB
+
+# Initialized once per worker process by `init_worker_ml_models`
+sam_predictor: SAM2ImagePredictor
+yolo_obj_osm: YOLO_MB
+yolo_obj_esri: YOLO_MB
+yolo_cls: YOLO
+
 
 @worker_process_init.connect
-def init_worker_db_connection(**_):
+def init_worker_db_connection(**_) -> None:
     """Initializing database connection for worker."""
     logging.debug("Initialize database connection.")
     db_client_celery.open_connection()
@@ -37,7 +49,7 @@ def init_worker_db_connection(**_):
 
 
 @worker_process_init.connect
-def init_worker_ml_models(**_):
+def init_worker_ml_models(**_) -> None:
     """Initializing machine-learning models for worker.
 
     Custom trained model for object detection (obj) and classification (cls) of
@@ -75,14 +87,14 @@ def init_worker_ml_models(**_):
 
 
 @worker_process_shutdown.connect
-def shutdown_worker(**_):
+def shutdown_worker(**_) -> None:
     """Closing database connection for worker"""
     logging.debug("Closing database connection.")
     db_client_celery.close_connection()
 
 
 @setup_logging.connect
-def on_setup_logging(**_):
+def on_setup_logging(**_) -> None:
     level = getattr(logging, CONFIG.log_level.upper())
     format = "%(asctime)s - %(levelname)s - %(filename)s - %(funcName)s - %(message)s"
     logging.basicConfig(
@@ -95,7 +107,7 @@ def on_setup_logging(**_):
 #
 @celery.task(bind=True)
 def generate_sketch_map(
-    self,
+    self: Task,
     bbox: Bbox,
     bbox_wgs84: Bbox,
     format_: PaperFormat,
@@ -104,7 +116,7 @@ def generate_sketch_map(
     scale: float,
     layer: str,
     logo: bytes | None = None,
-) -> BytesIO | AsyncResult:
+) -> BytesIO:
     """Generate and returns a sketch map as PDF and stores the map frame in DB."""
     if layer.startswith("oam"):
         map_image = oam_client.get_map_image(bbox_wgs84, size, layer)
@@ -219,18 +231,18 @@ def generate_result_map(
 
 
 @celery.task(ignore_result=True)
-def cleanup_map_frames():
+def cleanup_map_frames() -> None:
     """Cleanup map frames stored in the database."""
     db_client_celery.cleanup_map_frames()
 
 
 @celery.task(ignore_result=True)
-def cleanup_blobs(file_ids: list[int]):
+def cleanup_blobs(file_ids: list[int]) -> None:
     """Cleanup uploaded files stored in the database."""
     db_client_celery.cleanup_blob(file_ids)
 
 
 @celery.task(ignore_result=True)
-def cleanup_old_blobs():
+def cleanup_old_blobs() -> None:
     """Cleanup old uploaded files without consent stored in the database."""
     db_client_celery.cleanup_old_blobs()

@@ -7,6 +7,7 @@ from psycopg import Connection
 from psycopg.errors import UndefinedTable
 from psycopg.rows import dict_row
 from shapely.geometry import Polygon
+from werkzeug.datastructures import FileStorage
 from werkzeug.utils import secure_filename
 
 from sketch_map_tool.config import CONFIG
@@ -21,20 +22,20 @@ from sketch_map_tool.models import Bbox, MapFrame
 from sketch_map_tool.upload_processing import read_qr_code
 
 
-def open_connection():
+def open_connection() -> Connection:
     if "db_conn" not in g:
         g.db_conn = psycopg.connect(CONFIG.postgres_url, autocommit=True)
     return g.db_conn
 
 
-def close_connection(e=None):
+def close_connection(_: BaseException | None = None) -> None:
     db_conn = g.pop("db_conn", None)
     if isinstance(db_conn, Connection) and not db_conn.closed:
         db_conn.close()
 
 
 def insert_files(
-    files,
+    files: list[FileStorage],
     consent: bool,
 ) -> tuple[list[int], list[str], UUID, Bbox, str]:
     """Insert uploaded files as blob into the database and return ID, UUID and name.
@@ -80,6 +81,7 @@ def insert_files(
         bboxes = []
         layers = []
         for file in files:
+            assert file.filename is not None
             file_content = file.read()
             qr_code_content = read_qr_code(to_array(file_content))
             curs.execute(
@@ -108,7 +110,6 @@ def insert_files(
                 "so please upload each area separately."
             )
         )
-        # TODO: Remove uploads
     assert len(set(bboxes)) == 1
     assert len(set(layers)) == 1
     uuid = uuids[0]
@@ -187,7 +188,9 @@ def select_map_frame(uuid: UUID) -> MapFrame:
         return MapFrame(**raw)
 
 
-def update_files_digitize_uuid(file_ids: list[int] | tuple[int], result_uuid: UUID):
+def update_files_digitize_uuid(
+    file_ids: list[int] | tuple[int, ...], result_uuid: UUID
+) -> None:
     # NOTE: UUID are tracked since release in Mar 3, 2025
     update_query = """
     UPDATE
@@ -202,7 +205,7 @@ def update_files_digitize_uuid(file_ids: list[int] | tuple[int], result_uuid: UU
         curs.execute(update_query, [result_uuid, file_ids])
 
 
-def update_files_download_vector(result_uuid: UUID):
+def update_files_download_vector(result_uuid: UUID) -> None:
     # NOTE: downloads are tracked since release in Mar 3, 2025
     update_query = """
     UPDATE
@@ -217,7 +220,7 @@ def update_files_download_vector(result_uuid: UUID):
         curs.execute(update_query, [result_uuid])
 
 
-def update_files_download_raster(result_uuid: UUID):
+def update_files_download_raster(result_uuid: UUID) -> None:
     # NOTE: downloads are tracked since release in Mar 3, 2025
     update_query = """
     UPDATE
@@ -232,7 +235,7 @@ def update_files_download_raster(result_uuid: UUID):
         curs.execute(update_query, [result_uuid])
 
 
-def update_map_frame_downloaded(uuid: UUID):
+def update_map_frame_downloaded(uuid: UUID) -> None:
     # NOTE: downloads are tracked since release in Mar 3, 2025
     update_query = """
     UPDATE

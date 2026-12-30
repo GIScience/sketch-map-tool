@@ -1,4 +1,4 @@
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 import cv2
 import numpy as np
@@ -52,11 +52,11 @@ def detect_markings(
 
 def apply_ml_pipeline(
     image: Image.Image,
-    map_frame: Image.Image,
+    map_frame: NDArray,
     yolo_obj: YOLO_MB,
     yolo_cls: YOLO,
     sam_predictor: SAM2ImagePredictor,
-) -> tuple[list[NDArray], NDArray, list]:
+) -> tuple[list[NDArray], NDArray, list[int]]:
     """Apply the entire machine learning pipeline on an image.
 
     Steps:
@@ -78,7 +78,7 @@ def apply_ml_pipeline(
 
 def apply_yolo_object_detection(
     image: Image.Image,
-    map_frame: Image.Image,
+    map_frame: NDArray,
     yolo: YOLO_MB,
 ) -> tuple[NDArray, NDArray]:
     """Apply fine-tuned YOLO object detection on an image.
@@ -98,19 +98,23 @@ def apply_yolo_classification(
     image: Image.Image,
     bounding_boxes: NDArray,
     yolo: YOLO,
-) -> list:
+) -> list[int]:
     """Apply fine-tuned YOLO image classification on a bounding box level image
     to detect marking characteristics
     (color, marking_type).
 
     Returns: list of labels predicted by the model.
     """
+    from ultralytics.engine.results import Results
+
     labels = []
     img = cv2.cvtColor(np.array(image), cv2.COLOR_RGB2BGR)
     for b in bounding_boxes:
         x_min, y_min, x_max, y_max = [int(i) for i in b[:4]]
         cropped_image = img[y_min:y_max, x_min:x_max]
         res = yolo(Image.fromarray(cv2.cvtColor(cropped_image, cv2.COLOR_BGR2RGB)))
+        res = cast(list[Results], res)
+        assert res[0].probs is not None
         # get names from the model and label append to the list
         labels.append(res[0].probs.top1)
     return labels
@@ -145,7 +149,7 @@ def apply_sam(
 def mask_from_bbox(
     bbox: NDArray,
     sam_predictor: SAM2ImagePredictor,
-) -> tuple:
+) -> tuple[NDArray, np.float32]:
     """Generate a mask using SAM (Segment Anything) predictor for a given bounding box.
 
     Returns:
@@ -169,14 +173,17 @@ def create_marking_array(
 def post_process(
     masks: list[NDArray],
     bboxes: NDArray,
-    colors: list,
+    colors: list[int],
 ) -> list[NDArray]:
     """Post-processes masks and bounding boxes to clean-up and fill contours.
 
     Apply morphological operations to clean the masks, creates contours and fills them.
     """
     # Convert and preprocess masks
-    preprocessed_masks = np.array([np.vstack(mask) for mask in masks], dtype=np.float32)
+    preprocessed_masks = np.array(
+        [np.vstack(list(mask)) for mask in masks],
+        dtype=np.float32,
+    )
     preprocessed_masks[preprocessed_masks == 0] = np.nan
 
     # Calculate height and width for each bounding box

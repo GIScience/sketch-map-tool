@@ -100,6 +100,7 @@ def test_blob_timestamp(file_ids):
     with db_conn.cursor() as curs:
         curs.execute(query, [file_ids[0]])
         raw = curs.fetchone()
+    assert raw is not None
     timestamp = raw[0]
     assert isinstance(timestamp, datetime)
 

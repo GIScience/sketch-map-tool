@@ -44,4 +44,6 @@ def _make_qr_code(data: str) -> BytesIO:
 
 
 def _to_report_lab_graphic(format_: PaperFormat, svg: BytesIO) -> Drawing:
-    return svg2rlg(svg)
+    drawing = svg2rlg(svg)
+    assert drawing is not None
+    return drawing

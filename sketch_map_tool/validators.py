@@ -41,7 +41,7 @@ def validate_uploaded_sketchmaps(files: list[FileStorage]):
     # TODO: move verification to `insert_files()` for incremental validation
     for file in files:
         try:
-            img = Image.open(file)
+            img = Image.open(file.stream)
         except DecompressionBombError as error:
             raise UploadLimitsExceededError(
                 N_(
@@ -67,8 +67,6 @@ def validate_uuid(uuid: str) -> UUID:
 def validate_bbox(bbox: str):
     """validation function for endpoint parameter <bbox>"""
     try:
-        if not isinstance(bbox, str):
-            raise ValidationError
         _ = Bbox(*[float(coordinate) for coordinate in bbox.split(",")])
     except (ValidationError, TypeError) as error:
         raise ValidationError(

@@ -3,6 +3,8 @@ Functionality to cut a sketch map out of a photograph containing one,
 based on a matching template
 """
 
+from collections.abc import Sequence
+
 import cv2
 import numpy as np
 from numpy.typing import NDArray
@@ -23,7 +25,7 @@ def clip(photo: NDArray, template: NDArray) -> NDArray:
     :param template: Matching template of the sketch map
     :return: The resulting image (the cutout)
     """
-    brisk = cv2.BRISK_create()
+    brisk = cv2.BRISK.create()
 
     # Convert images to grayscale
     photo_gray = cv2.cvtColor(photo, cv2.COLOR_BGR2GRAY)
@@ -36,7 +38,7 @@ def clip(photo: NDArray, template: NDArray) -> NDArray:
     kpts2, desc2 = limit_keypoints(kpts2_, desc2_)
 
     # FLANN parameters
-    flann_params = {
+    flann_params: dict[str, int | float | str] = {
         "algorithm": 6,
         "table_number": 6,
         "key_size": 12,
@@ -57,8 +59,14 @@ def clip(photo: NDArray, template: NDArray) -> NDArray:
             good_matches.append(match[0])
 
     # Extract corresponding points
-    src_pts = np.float32([kpts1[m.queryIdx].pt for m in good_matches]).reshape(-1, 1, 2)
-    dst_pts = np.float32([kpts2[m.trainIdx].pt for m in good_matches]).reshape(-1, 1, 2)
+    src_pts = np.array(
+        [kpts1[m.queryIdx].pt for m in good_matches],
+        dtype=np.float32,
+    ).reshape(-1, 1, 2)
+    dst_pts = np.array(
+        [kpts2[m.trainIdx].pt for m in good_matches],
+        dtype=np.float32,
+    ).reshape(-1, 1, 2)
 
     # Find homography matrix
     homography_matrix, _ = cv2.findHomography(src_pts, dst_pts, cv2.RANSAC)
@@ -74,10 +82,10 @@ def clip(photo: NDArray, template: NDArray) -> NDArray:
 
 
 def limit_keypoints(
-    keypoints: list,
+    keypoints: Sequence[cv2.KeyPoint],
     descriptors: NDArray,
     max_keypoints: int = 50000,
-) -> tuple:
+) -> tuple[Sequence[cv2.KeyPoint], NDArray]:
     """Limit the number of keypoints and descriptors.
 
     This adressess the issue described in #403.

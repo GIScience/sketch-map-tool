@@ -3,7 +3,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from torch._prims_common import DeviceLikeType
+    import torch
 
 from sketch_map_tool.config import CONFIG
 
@@ -17,7 +17,7 @@ def init_model(id: str) -> Path:
     return path
 
 
-def select_computation_device() -> DeviceLikeType:
+def select_computation_device() -> torch.device:
     """Select computation device (cuda, mps, cpu) for SAM-2"""
     import torch
 

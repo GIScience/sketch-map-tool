@@ -43,7 +43,7 @@ def clean(fc: FeatureCollection) -> FeatureCollection:
     return fc
 
 
-def enrich(fc: FeatureCollection, name: str):
+def enrich(fc: FeatureCollection, name: str) -> FeatureCollection:
     """Put filename as name into GeoJSON properties."""
     for feature in fc.features:
         feature.properties["name"] = name

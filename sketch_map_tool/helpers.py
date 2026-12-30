@@ -29,7 +29,10 @@ def resize_rlg_by_height(d: Drawing, size: float) -> Drawing:
 
 
 def to_array(buffer: bytes) -> NDArray:
-    return cv2.imdecode(np.frombuffer(buffer, dtype="uint8"), cv2.IMREAD_UNCHANGED)
+    array = cv2.imdecode(np.frombuffer(buffer, dtype="uint8"), cv2.IMREAD_UNCHANGED)
+    if array is None:
+        raise ValueError("Image could not be decoded.")
+    return array
 
 
 def N_(s: str) -> str:  # noqa
