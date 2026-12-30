@@ -1,56 +1,31 @@
 import numpy as np
 import pytest
-import torch
 from PIL import Image, ImageDraw, ImageOps
-from sam2.build_sam import build_sam2
-from sam2.sam2_image_predictor import SAM2ImagePredictor
-from ultralytics import YOLO
-from ultralytics_MB import YOLO as YOLO_MB
 
-from sketch_map_tool.config import CONFIG
+from sketch_map_tool import tasks
 from sketch_map_tool.upload_processing import detect_markings
-from sketch_map_tool.upload_processing.ml_models import (
-    init_model,
-    select_computation_device,
-)
 
 
-# Initialize ml-models.
-# NOTE: Usually, this happens for each Celery worker (`init_worker_ml_models`).
+# NOTE: The models are loaded by the Celery worker (`init_worker_ml_models`),
+#   which runs in a thread of this process (solo pool). Reuse them to save memory.
 @pytest.fixture
-def sam_predictor():
-    """Zero shot segment anything model"""
-    device = select_computation_device()
-    sam2_model = build_sam2(
-        config_file=CONFIG.model_type_sam,
-        ckpt_path=None,
-        device=device,
-    )
-    sam2_model.load_state_dict(
-        torch.load(init_model(CONFIG.sam_checkpoint), map_location=device)
-    )
-    return SAM2ImagePredictor(sam2_model)
+def sam_predictor(celery_worker):
+    return tasks.sam_predictor
 
 
 @pytest.fixture
-def yolo_osm_obj() -> YOLO_MB:
-    """YOLO Object Detection"""
-    path = init_model(CONFIG.yolo_osm_obj)
-    return YOLO_MB(path)
+def yolo_osm_obj(celery_worker):
+    return tasks.yolo_obj_osm
 
 
 @pytest.fixture
-def yolo_esri_obj() -> YOLO_MB:
-    """YOLO Object Detection"""
-    path = init_model(CONFIG.yolo_esri_obj)
-    return YOLO_MB(path)
+def yolo_esri_obj(celery_worker):
+    return tasks.yolo_obj_esri
 
 
 @pytest.fixture
-def yolo_cls() -> YOLO:
-    """YOLO Classification"""
-    path = init_model(CONFIG.yolo_cls)
-    return YOLO(path)
+def yolo_cls(celery_worker):
+    return tasks.yolo_cls
 
 
 @pytest.mark.limit_memory("2.0 GB")

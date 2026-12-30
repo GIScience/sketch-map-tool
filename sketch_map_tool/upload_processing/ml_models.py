@@ -1,8 +1,9 @@
 import logging
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-import torch
-from torch._prims_common import DeviceLikeType
+if TYPE_CHECKING:
+    from torch._prims_common import DeviceLikeType
 
 from sketch_map_tool.config import CONFIG
 
@@ -18,6 +19,8 @@ def init_model(id: str) -> Path:
 
 def select_computation_device() -> DeviceLikeType:
     """Select computation device (cuda, mps, cpu) for SAM-2"""
+    import torch
+
     if torch.cuda.is_available():
         device = torch.device("cuda")
     elif torch.backends.mps.is_available():

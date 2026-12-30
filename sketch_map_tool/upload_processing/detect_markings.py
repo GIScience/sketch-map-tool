@@ -1,11 +1,14 @@
+from typing import TYPE_CHECKING
+
 import cv2
 import numpy as np
-import torch
 from numpy.typing import NDArray
 from PIL import Image
-from sam2.sam2_image_predictor import SAM2ImagePredictor
-from ultralytics import YOLO
-from ultralytics_MB import YOLO as YOLO_MB
+
+if TYPE_CHECKING:
+    from sam2.sam2_image_predictor import SAM2ImagePredictor
+    from ultralytics import YOLO
+    from ultralytics_MB import YOLO as YOLO_MB
 
 
 def detect_markings(
@@ -126,6 +129,8 @@ def apply_sam(
     Returns:
         tuple: List of masks and corresponding scores.
     """
+    import torch
+
     with torch.inference_mode(), torch.autocast("cuda", dtype=torch.bfloat16):
         sam_predictor.set_image(np.array(image))
         masks = []

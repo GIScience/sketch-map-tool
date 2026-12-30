@@ -1,15 +1,10 @@
 import logging
 from io import BytesIO
 
-import torch
 from celery.result import AsyncResult
 from celery.signals import setup_logging, worker_process_init, worker_process_shutdown
 from geojson import FeatureCollection
 from numpy.typing import NDArray
-from sam2.build_sam import build_sam2
-from sam2.sam2_image_predictor import SAM2ImagePredictor
-from ultralytics import YOLO
-from ultralytics_MB import YOLO as YOLO_MB
 
 from sketch_map_tool import CONFIG, map_generation
 from sketch_map_tool import celery_app as celery
@@ -49,7 +44,14 @@ def init_worker_ml_models(**_):
 
     Zero shot segment anything model (sam) for automatic mask generation.
     """
+    import torch
+    from sam2.build_sam import build_sam2
+    from sam2.sam2_image_predictor import SAM2ImagePredictor
+    from ultralytics import YOLO
+    from ultralytics_MB import YOLO as YOLO_MB
+
     logging.info("Initialize ml-models.")
+
     global sam_predictor
     global yolo_obj_osm
     global yolo_obj_esri
