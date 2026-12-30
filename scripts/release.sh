@@ -14,7 +14,7 @@ uv version "$1"
 
 $EDITOR sketch_map_tool/__init__.py
 
-pytest
+pytest -n 4
 
 git add -p pyproject.toml sketch_map_tool/__init__.py
 git add uv.lock
