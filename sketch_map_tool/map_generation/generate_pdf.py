@@ -328,15 +328,17 @@ def create_legend_elements(
     if len(legend.entries) == 0:
         return legend_elements
 
-    icon_width = max([entry.width for entry in legend.entries])
+    # Relative to font size, so that the legend scales with the paper format
     gap = 1 * em
-    label_width = max_width - icon_width
+    icon_width = 2 * em
+    icon_column_width = icon_width + gap
+    label_width = max_width - icon_column_width
 
     rows = []
     for entry in legend.entries:
         icon = image_to_flowable(
             BytesIO(entry.image),
-            icon_width - gap,
+            icon_width,
             entry.width,
             entry.height,
         )
@@ -345,7 +347,7 @@ def create_legend_elements(
 
     legend_table = Table(
         rows,
-        colWidths=[icon_width, label_width],
+        colWidths=[icon_column_width, label_width],
         hAlign="LEFT",
     )
     legend_table.setStyle(
