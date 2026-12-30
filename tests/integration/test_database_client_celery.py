@@ -113,10 +113,11 @@ def test_write_map_frame(
     format_,
     orientation,
     layer,
+    scale,
 ):
     uuid = uuid4()
     client_celery.insert_map_frame(
-        map_frame, uuid, bbox, bbox_wgs84, format_, orientation, layer
+        map_frame, map_frame, uuid, bbox, bbox_wgs84, format_, orientation, layer, scale
     )
     with flask_app.app_context():
         file = client_flask.select_map_frame(uuid).map_image

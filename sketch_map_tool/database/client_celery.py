@@ -32,14 +32,25 @@ def close_connection():
         db_conn.close()
 
 
+def migrate_schema():
+    query = """
+        ALTER TABLE map_frame ADD COLUMN IF NOT EXISTS scale FLOAT;
+        ALTER TABLE map_frame ADD COLUMN IF NOT EXISTS file_without_markers BYTEA;
+    """
+    with db_conn.cursor() as curs:
+        curs.execute(query)
+
+
 def insert_map_frame(
     file: BytesIO,
+    file_without_markers: BytesIO,
     uuid: UUID,
     bbox: Bbox,
     bbox_wgs84: Bbox,
     format_: PaperFormat,
     orientation: str,
     layer: str,
+    scale: float,
 ):
     """Insert map frame alongside map generation parameters into the database.
 
@@ -50,6 +61,7 @@ def insert_map_frame(
         CREATE TABLE IF NOT EXISTS map_frame(
             uuid UUID PRIMARY KEY,
             file BYTEA,
+            file_without_markers BYTEA,
             bbox VARCHAR,
             bbox_wgs84 VARCHAR,
             centroid VARCHAR,
@@ -57,6 +69,7 @@ def insert_map_frame(
             format VARCHAR,
             orientation VARCHAR,
             layer VARCHAR,
+            scale FLOAT,
             version VARCHAR,
             created TIMESTAMP WITH TIME ZONE DEFAULT now(),
             downloaded TIMESTAMP WITH TIME ZONE,
@@ -67,6 +80,7 @@ def insert_map_frame(
         INSERT INTO map_frame (
             uuid,
             file,
+            file_without_markers,
             bbox,
             bbox_wgs84,
             centroid,
@@ -74,9 +88,12 @@ def insert_map_frame(
             format,
             orientation,
             layer,
-            version
+            version,
+            scale
             )
         VALUES (
+            %s,
+            %s,
             %s,
             %s,
             %s,
@@ -95,6 +112,7 @@ def insert_map_frame(
             (
                 str(uuid),
                 file.read(),
+                file_without_markers.read(),
                 bbox.wkt,
                 bbox_wgs84.wkt,
                 bbox.centroid.wkt,
@@ -103,6 +121,7 @@ def insert_map_frame(
                 orientation,
                 layer,
                 __version__,
+                scale,
             ),
         )
 
@@ -118,6 +137,7 @@ def cleanup_map_frames():
         map_frame
     SET
         file = NULL,
+        file_without_markers = NULL,
         bbox = NULL,
         bbox_wgs84 = NULL
     WHERE

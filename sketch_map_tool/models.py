@@ -135,6 +135,7 @@ class LiteratureReference:
 class MapFrame(BaseModel):
     uuid: UUID4
     map_image: bytes
+    map_image_without_markers: bytes | None = None
     bbox_3857: Bbox
     bbox_4326: Bbox
     format: str
@@ -142,6 +143,12 @@ class MapFrame(BaseModel):
     layer: str
 
     def map_image_as_image(self) -> Image.Image:
+        # TODO: Legacy support.
+        # After 2028 no map frames without `map_image_without_markers` will exist.
+        # After 2028 always return `map_image_without_markers`
+        # and remove optional (None) from Model
+        if self.map_image_without_markers is not None:
+            return Image.open(BytesIO(self.map_image_without_markers))
         return Image.open(BytesIO(self.map_image))
 
     def map_image_as_array(self) -> NDArray:

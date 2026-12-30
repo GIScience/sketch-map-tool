@@ -142,6 +142,7 @@ def select_map_frame(uuid: UUID) -> MapFrame:
         SELECT
             uuid,
             file as map_image,
+            file_without_markers as map_image_without_markers,
             bbox as bbox_3857,
             bbox_wgs84 as bbox_4326,
             format,

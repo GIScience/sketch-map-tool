@@ -33,6 +33,7 @@ def init_worker_db_connection(**_):
     """Initializing database connection for worker."""
     logging.debug("Initialize database connection.")
     db_client_celery.open_connection()
+    db_client_celery.migrate_schema()
 
 
 @worker_process_init.connect
@@ -109,6 +110,11 @@ def generate_sketch_map(
         map_image = oam_client.get_map_image(bbox_wgs84, size, layer)
     else:
         map_image = wms_client.get_map_image(bbox, size, layer)
+
+    map_image_buffer = BytesIO()
+    map_image.save(map_image_buffer, format="PNG")
+    map_image_buffer.seek(0)
+
     qr_code_ = map_generation.create_qr_code(
         self.request.id,
         bbox,
@@ -125,12 +131,14 @@ def generate_sketch_map(
     )
     db_client_celery.insert_map_frame(
         map_img,
+        map_image_buffer,
         self.request.id,
         bbox,
         bbox_wgs84,
         format_,
         orientation,
         layer,
+        scale,
     )
     return map_pdf
 
