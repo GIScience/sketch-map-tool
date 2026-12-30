@@ -66,6 +66,26 @@ pipeline {
                 }
             }
         }
+    
+        stage('Static Analysis') {
+            environment {
+                VIRTUAL_ENV="${WORKSPACE}/.venv"
+                PATH="${VIRTUAL_ENV}/bin:${PATH}"
+            }
+            steps {
+                script {
+                    sh 'ruff format --check --diff'
+                    sh 'ruff check'
+                    sh 'ty check'
+                    sh 'prek run --all-files'
+                }
+            }
+            post {
+                failure {
+                  rocket_testfail()
+                }
+            }
+        }
 
         stage('Test') {
             environment {
@@ -93,8 +113,6 @@ pipeline {
                         }
                         sh "${scannerHome}/bin/sonar-scanner " + SONAR_CLI_PARAMETER
                     }
-                    // run other static code analysis and checks
-                    sh 'prek run --all-files'
                 }
             }
             post {
