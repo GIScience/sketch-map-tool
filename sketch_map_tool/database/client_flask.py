@@ -1,11 +1,11 @@
 from uuid import UUID
 
-import psycopg2
+import psycopg
 import shapely
 from flask import g
-from psycopg2.errors import UndefinedTable
-from psycopg2.extensions import connection
-from psycopg2.extras import RealDictCursor
+from psycopg import Connection
+from psycopg.errors import UndefinedTable
+from psycopg.rows import dict_row
 from shapely.geometry import Polygon
 from werkzeug.utils import secure_filename
 
@@ -23,16 +23,13 @@ from sketch_map_tool.upload_processing import read_qr_code
 
 def open_connection():
     if "db_conn" not in g:
-        raw = CONFIG.result_backend
-        dns = raw[3:]
-        g.db_conn = psycopg2.connect(dns)
-        g.db_conn.autocommit = True
+        g.db_conn = psycopg.connect(CONFIG.postgres_url, autocommit=True)
     return g.db_conn
 
 
 def close_connection(e=None):
     db_conn = g.pop("db_conn", None)
-    if isinstance(db_conn, connection) and db_conn.closed == 0:  # 0 if the conn is open
+    if isinstance(db_conn, Connection) and not db_conn.closed:
         db_conn.close()
 
 
@@ -114,7 +111,7 @@ def insert_files(
         # TODO: Remove uploads
     assert len(set(bboxes)) == 1
     assert len(set(layers)) == 1
-    uuid = UUID(uuids[0])
+    uuid = uuids[0]
     bbox = bboxes[0]
     layer = layers[0]
     return file_ids, file_names, uuid, bbox, layer
@@ -128,7 +125,7 @@ def select_map_frame_uuid(digitize_uuid: UUID) -> UUID:
         curs.execute(query, [str(digitize_uuid)])
         raw = curs.fetchone()
         if raw:
-            return UUID(raw[0])
+            return raw[0]
         else:
             raise UUIDNotFoundError(
                 N_("There are no files in the database for the uuid: {ID}"),
@@ -152,7 +149,7 @@ def select_map_frame(uuid: UUID) -> MapFrame:
         WHERE uuid = %s
     """
     db_conn = open_connection()
-    with db_conn.cursor(cursor_factory=RealDictCursor) as cur:
+    with db_conn.cursor(row_factory=dict_row) as cur:
         try:
             cur.execute(query, [str(uuid)])
         except UndefinedTable:
@@ -329,7 +326,7 @@ def select_usage_statistics() -> list[dict]:
     """
     select_query = "SELECT * FROM usage_statistic ORDER BY created"
     db_conn = open_connection()
-    with db_conn.cursor(cursor_factory=RealDictCursor) as cur:
+    with db_conn.cursor(row_factory=dict_row) as cur:
         cur.execute(create_query)
         cur.execute(select_query)
         return cur.fetchall()

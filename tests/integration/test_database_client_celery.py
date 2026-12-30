@@ -2,7 +2,7 @@ from io import BytesIO
 from uuid import UUID, uuid4
 
 import pytest
-from psycopg2.extensions import connection
+from psycopg import Connection
 
 from sketch_map_tool.database import client_celery, client_flask
 from sketch_map_tool.exceptions import (
@@ -88,7 +88,7 @@ def sketch_map_old(
 def test_open_connection():
     client_celery.db_conn = None
     client_celery.open_connection()
-    assert isinstance(client_celery.db_conn, connection)
+    assert isinstance(client_celery.db_conn, Connection)
 
 
 def test_close_closed_connection():
@@ -99,9 +99,9 @@ def test_close_closed_connection():
 
 
 def test_close_open_connection():
-    assert isinstance(client_celery.db_conn, connection)
+    assert isinstance(client_celery.db_conn, Connection)
     client_celery.close_connection()
-    assert client_celery.db_conn.closed != 0  # 0 if the connection is open
+    assert client_celery.db_conn.closed
     client_celery.open_connection()
 
 

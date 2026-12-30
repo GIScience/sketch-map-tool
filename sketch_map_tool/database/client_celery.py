@@ -2,9 +2,9 @@ import logging
 from io import BytesIO
 from uuid import UUID
 
-import psycopg2
-from psycopg2.errors import UndefinedTable
-from psycopg2.extensions import connection
+import psycopg
+from psycopg import Connection
+from psycopg.errors import UndefinedTable
 
 from sketch_map_tool import __version__
 from sketch_map_tool.config import CONFIG
@@ -15,20 +15,17 @@ from sketch_map_tool.exceptions import (
 from sketch_map_tool.helpers import N_
 from sketch_map_tool.models import Bbox, PaperFormat
 
-db_conn: connection | None = None
+db_conn: Connection | None = None
 
 
 def open_connection():
     global db_conn
-    raw = CONFIG.result_backend
-    dns = raw[3:]
-    db_conn = psycopg2.connect(dns)
-    db_conn.autocommit = True
+    db_conn = psycopg.connect(CONFIG.postgres_url, autocommit=True)
 
 
 def close_connection():
     global db_conn
-    if isinstance(db_conn, connection) and db_conn.closed == 0:  # 0 if the conn is open
+    if isinstance(db_conn, Connection) and not db_conn.closed:
         db_conn.close()
 
 
@@ -141,7 +138,7 @@ def cleanup_map_frames():
         bbox = NULL,
         bbox_wgs84 = NULL
     WHERE
-        created < NOW() - INTERVAL %s
+        created < NOW() - %s::INTERVAL
         AND NOT EXISTS (
             SELECT
                 *

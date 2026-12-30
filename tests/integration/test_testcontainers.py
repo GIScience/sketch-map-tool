@@ -1,17 +1,17 @@
 from celery.contrib.testing.tasks import ping  # noqa: F401
-from psycopg2.extensions import connection
+from psycopg import Connection
 
 from sketch_map_tool.config import CONFIG
 from sketch_map_tool.database import client_celery
 
 
 def test_testcontainers_postgres():
-    conn = CONFIG.result_backend
+    conn = CONFIG.postgres_url
     # test that connection string is set and not default
-    assert conn != "db+postgresql://smt:smt@localhost:5432"
+    assert conn != "postgresql://smt:smt@localhost:5432"
     assert conn != ""
     assert conn is not None
-    assert isinstance(client_celery.db_conn, connection)
+    assert isinstance(client_celery.db_conn, Connection)
     query = "SELECT 1;"
     with client_celery.db_conn.cursor() as curs:
         curs.execute(query)

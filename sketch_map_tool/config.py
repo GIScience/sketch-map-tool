@@ -66,13 +66,23 @@ class Config(BaseSettings):
 
     @computed_field
     @property
-    def result_backend(self) -> str:
-        return "db+postgresql://{user}:{password}@{host}:{port}/{dbname}".format(
+    def postgres_url(self) -> str:
+        return "postgresql://{user}:{password}@{host}:{port}/{dbname}".format(
             user=self.postgres_user,
             password=self.postgres_password,
             host=self.postgres_host,
             port=self.postgres_port,
             dbname=self.postgres_dbname,
+        )
+
+    @computed_field
+    @property
+    def result_backend(self) -> str:
+        # "+psycopg" selects psycopg3 otherwise SQLAlchemy defaults to psycopg2
+        return "db+" + self.postgres_url.replace(
+            "postgresql://",
+            "postgresql+psycopg://",
+            count=1,
         )
 
     @computed_field

@@ -5,7 +5,7 @@ from uuid import UUID, uuid4
 
 import pytest
 from flask import g
-from psycopg2.extensions import connection
+from psycopg import Connection
 from pytest_approval import get_uuid_scrubber, verify_json
 from pytest_approval.scrub import get_datetime_scrubber
 from werkzeug.datastructures import FileStorage
@@ -52,9 +52,9 @@ def test_open_close_connection(flask_app):
     with flask_app.app_context():
         g.pop("db_conn", None)
         db_conn = client_flask.open_connection()
-        assert isinstance(db_conn, connection)
+        assert isinstance(db_conn, Connection)
         client_flask.close_connection()
-        assert db_conn.closed != 0  # 0 if the connection is open
+        assert db_conn.closed
 
 
 def test_insert_files(flask_app, files, uuid_create, bbox, layer):
