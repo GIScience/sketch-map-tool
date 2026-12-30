@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sketch-map-tool\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-29 08:06+0000\n"
-"PO-Revision-Date: 2026-12-29 08:06\n"
+"POT-Creation-Date: 2026-12-30 15:04+0000\n"
+"PO-Revision-Date: 2026-12-30 15:04\n"
 "Last-Translator: \n"
 "Language-Team: Spanish\n"
 "MIME-Version: 1.0\n"
@@ -90,54 +90,52 @@ msgstr ""
 msgid "The provided URL does not contain a valid UUID"
 msgstr "La URL proporcionada no contiene un UUID válido"
 
-#: sketch_map_tool/validators.py:75
+#: sketch_map_tool/validators.py:73
 msgid "The provided URL does not contain a valid bounding box"
 msgstr "La URL proporcionada no contiene una caja de límite válida"
 
-#: sketch_map_tool/validators.py:84 sketch_map_tool/validators.py:91
-#: sketch_map_tool/validators.py:98
+#: sketch_map_tool/validators.py:82 sketch_map_tool/validators.py:89
+#: sketch_map_tool/validators.py:96
 msgid "Literature reference JSON fields should not contain empty strings as values."
 msgstr "Los campos JSON de referencia literaria no deben contener cadenas de caracteres vacías como valores."
 
-#: sketch_map_tool/validators.py:111
+#: sketch_map_tool/validators.py:109
 msgid "Layer name should start with osm, esri or oam."
 msgstr ""
 
-#: sketch_map_tool/validators.py:144
+#: sketch_map_tool/validators.py:142
 msgid "Logo must be a PNG, JPEG or SVG. Content type must be image/png, image/jpeg or image/svg+xml"
 msgstr ""
 
-#: sketch_map_tool/database/client_celery.py:197
+#: sketch_map_tool/database/client_celery.py:221
 #, python-brace-format
 msgid "The file with the id: {ID} does not exist anymore"
 msgstr "El archivo con la ID: {ID} ya no existe"
 
-#: sketch_map_tool/database/client_celery.py:202
-#: sketch_map_tool/database/client_flask.py:134
-#: sketch_map_tool/database/client_flask.py:149
+#: sketch_map_tool/database/client_celery.py:226
 #, python-brace-format
 msgid "There is no file in the database with the id: {ID}"
 msgstr "No existe ningún archivo en la base de datos con el ID: {ID}"
 
-#: sketch_map_tool/database/client_flask.py:109
+#: sketch_map_tool/database/client_flask.py:108
 msgid "You can upload several photos, but they must all show the same area. These sketch maps cover different areas, so please upload each area separately."
 msgstr ""
 
-#: sketch_map_tool/database/client_flask.py:164
+#: sketch_map_tool/database/client_flask.py:132
 #, python-brace-format
 msgid "There are no files in the database for the uuid: {ID}"
 msgstr ""
 
-#: sketch_map_tool/database/client_flask.py:190
+#: sketch_map_tool/database/client_flask.py:159
 msgid "In this Sketch Map Tool instance no sketch map has been generated yet. You can only upload sketch maps to the instance on which they have been created."
 msgstr "En esta instancia de Sketch Map Tool no se ha generado ningún mapa aún. Sólo puedes subir mapas a la instancia en la que han sido creados."
 
-#: sketch_map_tool/database/client_flask.py:199
+#: sketch_map_tool/database/client_flask.py:168
 #, python-brace-format
 msgid "There is no map frame in the database with the uuid: {UUID}. You can only upload sketch maps to the instance on which they have been created."
 msgstr "No existe un marco de mapa en la base de datos con el UUID: {UUID}. Sólo puedes subir mapas a la instancia en la que han sido creados."
 
-#: sketch_map_tool/database/client_flask.py:207
+#: sketch_map_tool/database/client_flask.py:176
 #, python-brace-format
 msgid "The file with the id: {UUID} does not exist anymore"
 msgstr "El archivo con la ID: {UUID} ya no existe"
@@ -2098,24 +2096,24 @@ msgstr ""
 msgid "For how many countries have Sketch Maps been created?"
 msgstr "¿Para cuántos países se han creado Sketch Maps?"
 
-#: sketch_map_tool/upload_processing/qr_code_reader.py:38
+#: sketch_map_tool/upload_processing/qr_code_reader.py:39
 msgid "QR-Code could not be detected."
 msgstr "El código QR no pudo ser detectado."
 
-#: sketch_map_tool/upload_processing/qr_code_reader.py:47
+#: sketch_map_tool/upload_processing/qr_code_reader.py:48
 msgid "The provided UUID is invalid."
 msgstr "El UUID proporcionado no es válido."
 
-#: sketch_map_tool/upload_processing/qr_code_reader.py:50
+#: sketch_map_tool/upload_processing/qr_code_reader.py:51
 msgid "Multiple QR-Codes detected."
 msgstr "Múltiples códigos QR detectados."
 
-#: sketch_map_tool/upload_processing/qr_code_reader.py:60
+#: sketch_map_tool/upload_processing/qr_code_reader.py:61
 msgid "Unexpected length of QR-code contents."
 msgstr "Longitud inesperada del contenido del código QR."
 
-#: sketch_map_tool/upload_processing/qr_code_reader.py:72
-#: sketch_map_tool/upload_processing/qr_code_reader.py:93
+#: sketch_map_tool/upload_processing/qr_code_reader.py:73
+#: sketch_map_tool/upload_processing/qr_code_reader.py:94
 msgid "QR-Code does not have expected content."
 msgstr "El código QR no cuenta con el contenido esperado."
 
