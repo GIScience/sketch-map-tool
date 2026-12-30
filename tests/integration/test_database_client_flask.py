@@ -80,22 +80,6 @@ def test_insert_files(flask_app, files, uuid_create, bbox, layer):
             assert name == files[i].filename
 
 
-def test_select_file(file_ids):
-    file = client_flask.select_file(file_ids[0])
-    assert isinstance(file, bytes)
-
-
-def test_select_file_file_not_found(flask_app, files):
-    with flask_app.app_context():
-        with pytest.raises(CustomFileNotFoundError):
-            client_flask.select_file(1000000)
-
-
-def test_select_file_name(file_ids):
-    file = client_flask.select_file_name(file_ids[0])
-    assert isinstance(file, str)
-
-
 def test_select_map_frame(flask_app, uuid_create, bbox, layer):
     with flask_app.app_context():
         map_frame = client_flask.select_map_frame(uuid_create)

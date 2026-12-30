@@ -120,36 +120,6 @@ def insert_files(
     return file_ids, file_names, uuid, bbox, layer
 
 
-def select_file(id_: int) -> bytes:
-    """Get an uploaded file stored in the database by ID."""
-    query = "SELECT file FROM blob WHERE id = %s"
-    db_conn = open_connection()
-    with db_conn.cursor() as curs:
-        curs.execute(query, [id_])
-        raw = curs.fetchone()
-        if raw:
-            return raw[0]
-        else:
-            raise CustomFileNotFoundError(
-                N_("There is no file in the database with the id: {ID}"), {"ID": id_}
-            )
-
-
-def select_file_name(id_: int) -> str:
-    """Get an uploaded file name of a file stored in the database by ID."""
-    query = "SELECT file_name FROM blob WHERE id = %s"
-    db_conn = open_connection()
-    with db_conn.cursor() as curs:
-        curs.execute(query, [id_])
-        raw = curs.fetchone()
-        if raw:
-            return raw[0]
-        else:
-            raise CustomFileNotFoundError(
-                N_("There is no file in the database with the id: {ID}"), {"ID": id_}
-            )
-
-
 def select_map_frame_uuid(digitize_uuid: UUID) -> UUID:
     """Get an uploaded file stored in the database by ID."""
     query = "SELECT map_frame_uuid FROM blob WHERE digitize_uuid = %s"
