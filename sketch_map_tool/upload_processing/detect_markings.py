@@ -179,12 +179,8 @@ def post_process(
 
     Apply morphological operations to clean the masks, creates contours and fills them.
     """
-    # Convert and preprocess masks
-    preprocessed_masks = np.array(
-        [np.vstack(list(mask)) for mask in masks],
-        dtype=np.float32,
-    )
-    preprocessed_masks[preprocessed_masks == 0] = np.nan
+    # Convert masks (0 = background, 1 = marking) to a dtype supported by OpenCV
+    preprocessed_masks = [mask.astype(np.uint8) for mask in masks]
 
     # Calculate height and width for each bounding box
     bbox_sizes = [np.array([bbox[2] - bbox[0], bbox[3] - bbox[1]]) for bbox in bboxes]
@@ -196,7 +192,7 @@ def post_process(
         kernel = np.ones(kernel_size, np.uint8)
 
         # Apply morphological closing operation
-        mask_closed = cv2.morphologyEx(mask.astype("uint8"), cv2.MORPH_CLOSE, kernel)
+        mask_closed = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel)
 
         # Find contours
         mask_contour, _ = cv2.findContours(
