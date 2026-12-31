@@ -24,7 +24,7 @@ from svglib.svglib import svg2rlg
 from sketch_map_tool import definitions
 from sketch_map_tool.definitions import PDF_RESOURCES_PATH, get_attribution
 from sketch_map_tool.helpers import resize_rlg_by_height, resize_rlg_by_width
-from sketch_map_tool.models import Bbox, Legend, MapFrame, PaperFormat
+from sketch_map_tool.models import AtlasPosition, Bbox, Legend, MapFrame, PaperFormat
 
 # PIL should be able to open high resolution PNGs of large Maps:
 flowables.Image.MAX_IMAGE_PIXELS = None  # ty: ignore[missing-attribute]
@@ -39,7 +39,7 @@ def generate_pdf(
     scale: float,
     layer: str,
     logo: bytes | str | None = None,
-    number: str | None = None,
+    atlas_position: AtlasPosition | None = None,
 ) -> Tuple[BytesIO, BytesIO]:
     return _generate_pdf(
         map_image,
@@ -48,7 +48,7 @@ def generate_pdf(
         scale,
         layer,
         logo,
-        number,
+        atlas_position,
         None,
         None,
         None,
@@ -81,7 +81,7 @@ def _generate_pdf(
     scale: float,
     layer: str,
     logo: bytes | str | None,
-    number: str | None,
+    atlas_position: AtlasPosition | None,
     bbox_3857: Bbox | None,
     markings: FeatureCollection | None,
     legend: Legend | None,
@@ -183,7 +183,7 @@ def _generate_pdf(
         layer,
         portrait,
         logo,
-        number,
+        atlas_position,
         legend,
     )
 
@@ -228,7 +228,7 @@ def draw_right_column(
     layer: str,
     portrait: bool,
     logo: bytes | str | None,
-    number: str | None,
+    atlas_position: AtlasPosition | None,
     legend: Legend | None,
 ) -> None:
     normal_style = scale_style(format_, "Normal", 50)
@@ -244,7 +244,7 @@ def draw_right_column(
     p_created_by_heigit = Paragraph("Created by HeiGIT gGmbH", normal_style)
     p_copyright = Paragraph(get_attribution(layer), normal_style)
 
-    number_elements = create_number_elements(number, em, normal_style)
+    number_elements = create_number_elements(atlas_position, em)
 
     legend_elements = create_legend_elements(
         legend,
@@ -332,12 +332,10 @@ def pil_image_to_image_reader(
 
 
 def create_number_elements(
-    number: str | None,
-    em: float,
-    normal_style: ParagraphStyle,
+    atlas_position: AtlasPosition | None, em: float
 ) -> list[Flowable]:
     """Create a framed sheet number (e.g. "[2/4]")."""
-    if number is None:
+    if atlas_position is None:
         return []
     style = [
         ("FONTSIZE", (0, 0), (-1, -1), 3 * em),
@@ -347,7 +345,7 @@ def create_number_elements(
         ("BOTTOMPADDING", (0, 0), (-1, -1), em),
         ("BOX", (0, 0), (-1, -1), 0.2 * em, black),
     ]
-    return [Table([[number]], style=style, hAlign="LEFT")]
+    return [Table([[atlas_position.label]], style=style, hAlign="LEFT")]
 
 
 def create_legend_elements(

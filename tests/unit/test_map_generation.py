@@ -21,7 +21,13 @@ from sketch_map_tool.map_generation.generate_pdf import (
     get_compass,
     pdf_page_to_img,
 )
-from sketch_map_tool.models import Legend, LegendEntry, MapFrame, PaperFormat
+from sketch_map_tool.models import (
+    AtlasPosition,
+    Legend,
+    LegendEntry,
+    MapFrame,
+    PaperFormat,
+)
 from tests import FIXTURE_DIR
 from tests import vcr_app as vcr
 
@@ -178,7 +184,7 @@ def test_generate_pdf_sketch_map_numbered_approval(
         1283.129,
         "osm",
         HEIGIT_LOGO_SVG_COMPACT,
-        "2/5",
+        AtlasPosition(row=0, column=1, n_rows=1, n_columns=5),
     )
     with pymupdf.open(stream=sketch_map, filetype="pdf") as doc:
         image = doc.load_page(0).get_pixmap().tobytes(output="png")

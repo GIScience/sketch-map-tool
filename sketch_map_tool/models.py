@@ -141,6 +141,16 @@ class AtlasPosition:
     n_rows: int
     n_columns: int
 
+    @property
+    def label(self) -> str:
+        """Number of the sketch map and total number of sketch maps (e.g. "2/4").
+
+        Sketch maps are numbered row by row, starting with 1 in the north-west.
+        """
+        number = self.row * self.n_columns + self.column + 1
+        total = self.n_rows * self.n_columns
+        return f"{number}/{total}"
+
 
 @dataclass()
 class LiteratureReference:
