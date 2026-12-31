@@ -156,19 +156,20 @@ class AtlasPosition:
         return f"{self.number}/{total}"
 
     @property
-    def neighbours(self) -> list[list[int | None]]:
-        """3x3 grid of numbers with the sketch map itself in the center.
+    def neighbours(self) -> list[list[int]]:
+        """Grid of numbers of the sketch map itself and its immediate neighbours.
 
-        Neighbours beyond the edge of the atlas are None.
+        The grid is 3x3 or smaller if the sketch map is at the edge of the atlas.
         """
         grid = []
         for row in (self.row - 1, self.row, self.row + 1):
             numbers = []
+            if row < 0 or row >= self.n_rows:
+                continue  # beyond the edge of the atlas
             for column in (self.column - 1, self.column, self.column + 1):
-                if 0 <= row < self.n_rows and 0 <= column < self.n_columns:
-                    numbers.append(row * self.n_columns + column + 1)
-                else:
-                    numbers.append(None)
+                if column < 0 or column >= self.n_columns:
+                    continue  # beyond the edge of the atlas
+                numbers.append(row * self.n_columns + column + 1)
             grid.append(numbers)
         return grid
 

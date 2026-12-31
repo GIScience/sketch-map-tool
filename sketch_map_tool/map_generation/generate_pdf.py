@@ -362,16 +362,14 @@ def create_neighbour_elements(
     em: float,
     portrait: bool,
 ) -> list[Flowable]:
-    """Create a 3x3 grid with the sketch map in the center and its neighbours."""
+    """Create a grid with the sketch map and its immediate neighbours."""
     if atlas_position is None:
         return []
 
     neighbours = atlas_position.neighbours
     if portrait:
         # Rotate counterclockwise like the map: north points to the left
-        neighbours = np.rot90(np.array(neighbours)).tolist()
-    # Drop rows without any sketch map to avoid a gap above the grid
-    neighbours = [row for row in neighbours if any(row)]
+        neighbours = np.rot90(neighbours).tolist()
 
     cell_width = max_width / 3
     cell_height = cell_width * 0.7  # similar to the aspect ratio of paper
@@ -381,11 +379,10 @@ def create_neighbour_elements(
         ("ALIGN", (0, 0), (-1, -1), "CENTER"),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
     ]
-    # Only draw borders around existing neighbours and highlight the sketch map
+    # Draw borders and highlight the sketch map
     for y, row in enumerate(neighbours):
         for x, number in enumerate(row):
-            if number is not None:
-                style.append(("BOX", (x, y), (x, y), 0.1 * em, black))
+            style.append(("BOX", (x, y), (x, y), 0.1 * em, black))
             if number == atlas_position.number:
                 style.append(("BACKGROUND", (x, y), (x, y), black))
                 style.append(("TEXTCOLOR", (x, y), (x, y), white))

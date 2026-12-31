@@ -70,11 +70,13 @@ def test_atlas_position_label(row, column, n_rows, n_columns, label):
     ("row", "column", "n_rows", "n_columns", "neighbours"),
     [
         # north-east corner
-        (0, 1, 2, 2, [[None, None, None], [1, 2, None], [3, 4, None]]),
+        (0, 1, 2, 2, [[1, 2], [3, 4]]),
         # south-west corner
-        (1, 0, 2, 2, [[None, 1, 2], [None, 3, 4], [None, None, None]]),
+        (1, 0, 2, 2, [[1, 2], [3, 4]]),
         # single row
-        (0, 1, 1, 5, [[None, None, None], [1, 2, 3], [None, None, None]]),
+        (0, 1, 1, 5, [[1, 2, 3]]),
+        # eastern edge
+        (1, 9, 10, 10, [[9, 10], [19, 20], [29, 30]]),
         # surrounded on all sides, number of rows and columns differ
         (1, 2, 3, 4, [[2, 3, 4], [6, 7, 8], [10, 11, 12]]),
         # large atlas
