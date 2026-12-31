@@ -14,6 +14,7 @@ from sketch_map_tool.openaerialmap import client as oam_client
 # Types of requests
 REQUEST_TYPES = Literal[
     "sketch-map",
+    "sketch-map-atlas",
     "raster-results",
     "vector-results",
     "pdf-map-result",

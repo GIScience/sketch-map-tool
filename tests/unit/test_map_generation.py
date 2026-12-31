@@ -21,7 +21,13 @@ from sketch_map_tool.map_generation.generate_pdf import (
     get_compass,
     pdf_page_to_img,
 )
-from sketch_map_tool.models import Legend, LegendEntry, MapFrame, PaperFormat
+from sketch_map_tool.models import (
+    AtlasPosition,
+    Legend,
+    LegendEntry,
+    MapFrame,
+    PaperFormat,
+)
 from tests import FIXTURE_DIR
 from tests import vcr_app as vcr
 
@@ -160,6 +166,29 @@ def test_generate_pdf_sketch_map_approval(
         sketch_map_template.read(),
         extension=".png",
     )
+
+
+@pytest.mark.parametrize("orientation", ["landscape", "portrait"])
+@pytest.mark.parametrize("paper_format", [A1, A4])
+@pytest.mark.skipif(os.getenv("CI") is not None, reason="Detected CI environment")
+def test_generate_pdf_sketch_map_numbered_approval(
+    map_image,
+    qr_code_approval,
+    paper_format,
+    orientation,
+) -> None:
+    sketch_map, sketch_map_template = generate_pdf(
+        map_image,
+        qr_code_approval,
+        paper_format,
+        1283.129,
+        "osm",
+        HEIGIT_LOGO_SVG_COMPACT,
+        AtlasPosition(row=1, column=9, n_rows=10, n_columns=10),
+    )
+    with pymupdf.open(stream=sketch_map, filetype="pdf") as doc:
+        image = doc.load_page(0).get_pixmap().tobytes(output="png")
+    assert verify_image(image, extension=".png")
 
 
 @pytest.mark.parametrize("orientation", ["landscape"])

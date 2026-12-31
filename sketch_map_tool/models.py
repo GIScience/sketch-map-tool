@@ -125,6 +125,55 @@ class PaperFormat:
         return self.title
 
 
+@dataclass(frozen=True, kw_only=True)
+class AtlasPosition:
+    """Position of a sketch map in an atlas (grid of sketch maps).
+
+    Attributes:
+        row: Zero-based row, counted from north to south
+        column: Zero-based column, counted from west to east
+        n_rows: Number of rows of the atlas
+        n_columns: Number of columns of the atlas
+    """
+
+    row: int
+    column: int
+    n_rows: int
+    n_columns: int
+
+    @property
+    def number(self) -> int:
+        """Number of the sketch map.
+
+        Sketch maps are numbered row by row, starting with 1 in the north-west.
+        """
+        return self.row * self.n_columns + self.column + 1
+
+    @property
+    def label(self) -> str:
+        """Number of the sketch map and total number of sketch maps (e.g. "2/4")."""
+        total = self.n_rows * self.n_columns
+        return f"{self.number}/{total}"
+
+    @property
+    def neighbours(self) -> list[list[int]]:
+        """Grid of numbers of the sketch map itself and its immediate neighbours.
+
+        The grid is 3x3 or smaller if the sketch map is at the edge of the atlas.
+        """
+        grid = []
+        for row in (self.row - 1, self.row, self.row + 1):
+            numbers = []
+            if row < 0 or row >= self.n_rows:
+                continue  # beyond the edge of the atlas
+            for column in (self.column - 1, self.column, self.column + 1):
+                if column < 0 or column >= self.n_columns:
+                    continue  # beyond the edge of the atlas
+                numbers.append(row * self.n_columns + column + 1)
+            grid.append(numbers)
+        return grid
+
+
 @dataclass()
 class LiteratureReference:
     citation: str

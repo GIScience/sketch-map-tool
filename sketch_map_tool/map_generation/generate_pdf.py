@@ -4,6 +4,7 @@ from typing import Tuple
 from xml.sax.saxutils import escape
 
 import cv2
+import numpy as np
 import pymupdf
 from geojson import FeatureCollection
 from geojson.utils import coords, map_tuples
@@ -11,7 +12,7 @@ from numpy.typing import NDArray
 from PIL import Image
 from pyproj import Transformer
 from reportlab.graphics.shapes import Drawing
-from reportlab.lib.colors import Color
+from reportlab.lib.colors import Color, black, white
 from reportlab.lib.pagesizes import landscape
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import cm
@@ -24,7 +25,7 @@ from svglib.svglib import svg2rlg
 from sketch_map_tool import definitions
 from sketch_map_tool.definitions import PDF_RESOURCES_PATH, get_attribution
 from sketch_map_tool.helpers import resize_rlg_by_height, resize_rlg_by_width
-from sketch_map_tool.models import Bbox, Legend, MapFrame, PaperFormat
+from sketch_map_tool.models import AtlasPosition, Bbox, Legend, MapFrame, PaperFormat
 
 # PIL should be able to open high resolution PNGs of large Maps:
 flowables.Image.MAX_IMAGE_PIXELS = None  # ty: ignore[missing-attribute]
@@ -39,6 +40,7 @@ def generate_pdf(
     scale: float,
     layer: str,
     logo: bytes | str | None = None,
+    atlas_position: AtlasPosition | None = None,
 ) -> Tuple[BytesIO, BytesIO]:
     return _generate_pdf(
         map_image,
@@ -47,6 +49,7 @@ def generate_pdf(
         scale,
         layer,
         logo,
+        atlas_position,
         None,
         None,
         None,
@@ -65,6 +68,7 @@ def generate_result_map_pdf(
         0,  # TODO(hack): scale value is missing
         map_frame.layer,
         None,
+        None,
         map_frame.bbox_3857,
         markings,
         legend,
@@ -78,6 +82,7 @@ def _generate_pdf(
     scale: float,
     layer: str,
     logo: bytes | str | None,
+    atlas_position: AtlasPosition | None,
     bbox_3857: Bbox | None,
     markings: FeatureCollection | None,
     legend: Legend | None,
@@ -179,6 +184,7 @@ def _generate_pdf(
         layer,
         portrait,
         logo,
+        atlas_position,
         legend,
     )
 
@@ -221,9 +227,10 @@ def draw_right_column(
     qr_code: Drawing | None,
     format_: PaperFormat,
     layer: str,
-    portrait: bool = False,
-    logo: bytes | str | None = None,
-    legend: Legend | None = None,
+    portrait: bool,
+    logo: bytes | str | None,
+    atlas_position: AtlasPosition | None,
+    legend: Legend | None,
 ) -> None:
     normal_style = scale_style(format_, "Normal", 50)
     heading_style = scale_style(format_, "Heading1", 50)
@@ -237,6 +244,14 @@ def draw_right_column(
 
     p_created_by_heigit = Paragraph("Created by HeiGIT gGmbH", normal_style)
     p_copyright = Paragraph(get_attribution(layer), normal_style)
+
+    number_elements = create_number_elements(atlas_position, em)
+    neighbour_elements = create_neighbour_elements(
+        atlas_position,
+        max_width,
+        em,
+        portrait,
+    )
 
     legend_elements = create_legend_elements(
         legend,
@@ -260,6 +275,8 @@ def draw_right_column(
         *logos,
         flowables.Spacer(width, 2 * em),
         *legend_elements,
+        *number_elements,
+        *neighbour_elements,
         space_filler,
         compass,
         flowables.Spacer(width, 2 * em),
@@ -320,6 +337,64 @@ def pil_image_to_image_reader(
     map_image_input.save(map_image_raw, format=img_format)
     map_image_reportlab = ImageReader(map_image_raw)
     return map_image_reportlab
+
+
+def create_number_elements(
+    atlas_position: AtlasPosition | None, em: float
+) -> list[Flowable]:
+    """Create a framed sheet number (e.g. "[2/4]")."""
+    if atlas_position is None:
+        return []
+    style = [
+        ("FONTSIZE", (0, 0), (-1, -1), 3 * em),
+        ("LEADING", (0, 0), (-1, -1), 3 * em),
+        ("LEFTPADDING", (0, 0), (-1, -1), em),
+        ("RIGHTPADDING", (0, 0), (-1, -1), em),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), em),
+        ("BOX", (0, 0), (-1, -1), 0.2 * em, black),
+    ]
+    return [Table([[atlas_position.label]], style=style, hAlign="CENTER")]
+
+
+def create_neighbour_elements(
+    atlas_position: AtlasPosition | None,
+    max_width: float,
+    em: float,
+    portrait: bool,
+) -> list[Flowable]:
+    """Create a grid with the sketch map and its immediate neighbours."""
+    if atlas_position is None:
+        return []
+
+    neighbours = atlas_position.neighbours
+    if portrait:
+        # Rotate counterclockwise like the map: north points to the left
+        neighbours = np.rot90(neighbours).tolist()
+
+    cell_width = max_width / 3
+    cell_height = cell_width * 0.7  # similar to the aspect ratio of paper
+    style = [
+        ("FONTSIZE", (0, 0), (-1, -1), 2 * em),
+        ("LEADING", (0, 0), (-1, -1), 2 * em),
+        ("ALIGN", (0, 0), (-1, -1), "CENTER"),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+    ]
+    # Draw borders and highlight the sketch map
+    for y, row in enumerate(neighbours):
+        for x, number in enumerate(row):
+            style.append(("BOX", (x, y), (x, y), 0.1 * em, black))
+            if number == atlas_position.number:
+                style.append(("BACKGROUND", (x, y), (x, y), black))
+                style.append(("TEXTCOLOR", (x, y), (x, y), white))
+
+    grid = Table(
+        neighbours,
+        colWidths=cell_width,
+        rowHeights=cell_height,
+        style=style,
+        hAlign="CENTER",
+    )
+    return [flowables.Spacer(0, em), grid]
 
 
 def create_legend_elements(

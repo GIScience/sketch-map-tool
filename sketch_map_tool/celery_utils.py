@@ -18,8 +18,7 @@ def get_async_result(uuid: str, type_: REQUEST_TYPES) -> AsyncResult | GroupResu
     match type_:
         case "sketch-map" | "pdf-map-result":
             async_result = celery_app.AsyncResult(uuid)
-        case "vector-results":
-            # Results of the last task (vector) of each chain
+        case "sketch-map-atlas" | "vector-results":
             async_result = celery_app.GroupResult.restore(uuid)
         case "raster-results":
             async_result = celery_app.GroupResult.restore(uuid)
