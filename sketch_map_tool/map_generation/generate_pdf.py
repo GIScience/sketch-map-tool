@@ -4,6 +4,7 @@ from typing import Tuple
 from xml.sax.saxutils import escape
 
 import cv2
+import numpy as np
 import pymupdf
 from geojson import FeatureCollection
 from geojson.utils import coords, map_tuples
@@ -362,9 +363,13 @@ def create_neighbour_elements(
     portrait: bool,
 ) -> list[Flowable]:
     """Create a 3x3 grid with the sketch map in the center and its neighbours."""
-    # TODO: Rotate grid for portrait, where north points to the left
-    if atlas_position is None or portrait:
+    if atlas_position is None:
         return []
+
+    neighbours = atlas_position.neighbours
+    if portrait:
+        # Rotate counterclockwise like the map: north points to the left
+        neighbours = np.rot90(np.array(neighbours)).tolist()
 
     cell_width = max_width / 3
     cell_height = cell_width * 0.7  # similar to the aspect ratio of paper
@@ -378,13 +383,13 @@ def create_neighbour_elements(
         ("TEXTCOLOR", center, center, white),
     ]
     # Only draw borders around existing neighbours
-    for y, row in enumerate(atlas_position.neighbours):
+    for y, row in enumerate(neighbours):
         for x, number in enumerate(row):
             if number is not None:
                 style.append(("BOX", (x, y), (x, y), 0.1 * em, black))
 
     grid = Table(
-        atlas_position.neighbours,
+        neighbours,
         colWidths=cell_width,
         rowHeights=cell_height,
         style=style,

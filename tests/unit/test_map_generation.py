@@ -168,7 +168,7 @@ def test_generate_pdf_sketch_map_approval(
     )
 
 
-@pytest.mark.parametrize("orientation", ["landscape"])
+@pytest.mark.parametrize("orientation", ["landscape", "portrait"])
 @pytest.mark.parametrize("paper_format", [A1, A4])
 @pytest.mark.skipif(os.getenv("CI") is not None, reason="Detected CI environment")
 def test_generate_pdf_sketch_map_numbered_approval(
