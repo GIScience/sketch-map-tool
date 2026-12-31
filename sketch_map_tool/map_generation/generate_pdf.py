@@ -370,23 +370,25 @@ def create_neighbour_elements(
     if portrait:
         # Rotate counterclockwise like the map: north points to the left
         neighbours = np.rot90(np.array(neighbours)).tolist()
+    # Drop rows without any sketch map to avoid a gap above the grid
+    neighbours = [row for row in neighbours if any(row)]
 
     cell_width = max_width / 3
     cell_height = cell_width * 0.7  # similar to the aspect ratio of paper
-    center = (1, 1)
     style = [
         ("FONTSIZE", (0, 0), (-1, -1), 2 * em),
         ("LEADING", (0, 0), (-1, -1), 2 * em),
         ("ALIGN", (0, 0), (-1, -1), "CENTER"),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("BACKGROUND", center, center, black),
-        ("TEXTCOLOR", center, center, white),
     ]
-    # Only draw borders around existing neighbours
+    # Only draw borders around existing neighbours and highlight the sketch map
     for y, row in enumerate(neighbours):
         for x, number in enumerate(row):
             if number is not None:
                 style.append(("BOX", (x, y), (x, y), 0.1 * em, black))
+            if number == atlas_position.number:
+                style.append(("BACKGROUND", (x, y), (x, y), black))
+                style.append(("TEXTCOLOR", (x, y), (x, y), white))
 
     grid = Table(
         neighbours,
