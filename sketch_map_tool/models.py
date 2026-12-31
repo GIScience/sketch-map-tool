@@ -142,14 +142,35 @@ class AtlasPosition:
     n_columns: int
 
     @property
-    def label(self) -> str:
-        """Number of the sketch map and total number of sketch maps (e.g. "2/4").
+    def number(self) -> int:
+        """Number of the sketch map.
 
         Sketch maps are numbered row by row, starting with 1 in the north-west.
         """
-        number = self.row * self.n_columns + self.column + 1
+        return self.row * self.n_columns + self.column + 1
+
+    @property
+    def label(self) -> str:
+        """Number of the sketch map and total number of sketch maps (e.g. "2/4")."""
         total = self.n_rows * self.n_columns
-        return f"{number}/{total}"
+        return f"{self.number}/{total}"
+
+    @property
+    def neighbours(self) -> list[list[int | None]]:
+        """3x3 grid of numbers with the sketch map itself in the center.
+
+        Neighbours beyond the edge of the atlas are None.
+        """
+        grid = []
+        for row in (self.row - 1, self.row, self.row + 1):
+            numbers = []
+            for column in (self.column - 1, self.column, self.column + 1):
+                if 0 <= row < self.n_rows and 0 <= column < self.n_columns:
+                    numbers.append(row * self.n_columns + column + 1)
+                else:
+                    numbers.append(None)
+            grid.append(numbers)
+        return grid
 
 
 @dataclass()
