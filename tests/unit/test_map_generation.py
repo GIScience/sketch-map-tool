@@ -184,7 +184,7 @@ def test_generate_pdf_sketch_map_numbered_approval(
         1283.129,
         "osm",
         HEIGIT_LOGO_SVG_COMPACT,
-        AtlasPosition(row=0, column=1, n_rows=1, n_columns=5),
+        AtlasPosition(row=1, column=9, n_rows=10, n_columns=10),
     )
     with pymupdf.open(stream=sketch_map, filetype="pdf") as doc:
         image = doc.load_page(0).get_pixmap().tobytes(output="png")

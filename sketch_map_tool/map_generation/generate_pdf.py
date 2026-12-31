@@ -11,7 +11,7 @@ from numpy.typing import NDArray
 from PIL import Image
 from pyproj import Transformer
 from reportlab.graphics.shapes import Drawing
-from reportlab.lib.colors import Color, black
+from reportlab.lib.colors import Color, black, white
 from reportlab.lib.pagesizes import landscape
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import cm
@@ -245,6 +245,12 @@ def draw_right_column(
     p_copyright = Paragraph(get_attribution(layer), normal_style)
 
     number_elements = create_number_elements(atlas_position, em)
+    neighbour_elements = create_neighbour_elements(
+        atlas_position,
+        max_width,
+        em,
+        portrait,
+    )
 
     legend_elements = create_legend_elements(
         legend,
@@ -269,6 +275,7 @@ def draw_right_column(
         flowables.Spacer(width, 2 * em),
         *legend_elements,
         *number_elements,
+        *neighbour_elements,
         space_filler,
         compass,
         flowables.Spacer(width, 2 * em),
@@ -346,6 +353,44 @@ def create_number_elements(
         ("BOX", (0, 0), (-1, -1), 0.2 * em, black),
     ]
     return [Table([[atlas_position.label]], style=style, hAlign="LEFT")]
+
+
+def create_neighbour_elements(
+    atlas_position: AtlasPosition | None,
+    max_width: float,
+    em: float,
+    portrait: bool,
+) -> list[Flowable]:
+    """Create a 3x3 grid with the sketch map in the center and its neighbours."""
+    # TODO: Rotate grid for portrait, where north points to the left
+    if atlas_position is None or portrait:
+        return []
+
+    cell_width = max_width / 3
+    cell_height = cell_width * 0.7  # similar to the aspect ratio of paper
+    center = (1, 1)
+    style = [
+        ("FONTSIZE", (0, 0), (-1, -1), 2 * em),
+        ("LEADING", (0, 0), (-1, -1), 2 * em),
+        ("ALIGN", (0, 0), (-1, -1), "CENTER"),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ("BACKGROUND", center, center, black),
+        ("TEXTCOLOR", center, center, white),
+    ]
+    # Only draw borders around existing neighbours
+    for y, row in enumerate(atlas_position.neighbours):
+        for x, number in enumerate(row):
+            if number is not None:
+                style.append(("BOX", (x, y), (x, y), 0.1 * em, black))
+
+    grid = Table(
+        atlas_position.neighbours,
+        colWidths=cell_width,
+        rowHeights=cell_height,
+        style=style,
+        hAlign="LEFT",
+    )
+    return [flowables.Spacer(0, em), grid]
 
 
 def create_legend_elements(
