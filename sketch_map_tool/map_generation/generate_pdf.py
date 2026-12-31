@@ -11,7 +11,7 @@ from numpy.typing import NDArray
 from PIL import Image
 from pyproj import Transformer
 from reportlab.graphics.shapes import Drawing
-from reportlab.lib.colors import Color
+from reportlab.lib.colors import Color, black
 from reportlab.lib.pagesizes import landscape
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import cm
@@ -39,6 +39,7 @@ def generate_pdf(
     scale: float,
     layer: str,
     logo: bytes | str | None = None,
+    number: str | None = None,
 ) -> Tuple[BytesIO, BytesIO]:
     return _generate_pdf(
         map_image,
@@ -47,6 +48,7 @@ def generate_pdf(
         scale,
         layer,
         logo,
+        number,
         None,
         None,
         None,
@@ -65,6 +67,7 @@ def generate_result_map_pdf(
         0,  # TODO(hack): scale value is missing
         map_frame.layer,
         None,
+        None,
         map_frame.bbox_3857,
         markings,
         legend,
@@ -78,6 +81,7 @@ def _generate_pdf(
     scale: float,
     layer: str,
     logo: bytes | str | None,
+    number: str | None,
     bbox_3857: Bbox | None,
     markings: FeatureCollection | None,
     legend: Legend | None,
@@ -179,6 +183,7 @@ def _generate_pdf(
         layer,
         portrait,
         logo,
+        number,
         legend,
     )
 
@@ -221,9 +226,10 @@ def draw_right_column(
     qr_code: Drawing | None,
     format_: PaperFormat,
     layer: str,
-    portrait: bool = False,
-    logo: bytes | str | None = None,
-    legend: Legend | None = None,
+    portrait: bool,
+    logo: bytes | str | None,
+    number: str | None,
+    legend: Legend | None,
 ) -> None:
     normal_style = scale_style(format_, "Normal", 50)
     heading_style = scale_style(format_, "Heading1", 50)
@@ -237,6 +243,8 @@ def draw_right_column(
 
     p_created_by_heigit = Paragraph("Created by HeiGIT gGmbH", normal_style)
     p_copyright = Paragraph(get_attribution(layer), normal_style)
+
+    number_elements = create_number_elements(number, em, normal_style)
 
     legend_elements = create_legend_elements(
         legend,
@@ -260,6 +268,7 @@ def draw_right_column(
         *logos,
         flowables.Spacer(width, 2 * em),
         *legend_elements,
+        *number_elements,
         space_filler,
         compass,
         flowables.Spacer(width, 2 * em),
@@ -320,6 +329,25 @@ def pil_image_to_image_reader(
     map_image_input.save(map_image_raw, format=img_format)
     map_image_reportlab = ImageReader(map_image_raw)
     return map_image_reportlab
+
+
+def create_number_elements(
+    number: str | None,
+    em: float,
+    normal_style: ParagraphStyle,
+) -> list[Flowable]:
+    """Create a framed sheet number (e.g. "[2/4]")."""
+    if number is None:
+        return []
+    style = [
+        ("FONTSIZE", (0, 0), (-1, -1), 3 * em),
+        ("LEADING", (0, 0), (-1, -1), 3 * em),
+        ("LEFTPADDING", (0, 0), (-1, -1), em),
+        ("RIGHTPADDING", (0, 0), (-1, -1), em),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), em),
+        ("BOX", (0, 0), (-1, -1), 0.2 * em, black),
+    ]
+    return [Table([[number]], style=style, hAlign="LEFT")]
 
 
 def create_legend_elements(

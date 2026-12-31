@@ -163,6 +163,29 @@ def test_generate_pdf_sketch_map_approval(
 
 
 @pytest.mark.parametrize("orientation", ["landscape"])
+@pytest.mark.parametrize("paper_format", [A1, A4])
+@pytest.mark.skipif(os.getenv("CI") is not None, reason="Detected CI environment")
+def test_generate_pdf_sketch_map_numbered_approval(
+    map_image,
+    qr_code_approval,
+    paper_format,
+    orientation,
+) -> None:
+    sketch_map, sketch_map_template = generate_pdf(
+        map_image,
+        qr_code_approval,
+        paper_format,
+        1283.129,
+        "osm",
+        HEIGIT_LOGO_SVG_COMPACT,
+        "2/5",
+    )
+    with pymupdf.open(stream=sketch_map, filetype="pdf") as doc:
+        image = doc.load_page(0).get_pixmap().tobytes(output="png")
+    assert verify_image(image, extension=".png")
+
+
+@pytest.mark.parametrize("orientation", ["landscape"])
 @pytest.mark.parametrize("paper_format", ["a1", "a4"])
 @pytest.mark.skipif(os.getenv("CI") is not None, reason="Detected CI environment")
 def test_generate_pdf_result_map_approval(
