@@ -125,6 +125,23 @@ class PaperFormat:
         return self.title
 
 
+@dataclass(frozen=True, kw_only=True)
+class AtlasPosition:
+    """Position of a sketch map in an atlas (grid of sketch maps).
+
+    Attributes:
+        row: Zero-based row, counted from north to south
+        column: Zero-based column, counted from west to east
+        n_rows: Number of rows of the atlas
+        n_columns: Number of columns of the atlas
+    """
+
+    row: int
+    column: int
+    n_rows: int
+    n_columns: int
+
+
 @dataclass()
 class LiteratureReference:
     citation: str
