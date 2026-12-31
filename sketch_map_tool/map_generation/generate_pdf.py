@@ -353,7 +353,7 @@ def create_number_elements(
         ("BOTTOMPADDING", (0, 0), (-1, -1), em),
         ("BOX", (0, 0), (-1, -1), 0.2 * em, black),
     ]
-    return [Table([[atlas_position.label]], style=style, hAlign="LEFT")]
+    return [Table([[atlas_position.label]], style=style, hAlign="CENTER")]
 
 
 def create_neighbour_elements(
@@ -395,7 +395,7 @@ def create_neighbour_elements(
         colWidths=cell_width,
         rowHeights=cell_height,
         style=style,
-        hAlign="LEFT",
+        hAlign="CENTER",
     )
     return [flowables.Spacer(0, em), grid]
 
